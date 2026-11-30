@@ -42,6 +42,18 @@ public final class DirectMessagesClient {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
     /**
      * Optional parameters for {@link #getEvents}.
      */
@@ -255,10 +267,6 @@ public final class DirectMessagesClient {
             return c;
         }
     }
-
-
-
-
 
 
 
@@ -484,171 +492,6 @@ public final class DirectMessagesClient {
 
 
 
-
-
-
-
-    /**
-     * Optional parameters for {@link #getEventsById}.
-     */
-    public static final class GetEventsByIdOptions {
-        
-        
-        private List<String> dmEventFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        private List<String> postFields;
-        
-        
-        
-        private List<String> mediaFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetEventsByIdOptions() {}
-
-        public static GetEventsByIdOptions builder() {
-            return new GetEventsByIdOptions();
-        }
-
-        
-        
-        
-        
-        public GetEventsByIdOptions dmEventFields(List<String> dmEventFields) {
-            this.dmEventFields = dmEventFields;
-            return this;
-        }
-
-        public List<String> getDmEventFields() {
-            return this.dmEventFields;
-        }
-        
-        
-        
-        
-        
-        public GetEventsByIdOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
-
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public GetEventsByIdOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
-
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-        
-        public GetEventsByIdOptions postFields(List<String> postFields) {
-            this.postFields = postFields;
-            return this;
-        }
-
-        public List<String> getPostFields() {
-            return this.postFields;
-        }
-        
-        
-        
-        
-        
-        public GetEventsByIdOptions mediaFields(List<String> mediaFields) {
-            this.mediaFields = mediaFields;
-            return this;
-        }
-
-        public List<String> getMediaFields() {
-            return this.mediaFields;
-        }
-        
-        
-        
-        
-
-        public GetEventsByIdOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetEventsByIdOptions copy() {
-            GetEventsByIdOptions c = new GetEventsByIdOptions();
-            
-            
-            
-            c.dmEventFields = this.dmEventFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.postFields = this.postFields;
-            
-            
-            
-            
-            c.mediaFields = this.mediaFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     /**
      * Optional parameters for {@link #getEventsByParticipantId}.
      */
@@ -868,9 +711,307 @@ public final class DirectMessagesClient {
 
 
 
+    /**
+     * Optional parameters for {@link #getEventsById}.
+     */
+    public static final class GetEventsByIdOptions {
+        
+        
+        private List<String> dmEventFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        private List<String> postFields;
+        
+        
+        
+        private List<String> mediaFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetEventsByIdOptions() {}
+
+        public static GetEventsByIdOptions builder() {
+            return new GetEventsByIdOptions();
+        }
+
+        
+        
+        
+        
+        public GetEventsByIdOptions dmEventFields(List<String> dmEventFields) {
+            this.dmEventFields = dmEventFields;
+            return this;
+        }
+
+        public List<String> getDmEventFields() {
+            return this.dmEventFields;
+        }
+        
+        
+        
+        
+        
+        public GetEventsByIdOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public GetEventsByIdOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public GetEventsByIdOptions postFields(List<String> postFields) {
+            this.postFields = postFields;
+            return this;
+        }
+
+        public List<String> getPostFields() {
+            return this.postFields;
+        }
+        
+        
+        
+        
+        
+        public GetEventsByIdOptions mediaFields(List<String> mediaFields) {
+            this.mediaFields = mediaFields;
+            return this;
+        }
+
+        public List<String> getMediaFields() {
+            return this.mediaFields;
+        }
+        
+        
+        
+        
+
+        public GetEventsByIdOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetEventsByIdOptions copy() {
+            GetEventsByIdOptions c = new GetEventsByIdOptions();
+            
+            
+            
+            c.dmEventFields = this.dmEventFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.postFields = this.postFields;
+            
+            
+            
+            
+            c.mediaFields = this.mediaFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.CreateDirectMessagesByParticipantIdResponse createByParticipantId(String participantId, Schemas.CreateDirectMessagesByParticipantIdRequest body) {
+        
+        String path = "/2/dm_conversations/with/{participant_id}/messages";
+        
+        
+        path = path.replace("{participant_id}", XClient.encodePathSegment(participantId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.CreateDirectMessagesByParticipantIdResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.CreateDirectMessagesConversationResponse createConversation(Schemas.CreateDirectMessagesConversationRequest body) {
+        
+        String path = "/2/dm_conversations";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.CreateDirectMessagesConversationResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public byte[] dmConversationsMediaDownload(String dmId, String mediaId, String resourceId) {
+        
+        String path = "/2/dm_conversations/media/{dm_id}/{media_id}/{resource_id}";
+        
+        
+        path = path.replace("{dm_id}", XClient.encodePathSegment(dmId));
+        
+        
+        
+        path = path.replace("{media_id}", XClient.encodePathSegment(mediaId));
+        
+        
+        
+        path = path.replace("{resource_id}", XClient.encodePathSegment(resourceId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendBytes(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes);
+        
+    }
+
+    
+    
 
 
 
@@ -986,52 +1127,6 @@ public final class DirectMessagesClient {
                 },
                 initialToken);
     }
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.CreateDirectMessagesByConversationIdResponse createByConversationId(String dmConversationId, Schemas.CreateDirectMessagesByConversationIdRequest body) {
-        
-        String path = "/2/dm_conversations/{dm_conversation_id}/messages";
-        
-        
-        path = path.replace("{dm_conversation_id}", XClient.encodePathSegment(dmConversationId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.CreateDirectMessagesByConversationIdResponse.class);
-        
-    }
-
-    
     
 
 
@@ -1163,10 +1258,16 @@ public final class DirectMessagesClient {
 
 
     
+    public Schemas.GetDirectMessagesEventsByParticipantIdResponse getEventsByParticipantId(String participantId) {
+        return getEventsByParticipantId(participantId, new GetEventsByParticipantIdOptions());
+    }
+    
 
-    public Schemas.CreateDirectMessagesByParticipantIdResponse createByParticipantId(String participantId, Schemas.CreateDirectMessagesByParticipantIdRequest body) {
+    public Schemas.GetDirectMessagesEventsByParticipantIdResponse getEventsByParticipantId(String participantId, GetEventsByParticipantIdOptions options) {
         
-        String path = "/2/dm_conversations/with/{participant_id}/messages";
+        GetEventsByParticipantIdOptions opts = options != null ? options : new GetEventsByParticipantIdOptions();
+        
+        String path = "/2/dm_conversations/with/{participant_id}/dm_events";
         
         
         path = path.replace("{participant_id}", XClient.encodePathSegment(participantId));
@@ -1175,29 +1276,97 @@ public final class DirectMessagesClient {
 
         Map<String, String> queryParams = new LinkedHashMap<>();
         
+        
+        
+        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "event_types", opts.getEventTypes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "dm_event.fields", opts.getDmEventFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
+        
 
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
         
 
         List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
 
-        Object requestBody = body;
+        Object requestBody = null;
         String contentType = "application/json";
 
         
         return client.sendJson(
-                "POST",
+                "GET",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.CreateDirectMessagesByParticipantIdResponse.class);
+                Schemas.GetDirectMessagesEventsByParticipantIdResponse.class);
         
     }
 
     
+    
+    
+    
+    
+
+    public Paginator<Schemas.GetDirectMessagesEventsByParticipantIdResponse> getEventsByParticipantIdPages(String participantId) {
+        return getEventsByParticipantIdPages(participantId, new GetEventsByParticipantIdOptions());
+    }
+
+    public Paginator<Schemas.GetDirectMessagesEventsByParticipantIdResponse> getEventsByParticipantIdPages(String participantId, GetEventsByParticipantIdOptions options) {
+        GetEventsByParticipantIdOptions baseOpts = options != null ? options.copy() : new GetEventsByParticipantIdOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    GetEventsByParticipantIdOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return getEventsByParticipantId(participantId, pageOpts);
+                },
+                initialToken);
+    }
     
 
 
@@ -1338,9 +1507,13 @@ public final class DirectMessagesClient {
 
     
 
-    public Schemas.CreateDirectMessagesConversationResponse createConversation(Schemas.CreateDirectMessagesConversationRequest body) {
+    public Schemas.CreateDirectMessagesByConversationIdResponse createByConversationId(String dmConversationId, Schemas.CreateDirectMessagesByConversationIdRequest body) {
         
-        String path = "/2/dm_conversations";
+        String path = "/2/dm_conversations/{dm_conversation_id}/messages";
+        
+        
+        path = path.replace("{dm_conversation_id}", XClient.encodePathSegment(dmConversationId));
+        
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -1363,180 +1536,7 @@ public final class DirectMessagesClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.CreateDirectMessagesConversationResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetDirectMessagesEventsByParticipantIdResponse getEventsByParticipantId(String participantId) {
-        return getEventsByParticipantId(participantId, new GetEventsByParticipantIdOptions());
-    }
-    
-
-    public Schemas.GetDirectMessagesEventsByParticipantIdResponse getEventsByParticipantId(String participantId, GetEventsByParticipantIdOptions options) {
-        
-        GetEventsByParticipantIdOptions opts = options != null ? options : new GetEventsByParticipantIdOptions();
-        
-        String path = "/2/dm_conversations/with/{participant_id}/dm_events";
-        
-        
-        path = path.replace("{participant_id}", XClient.encodePathSegment(participantId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "event_types", opts.getEventTypes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "dm_event.fields", opts.getDmEventFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetDirectMessagesEventsByParticipantIdResponse.class);
-        
-    }
-
-    
-    
-    
-    
-    
-
-    public Paginator<Schemas.GetDirectMessagesEventsByParticipantIdResponse> getEventsByParticipantIdPages(String participantId) {
-        return getEventsByParticipantIdPages(participantId, new GetEventsByParticipantIdOptions());
-    }
-
-    public Paginator<Schemas.GetDirectMessagesEventsByParticipantIdResponse> getEventsByParticipantIdPages(String participantId, GetEventsByParticipantIdOptions options) {
-        GetEventsByParticipantIdOptions baseOpts = options != null ? options.copy() : new GetEventsByParticipantIdOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    GetEventsByParticipantIdOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return getEventsByParticipantId(participantId, pageOpts);
-                },
-                initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public byte[] dmConversationsMediaDownload(String dmId, String mediaId, String resourceId) {
-        
-        String path = "/2/dm_conversations/media/{dm_id}/{media_id}/{resource_id}";
-        
-        
-        path = path.replace("{dm_id}", XClient.encodePathSegment(dmId));
-        
-        
-        
-        path = path.replace("{media_id}", XClient.encodePathSegment(mediaId));
-        
-        
-        
-        path = path.replace("{resource_id}", XClient.encodePathSegment(resourceId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendBytes(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes);
+                Schemas.CreateDirectMessagesByConversationIdResponse.class);
         
     }
 

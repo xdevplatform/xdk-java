@@ -43,6 +43,455 @@ public final class PostsClient {
 
 
     /**
+     * Optional parameters for {@link #getAnalytics}.
+     */
+    public static final class GetAnalyticsOptions {
+        
+        
+        private String granularity;
+        
+        
+        
+        private List<String> analyticsFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetAnalyticsOptions() {}
+
+        public static GetAnalyticsOptions builder() {
+            return new GetAnalyticsOptions();
+        }
+
+        
+        
+        
+        
+        public GetAnalyticsOptions granularity(String granularity) {
+            this.granularity = granularity;
+            return this;
+        }
+
+        public String getGranularity() {
+            return this.granularity;
+        }
+        
+        
+        
+        
+        
+        public GetAnalyticsOptions analyticsFields(List<String> analyticsFields) {
+            this.analyticsFields = analyticsFields;
+            return this;
+        }
+
+        public List<String> getAnalyticsFields() {
+            return this.analyticsFields;
+        }
+        
+        
+        
+        
+
+        public GetAnalyticsOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetAnalyticsOptions copy() {
+            GetAnalyticsOptions c = new GetAnalyticsOptions();
+            
+            
+            
+            c.granularity = this.granularity;
+            
+            
+            
+            
+            c.analyticsFields = this.analyticsFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #getById}.
+     */
+    public static final class GetByIdOptions {
+        
+        
+        private List<String> postFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        private List<String> mediaFields;
+        
+        
+        
+        private List<String> pollFields;
+        
+        
+        
+        private List<String> placeFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetByIdOptions() {}
+
+        public static GetByIdOptions builder() {
+            return new GetByIdOptions();
+        }
+
+        
+        
+        
+        
+        public GetByIdOptions postFields(List<String> postFields) {
+            this.postFields = postFields;
+            return this;
+        }
+
+        public List<String> getPostFields() {
+            return this.postFields;
+        }
+        
+        
+        
+        
+        
+        public GetByIdOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public GetByIdOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public GetByIdOptions mediaFields(List<String> mediaFields) {
+            this.mediaFields = mediaFields;
+            return this;
+        }
+
+        public List<String> getMediaFields() {
+            return this.mediaFields;
+        }
+        
+        
+        
+        
+        
+        public GetByIdOptions pollFields(List<String> pollFields) {
+            this.pollFields = pollFields;
+            return this;
+        }
+
+        public List<String> getPollFields() {
+            return this.pollFields;
+        }
+        
+        
+        
+        
+        
+        public GetByIdOptions placeFields(List<String> placeFields) {
+            this.placeFields = placeFields;
+            return this;
+        }
+
+        public List<String> getPlaceFields() {
+            return this.placeFields;
+        }
+        
+        
+        
+        
+
+        public GetByIdOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetByIdOptions copy() {
+            GetByIdOptions c = new GetByIdOptions();
+            
+            
+            
+            c.postFields = this.postFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.mediaFields = this.mediaFields;
+            
+            
+            
+            
+            c.pollFields = this.pollFields;
+            
+            
+            
+            
+            c.placeFields = this.placeFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #getByIds}.
+     */
+    public static final class GetByIdsOptions {
+        
+        
+        private List<String> postFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        private List<String> mediaFields;
+        
+        
+        
+        private List<String> pollFields;
+        
+        
+        
+        private List<String> placeFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetByIdsOptions() {}
+
+        public static GetByIdsOptions builder() {
+            return new GetByIdsOptions();
+        }
+
+        
+        
+        
+        
+        public GetByIdsOptions postFields(List<String> postFields) {
+            this.postFields = postFields;
+            return this;
+        }
+
+        public List<String> getPostFields() {
+            return this.postFields;
+        }
+        
+        
+        
+        
+        
+        public GetByIdsOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public GetByIdsOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public GetByIdsOptions mediaFields(List<String> mediaFields) {
+            this.mediaFields = mediaFields;
+            return this;
+        }
+
+        public List<String> getMediaFields() {
+            return this.mediaFields;
+        }
+        
+        
+        
+        
+        
+        public GetByIdsOptions pollFields(List<String> pollFields) {
+            this.pollFields = pollFields;
+            return this;
+        }
+
+        public List<String> getPollFields() {
+            return this.pollFields;
+        }
+        
+        
+        
+        
+        
+        public GetByIdsOptions placeFields(List<String> placeFields) {
+            this.placeFields = placeFields;
+            return this;
+        }
+
+        public List<String> getPlaceFields() {
+            return this.placeFields;
+        }
+        
+        
+        
+        
+
+        public GetByIdsOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetByIdsOptions copy() {
+            GetByIdsOptions c = new GetByIdsOptions();
+            
+            
+            
+            c.postFields = this.postFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.mediaFields = this.mediaFields;
+            
+            
+            
+            
+            c.pollFields = this.pollFields;
+            
+            
+            
+            
+            c.placeFields = this.placeFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+    /**
      * Optional parameters for {@link #getQuoted}.
      */
     public static final class GetQuotedOptions {
@@ -239,729 +688,6 @@ public final class PostsClient {
             
             
             c.exclude = this.exclude;
-            
-            
-            
-            
-            c.postFields = this.postFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.mediaFields = this.mediaFields;
-            
-            
-            
-            
-            c.pollFields = this.pollFields;
-            
-            
-            
-            
-            c.placeFields = this.placeFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #getLikingUsers}.
-     */
-    public static final class GetLikingUsersOptions {
-        
-        
-        private Integer maxResults;
-        
-        
-        
-        private String paginationToken;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> postFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetLikingUsersOptions() {}
-
-        public static GetLikingUsersOptions builder() {
-            return new GetLikingUsersOptions();
-        }
-
-        
-        
-        
-        
-        public GetLikingUsersOptions maxResults(Integer maxResults) {
-            this.maxResults = maxResults;
-            return this;
-        }
-
-        public Integer getMaxResults() {
-            return this.maxResults;
-        }
-        
-        
-        
-        
-        
-        public GetLikingUsersOptions paginationToken(String paginationToken) {
-            this.paginationToken = paginationToken;
-            return this;
-        }
-
-        public String getPaginationToken() {
-            return this.paginationToken;
-        }
-        
-        
-        
-        
-        
-        public GetLikingUsersOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
-
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-        
-        public GetLikingUsersOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
-
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public GetLikingUsersOptions postFields(List<String> postFields) {
-            this.postFields = postFields;
-            return this;
-        }
-
-        public List<String> getPostFields() {
-            return this.postFields;
-        }
-        
-        
-        
-        
-
-        public GetLikingUsersOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetLikingUsersOptions copy() {
-            GetLikingUsersOptions c = new GetLikingUsersOptions();
-            
-            
-            
-            c.maxResults = this.maxResults;
-            
-            
-            
-            
-            c.paginationToken = this.paginationToken;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.postFields = this.postFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #getReposts}.
-     */
-    public static final class GetRepostsOptions {
-        
-        
-        private Integer maxResults;
-        
-        
-        
-        private String paginationToken;
-        
-        
-        
-        private List<String> postFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        private List<String> mediaFields;
-        
-        
-        
-        private List<String> pollFields;
-        
-        
-        
-        private List<String> placeFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetRepostsOptions() {}
-
-        public static GetRepostsOptions builder() {
-            return new GetRepostsOptions();
-        }
-
-        
-        
-        
-        
-        public GetRepostsOptions maxResults(Integer maxResults) {
-            this.maxResults = maxResults;
-            return this;
-        }
-
-        public Integer getMaxResults() {
-            return this.maxResults;
-        }
-        
-        
-        
-        
-        
-        public GetRepostsOptions paginationToken(String paginationToken) {
-            this.paginationToken = paginationToken;
-            return this;
-        }
-
-        public String getPaginationToken() {
-            return this.paginationToken;
-        }
-        
-        
-        
-        
-        
-        public GetRepostsOptions postFields(List<String> postFields) {
-            this.postFields = postFields;
-            return this;
-        }
-
-        public List<String> getPostFields() {
-            return this.postFields;
-        }
-        
-        
-        
-        
-        
-        public GetRepostsOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
-
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public GetRepostsOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
-
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-        
-        public GetRepostsOptions mediaFields(List<String> mediaFields) {
-            this.mediaFields = mediaFields;
-            return this;
-        }
-
-        public List<String> getMediaFields() {
-            return this.mediaFields;
-        }
-        
-        
-        
-        
-        
-        public GetRepostsOptions pollFields(List<String> pollFields) {
-            this.pollFields = pollFields;
-            return this;
-        }
-
-        public List<String> getPollFields() {
-            return this.pollFields;
-        }
-        
-        
-        
-        
-        
-        public GetRepostsOptions placeFields(List<String> placeFields) {
-            this.placeFields = placeFields;
-            return this;
-        }
-
-        public List<String> getPlaceFields() {
-            return this.placeFields;
-        }
-        
-        
-        
-        
-
-        public GetRepostsOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetRepostsOptions copy() {
-            GetRepostsOptions c = new GetRepostsOptions();
-            
-            
-            
-            c.maxResults = this.maxResults;
-            
-            
-            
-            
-            c.paginationToken = this.paginationToken;
-            
-            
-            
-            
-            c.postFields = this.postFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.mediaFields = this.mediaFields;
-            
-            
-            
-            
-            c.pollFields = this.pollFields;
-            
-            
-            
-            
-            c.placeFields = this.placeFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #searchAll}.
-     */
-    public static final class SearchAllOptions {
-        
-        
-        private String startTime;
-        
-        
-        
-        private String endTime;
-        
-        
-        
-        private String sinceId;
-        
-        
-        
-        private String untilId;
-        
-        
-        
-        private Integer maxResults;
-        
-        
-        
-        private String nextToken;
-        
-        
-        
-        private String paginationToken;
-        
-        
-        
-        private String sortOrder;
-        
-        
-        
-        private List<String> postFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        private List<String> mediaFields;
-        
-        
-        
-        private List<String> pollFields;
-        
-        
-        
-        private List<String> placeFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public SearchAllOptions() {}
-
-        public static SearchAllOptions builder() {
-            return new SearchAllOptions();
-        }
-
-        
-        
-        
-        
-        public SearchAllOptions startTime(String startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public String getStartTime() {
-            return this.startTime;
-        }
-        
-        
-        
-        
-        
-        public SearchAllOptions endTime(String endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public String getEndTime() {
-            return this.endTime;
-        }
-        
-        
-        
-        
-        
-        public SearchAllOptions sinceId(String sinceId) {
-            this.sinceId = sinceId;
-            return this;
-        }
-
-        public String getSinceId() {
-            return this.sinceId;
-        }
-        
-        
-        
-        
-        
-        public SearchAllOptions untilId(String untilId) {
-            this.untilId = untilId;
-            return this;
-        }
-
-        public String getUntilId() {
-            return this.untilId;
-        }
-        
-        
-        
-        
-        
-        public SearchAllOptions maxResults(Integer maxResults) {
-            this.maxResults = maxResults;
-            return this;
-        }
-
-        public Integer getMaxResults() {
-            return this.maxResults;
-        }
-        
-        
-        
-        
-        
-        public SearchAllOptions nextToken(String nextToken) {
-            this.nextToken = nextToken;
-            return this;
-        }
-
-        public String getNextToken() {
-            return this.nextToken;
-        }
-        
-        
-        
-        
-        
-        public SearchAllOptions paginationToken(String paginationToken) {
-            this.paginationToken = paginationToken;
-            return this;
-        }
-
-        public String getPaginationToken() {
-            return this.paginationToken;
-        }
-        
-        
-        
-        
-        
-        public SearchAllOptions sortOrder(String sortOrder) {
-            this.sortOrder = sortOrder;
-            return this;
-        }
-
-        public String getSortOrder() {
-            return this.sortOrder;
-        }
-        
-        
-        
-        
-        
-        public SearchAllOptions postFields(List<String> postFields) {
-            this.postFields = postFields;
-            return this;
-        }
-
-        public List<String> getPostFields() {
-            return this.postFields;
-        }
-        
-        
-        
-        
-        
-        public SearchAllOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
-
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public SearchAllOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
-
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-        
-        public SearchAllOptions mediaFields(List<String> mediaFields) {
-            this.mediaFields = mediaFields;
-            return this;
-        }
-
-        public List<String> getMediaFields() {
-            return this.mediaFields;
-        }
-        
-        
-        
-        
-        
-        public SearchAllOptions pollFields(List<String> pollFields) {
-            this.pollFields = pollFields;
-            return this;
-        }
-
-        public List<String> getPollFields() {
-            return this.pollFields;
-        }
-        
-        
-        
-        
-        
-        public SearchAllOptions placeFields(List<String> placeFields) {
-            this.placeFields = placeFields;
-            return this;
-        }
-
-        public List<String> getPlaceFields() {
-            return this.placeFields;
-        }
-        
-        
-        
-        
-
-        public SearchAllOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public SearchAllOptions copy() {
-            SearchAllOptions c = new SearchAllOptions();
-            
-            
-            
-            c.startTime = this.startTime;
-            
-            
-            
-            
-            c.endTime = this.endTime;
-            
-            
-            
-            
-            c.sinceId = this.sinceId;
-            
-            
-            
-            
-            c.untilId = this.untilId;
-            
-            
-            
-            
-            c.maxResults = this.maxResults;
-            
-            
-            
-            
-            c.nextToken = this.nextToken;
-            
-            
-            
-            
-            c.paginationToken = this.paginationToken;
-            
-            
-            
-            
-            c.sortOrder = this.sortOrder;
             
             
             
@@ -1358,9 +1084,228 @@ public final class PostsClient {
 
 
     /**
-     * Optional parameters for {@link #getPostDrafts}.
+     * Optional parameters for {@link #getCountsRecent}.
      */
-    public static final class GetPostDraftsOptions {
+    public static final class GetCountsRecentOptions {
+        
+        
+        private String startTime;
+        
+        
+        
+        private String endTime;
+        
+        
+        
+        private String sinceId;
+        
+        
+        
+        private String untilId;
+        
+        
+        
+        private String nextToken;
+        
+        
+        
+        private String paginationToken;
+        
+        
+        
+        private String granularity;
+        
+        
+        
+        private String searchCountFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetCountsRecentOptions() {}
+
+        public static GetCountsRecentOptions builder() {
+            return new GetCountsRecentOptions();
+        }
+
+        
+        
+        
+        
+        public GetCountsRecentOptions startTime(String startTime) {
+            this.startTime = startTime;
+            return this;
+        }
+
+        public String getStartTime() {
+            return this.startTime;
+        }
+        
+        
+        
+        
+        
+        public GetCountsRecentOptions endTime(String endTime) {
+            this.endTime = endTime;
+            return this;
+        }
+
+        public String getEndTime() {
+            return this.endTime;
+        }
+        
+        
+        
+        
+        
+        public GetCountsRecentOptions sinceId(String sinceId) {
+            this.sinceId = sinceId;
+            return this;
+        }
+
+        public String getSinceId() {
+            return this.sinceId;
+        }
+        
+        
+        
+        
+        
+        public GetCountsRecentOptions untilId(String untilId) {
+            this.untilId = untilId;
+            return this;
+        }
+
+        public String getUntilId() {
+            return this.untilId;
+        }
+        
+        
+        
+        
+        
+        public GetCountsRecentOptions nextToken(String nextToken) {
+            this.nextToken = nextToken;
+            return this;
+        }
+
+        public String getNextToken() {
+            return this.nextToken;
+        }
+        
+        
+        
+        
+        
+        public GetCountsRecentOptions paginationToken(String paginationToken) {
+            this.paginationToken = paginationToken;
+            return this;
+        }
+
+        public String getPaginationToken() {
+            return this.paginationToken;
+        }
+        
+        
+        
+        
+        
+        public GetCountsRecentOptions granularity(String granularity) {
+            this.granularity = granularity;
+            return this;
+        }
+
+        public String getGranularity() {
+            return this.granularity;
+        }
+        
+        
+        
+        
+        
+        public GetCountsRecentOptions searchCountFields(String searchCountFields) {
+            this.searchCountFields = searchCountFields;
+            return this;
+        }
+
+        public String getSearchCountFields() {
+            return this.searchCountFields;
+        }
+        
+        
+        
+        
+
+        public GetCountsRecentOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetCountsRecentOptions copy() {
+            GetCountsRecentOptions c = new GetCountsRecentOptions();
+            
+            
+            
+            c.startTime = this.startTime;
+            
+            
+            
+            
+            c.endTime = this.endTime;
+            
+            
+            
+            
+            c.sinceId = this.sinceId;
+            
+            
+            
+            
+            c.untilId = this.untilId;
+            
+            
+            
+            
+            c.nextToken = this.nextToken;
+            
+            
+            
+            
+            c.paginationToken = this.paginationToken;
+            
+            
+            
+            
+            c.granularity = this.granularity;
+            
+            
+            
+            
+            c.searchCountFields = this.searchCountFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #getRepostedBy}.
+     */
+    public static final class GetRepostedByOptions {
         
         
         private Integer maxResults;
@@ -1371,20 +1316,32 @@ public final class PostsClient {
         
         
         
+        private List<String> userFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> postFields;
+        
+        
+        
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public GetPostDraftsOptions() {}
+        public GetRepostedByOptions() {}
 
-        public static GetPostDraftsOptions builder() {
-            return new GetPostDraftsOptions();
+        public static GetRepostedByOptions builder() {
+            return new GetRepostedByOptions();
         }
 
         
         
         
         
-        public GetPostDraftsOptions maxResults(Integer maxResults) {
+        public GetRepostedByOptions maxResults(Integer maxResults) {
             this.maxResults = maxResults;
             return this;
         }
@@ -1397,7 +1354,7 @@ public final class PostsClient {
         
         
         
-        public GetPostDraftsOptions paginationToken(String paginationToken) {
+        public GetRepostedByOptions paginationToken(String paginationToken) {
             this.paginationToken = paginationToken;
             return this;
         }
@@ -1409,8 +1366,47 @@ public final class PostsClient {
         
         
         
+        
+        public GetRepostedByOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
 
-        public GetPostDraftsOptions header(String name, String value) {
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public GetRepostedByOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public GetRepostedByOptions postFields(List<String> postFields) {
+            this.postFields = postFields;
+            return this;
+        }
+
+        public List<String> getPostFields() {
+            return this.postFields;
+        }
+        
+        
+        
+        
+
+        public GetRepostedByOptions header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -1419,8 +1415,8 @@ public final class PostsClient {
             return this.headers;
         }
 
-        public GetPostDraftsOptions copy() {
-            GetPostDraftsOptions c = new GetPostDraftsOptions();
+        public GetRepostedByOptions copy() {
+            GetRepostedByOptions c = new GetRepostedByOptions();
             
             
             
@@ -1434,6 +1430,21 @@ public final class PostsClient {
             
             
             
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.postFields = this.postFields;
+            
+            
+            
+            
             c.headers.putAll(this.headers);
             return c;
         }
@@ -1442,6 +1453,506 @@ public final class PostsClient {
 
 
 
+
+
+    /**
+     * Optional parameters for {@link #getLikingUsers}.
+     */
+    public static final class GetLikingUsersOptions {
+        
+        
+        private Integer maxResults;
+        
+        
+        
+        private String paginationToken;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> postFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetLikingUsersOptions() {}
+
+        public static GetLikingUsersOptions builder() {
+            return new GetLikingUsersOptions();
+        }
+
+        
+        
+        
+        
+        public GetLikingUsersOptions maxResults(Integer maxResults) {
+            this.maxResults = maxResults;
+            return this;
+        }
+
+        public Integer getMaxResults() {
+            return this.maxResults;
+        }
+        
+        
+        
+        
+        
+        public GetLikingUsersOptions paginationToken(String paginationToken) {
+            this.paginationToken = paginationToken;
+            return this;
+        }
+
+        public String getPaginationToken() {
+            return this.paginationToken;
+        }
+        
+        
+        
+        
+        
+        public GetLikingUsersOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public GetLikingUsersOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public GetLikingUsersOptions postFields(List<String> postFields) {
+            this.postFields = postFields;
+            return this;
+        }
+
+        public List<String> getPostFields() {
+            return this.postFields;
+        }
+        
+        
+        
+        
+
+        public GetLikingUsersOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetLikingUsersOptions copy() {
+            GetLikingUsersOptions c = new GetLikingUsersOptions();
+            
+            
+            
+            c.maxResults = this.maxResults;
+            
+            
+            
+            
+            c.paginationToken = this.paginationToken;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.postFields = this.postFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #searchAll}.
+     */
+    public static final class SearchAllOptions {
+        
+        
+        private String startTime;
+        
+        
+        
+        private String endTime;
+        
+        
+        
+        private String sinceId;
+        
+        
+        
+        private String untilId;
+        
+        
+        
+        private Integer maxResults;
+        
+        
+        
+        private String nextToken;
+        
+        
+        
+        private String paginationToken;
+        
+        
+        
+        private String sortOrder;
+        
+        
+        
+        private List<String> postFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        private List<String> mediaFields;
+        
+        
+        
+        private List<String> pollFields;
+        
+        
+        
+        private List<String> placeFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public SearchAllOptions() {}
+
+        public static SearchAllOptions builder() {
+            return new SearchAllOptions();
+        }
+
+        
+        
+        
+        
+        public SearchAllOptions startTime(String startTime) {
+            this.startTime = startTime;
+            return this;
+        }
+
+        public String getStartTime() {
+            return this.startTime;
+        }
+        
+        
+        
+        
+        
+        public SearchAllOptions endTime(String endTime) {
+            this.endTime = endTime;
+            return this;
+        }
+
+        public String getEndTime() {
+            return this.endTime;
+        }
+        
+        
+        
+        
+        
+        public SearchAllOptions sinceId(String sinceId) {
+            this.sinceId = sinceId;
+            return this;
+        }
+
+        public String getSinceId() {
+            return this.sinceId;
+        }
+        
+        
+        
+        
+        
+        public SearchAllOptions untilId(String untilId) {
+            this.untilId = untilId;
+            return this;
+        }
+
+        public String getUntilId() {
+            return this.untilId;
+        }
+        
+        
+        
+        
+        
+        public SearchAllOptions maxResults(Integer maxResults) {
+            this.maxResults = maxResults;
+            return this;
+        }
+
+        public Integer getMaxResults() {
+            return this.maxResults;
+        }
+        
+        
+        
+        
+        
+        public SearchAllOptions nextToken(String nextToken) {
+            this.nextToken = nextToken;
+            return this;
+        }
+
+        public String getNextToken() {
+            return this.nextToken;
+        }
+        
+        
+        
+        
+        
+        public SearchAllOptions paginationToken(String paginationToken) {
+            this.paginationToken = paginationToken;
+            return this;
+        }
+
+        public String getPaginationToken() {
+            return this.paginationToken;
+        }
+        
+        
+        
+        
+        
+        public SearchAllOptions sortOrder(String sortOrder) {
+            this.sortOrder = sortOrder;
+            return this;
+        }
+
+        public String getSortOrder() {
+            return this.sortOrder;
+        }
+        
+        
+        
+        
+        
+        public SearchAllOptions postFields(List<String> postFields) {
+            this.postFields = postFields;
+            return this;
+        }
+
+        public List<String> getPostFields() {
+            return this.postFields;
+        }
+        
+        
+        
+        
+        
+        public SearchAllOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public SearchAllOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public SearchAllOptions mediaFields(List<String> mediaFields) {
+            this.mediaFields = mediaFields;
+            return this;
+        }
+
+        public List<String> getMediaFields() {
+            return this.mediaFields;
+        }
+        
+        
+        
+        
+        
+        public SearchAllOptions pollFields(List<String> pollFields) {
+            this.pollFields = pollFields;
+            return this;
+        }
+
+        public List<String> getPollFields() {
+            return this.pollFields;
+        }
+        
+        
+        
+        
+        
+        public SearchAllOptions placeFields(List<String> placeFields) {
+            this.placeFields = placeFields;
+            return this;
+        }
+
+        public List<String> getPlaceFields() {
+            return this.placeFields;
+        }
+        
+        
+        
+        
+
+        public SearchAllOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public SearchAllOptions copy() {
+            SearchAllOptions c = new SearchAllOptions();
+            
+            
+            
+            c.startTime = this.startTime;
+            
+            
+            
+            
+            c.endTime = this.endTime;
+            
+            
+            
+            
+            c.sinceId = this.sinceId;
+            
+            
+            
+            
+            c.untilId = this.untilId;
+            
+            
+            
+            
+            c.maxResults = this.maxResults;
+            
+            
+            
+            
+            c.nextToken = this.nextToken;
+            
+            
+            
+            
+            c.paginationToken = this.paginationToken;
+            
+            
+            
+            
+            c.sortOrder = this.sortOrder;
+            
+            
+            
+            
+            c.postFields = this.postFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.mediaFields = this.mediaFields;
+            
+            
+            
+            
+            c.pollFields = this.pollFields;
+            
+            
+            
+            
+            c.placeFields = this.placeFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
 
 
 
@@ -1668,9 +2179,17 @@ public final class PostsClient {
 
 
     /**
-     * Optional parameters for {@link #getByIds}.
+     * Optional parameters for {@link #getReposts}.
      */
-    public static final class GetByIdsOptions {
+    public static final class GetRepostsOptions {
+        
+        
+        private Integer maxResults;
+        
+        
+        
+        private String paginationToken;
+        
         
         
         private List<String> postFields;
@@ -1700,279 +2219,17 @@ public final class PostsClient {
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public GetByIdsOptions() {}
+        public GetRepostsOptions() {}
 
-        public static GetByIdsOptions builder() {
-            return new GetByIdsOptions();
+        public static GetRepostsOptions builder() {
+            return new GetRepostsOptions();
         }
 
         
         
         
         
-        public GetByIdsOptions postFields(List<String> postFields) {
-            this.postFields = postFields;
-            return this;
-        }
-
-        public List<String> getPostFields() {
-            return this.postFields;
-        }
-        
-        
-        
-        
-        
-        public GetByIdsOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
-
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public GetByIdsOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
-
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-        
-        public GetByIdsOptions mediaFields(List<String> mediaFields) {
-            this.mediaFields = mediaFields;
-            return this;
-        }
-
-        public List<String> getMediaFields() {
-            return this.mediaFields;
-        }
-        
-        
-        
-        
-        
-        public GetByIdsOptions pollFields(List<String> pollFields) {
-            this.pollFields = pollFields;
-            return this;
-        }
-
-        public List<String> getPollFields() {
-            return this.pollFields;
-        }
-        
-        
-        
-        
-        
-        public GetByIdsOptions placeFields(List<String> placeFields) {
-            this.placeFields = placeFields;
-            return this;
-        }
-
-        public List<String> getPlaceFields() {
-            return this.placeFields;
-        }
-        
-        
-        
-        
-
-        public GetByIdsOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetByIdsOptions copy() {
-            GetByIdsOptions c = new GetByIdsOptions();
-            
-            
-            
-            c.postFields = this.postFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.mediaFields = this.mediaFields;
-            
-            
-            
-            
-            c.pollFields = this.pollFields;
-            
-            
-            
-            
-            c.placeFields = this.placeFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #getAnalytics}.
-     */
-    public static final class GetAnalyticsOptions {
-        
-        
-        private String granularity;
-        
-        
-        
-        private List<String> analyticsFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetAnalyticsOptions() {}
-
-        public static GetAnalyticsOptions builder() {
-            return new GetAnalyticsOptions();
-        }
-
-        
-        
-        
-        
-        public GetAnalyticsOptions granularity(String granularity) {
-            this.granularity = granularity;
-            return this;
-        }
-
-        public String getGranularity() {
-            return this.granularity;
-        }
-        
-        
-        
-        
-        
-        public GetAnalyticsOptions analyticsFields(List<String> analyticsFields) {
-            this.analyticsFields = analyticsFields;
-            return this;
-        }
-
-        public List<String> getAnalyticsFields() {
-            return this.analyticsFields;
-        }
-        
-        
-        
-        
-
-        public GetAnalyticsOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetAnalyticsOptions copy() {
-            GetAnalyticsOptions c = new GetAnalyticsOptions();
-            
-            
-            
-            c.granularity = this.granularity;
-            
-            
-            
-            
-            c.analyticsFields = this.analyticsFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #getRepostedBy}.
-     */
-    public static final class GetRepostedByOptions {
-        
-        
-        private Integer maxResults;
-        
-        
-        
-        private String paginationToken;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> postFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetRepostedByOptions() {}
-
-        public static GetRepostedByOptions builder() {
-            return new GetRepostedByOptions();
-        }
-
-        
-        
-        
-        
-        public GetRepostedByOptions maxResults(Integer maxResults) {
+        public GetRepostsOptions maxResults(Integer maxResults) {
             this.maxResults = maxResults;
             return this;
         }
@@ -1985,7 +2242,7 @@ public final class PostsClient {
         
         
         
-        public GetRepostedByOptions paginationToken(String paginationToken) {
+        public GetRepostsOptions paginationToken(String paginationToken) {
             this.paginationToken = paginationToken;
             return this;
         }
@@ -1998,20 +2255,20 @@ public final class PostsClient {
         
         
         
-        public GetRepostedByOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
+        public GetRepostsOptions postFields(List<String> postFields) {
+            this.postFields = postFields;
             return this;
         }
 
-        public List<String> getUserFields() {
-            return this.userFields;
+        public List<String> getPostFields() {
+            return this.postFields;
         }
         
         
         
         
         
-        public GetRepostedByOptions expansions(List<String> expansions) {
+        public GetRepostsOptions expansions(List<String> expansions) {
             this.expansions = expansions;
             return this;
         }
@@ -2024,20 +2281,59 @@ public final class PostsClient {
         
         
         
-        public GetRepostedByOptions postFields(List<String> postFields) {
-            this.postFields = postFields;
+        public GetRepostsOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
             return this;
         }
 
-        public List<String> getPostFields() {
-            return this.postFields;
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public GetRepostsOptions mediaFields(List<String> mediaFields) {
+            this.mediaFields = mediaFields;
+            return this;
+        }
+
+        public List<String> getMediaFields() {
+            return this.mediaFields;
+        }
+        
+        
+        
+        
+        
+        public GetRepostsOptions pollFields(List<String> pollFields) {
+            this.pollFields = pollFields;
+            return this;
+        }
+
+        public List<String> getPollFields() {
+            return this.pollFields;
+        }
+        
+        
+        
+        
+        
+        public GetRepostsOptions placeFields(List<String> placeFields) {
+            this.placeFields = placeFields;
+            return this;
+        }
+
+        public List<String> getPlaceFields() {
+            return this.placeFields;
         }
         
         
         
         
 
-        public GetRepostedByOptions header(String name, String value) {
+        public GetRepostsOptions header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -2046,8 +2342,8 @@ public final class PostsClient {
             return this.headers;
         }
 
-        public GetRepostedByOptions copy() {
-            GetRepostedByOptions c = new GetRepostedByOptions();
+        public GetRepostsOptions copy() {
+            GetRepostsOptions c = new GetRepostsOptions();
             
             
             
@@ -2061,166 +2357,6 @@ public final class PostsClient {
             
             
             
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.postFields = this.postFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #getById}.
-     */
-    public static final class GetByIdOptions {
-        
-        
-        private List<String> postFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        private List<String> mediaFields;
-        
-        
-        
-        private List<String> pollFields;
-        
-        
-        
-        private List<String> placeFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetByIdOptions() {}
-
-        public static GetByIdOptions builder() {
-            return new GetByIdOptions();
-        }
-
-        
-        
-        
-        
-        public GetByIdOptions postFields(List<String> postFields) {
-            this.postFields = postFields;
-            return this;
-        }
-
-        public List<String> getPostFields() {
-            return this.postFields;
-        }
-        
-        
-        
-        
-        
-        public GetByIdOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
-
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public GetByIdOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
-
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-        
-        public GetByIdOptions mediaFields(List<String> mediaFields) {
-            this.mediaFields = mediaFields;
-            return this;
-        }
-
-        public List<String> getMediaFields() {
-            return this.mediaFields;
-        }
-        
-        
-        
-        
-        
-        public GetByIdOptions pollFields(List<String> pollFields) {
-            this.pollFields = pollFields;
-            return this;
-        }
-
-        public List<String> getPollFields() {
-            return this.pollFields;
-        }
-        
-        
-        
-        
-        
-        public GetByIdOptions placeFields(List<String> placeFields) {
-            this.placeFields = placeFields;
-            return this;
-        }
-
-        public List<String> getPlaceFields() {
-            return this.placeFields;
-        }
-        
-        
-        
-        
-
-        public GetByIdOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetByIdOptions copy() {
-            GetByIdOptions c = new GetByIdOptions();
-            
-            
-            
             c.postFields = this.postFields;
             
             
@@ -2261,41 +2397,13 @@ public final class PostsClient {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
     /**
-     * Optional parameters for {@link #getCountsRecent}.
+     * Optional parameters for {@link #getPostDrafts}.
      */
-    public static final class GetCountsRecentOptions {
+    public static final class GetPostDraftsOptions {
         
         
-        private String startTime;
-        
-        
-        
-        private String endTime;
-        
-        
-        
-        private String sinceId;
-        
-        
-        
-        private String untilId;
-        
-        
-        
-        private String nextToken;
+        private Integer maxResults;
         
         
         
@@ -2303,93 +2411,33 @@ public final class PostsClient {
         
         
         
-        private String granularity;
-        
-        
-        
-        private String searchCountFields;
-        
-        
-        
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public GetCountsRecentOptions() {}
+        public GetPostDraftsOptions() {}
 
-        public static GetCountsRecentOptions builder() {
-            return new GetCountsRecentOptions();
+        public static GetPostDraftsOptions builder() {
+            return new GetPostDraftsOptions();
         }
 
         
         
         
         
-        public GetCountsRecentOptions startTime(String startTime) {
-            this.startTime = startTime;
+        public GetPostDraftsOptions maxResults(Integer maxResults) {
+            this.maxResults = maxResults;
             return this;
         }
 
-        public String getStartTime() {
-            return this.startTime;
+        public Integer getMaxResults() {
+            return this.maxResults;
         }
         
         
         
         
         
-        public GetCountsRecentOptions endTime(String endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public String getEndTime() {
-            return this.endTime;
-        }
-        
-        
-        
-        
-        
-        public GetCountsRecentOptions sinceId(String sinceId) {
-            this.sinceId = sinceId;
-            return this;
-        }
-
-        public String getSinceId() {
-            return this.sinceId;
-        }
-        
-        
-        
-        
-        
-        public GetCountsRecentOptions untilId(String untilId) {
-            this.untilId = untilId;
-            return this;
-        }
-
-        public String getUntilId() {
-            return this.untilId;
-        }
-        
-        
-        
-        
-        
-        public GetCountsRecentOptions nextToken(String nextToken) {
-            this.nextToken = nextToken;
-            return this;
-        }
-
-        public String getNextToken() {
-            return this.nextToken;
-        }
-        
-        
-        
-        
-        
-        public GetCountsRecentOptions paginationToken(String paginationToken) {
+        public GetPostDraftsOptions paginationToken(String paginationToken) {
             this.paginationToken = paginationToken;
             return this;
         }
@@ -2401,34 +2449,8 @@ public final class PostsClient {
         
         
         
-        
-        public GetCountsRecentOptions granularity(String granularity) {
-            this.granularity = granularity;
-            return this;
-        }
 
-        public String getGranularity() {
-            return this.granularity;
-        }
-        
-        
-        
-        
-        
-        public GetCountsRecentOptions searchCountFields(String searchCountFields) {
-            this.searchCountFields = searchCountFields;
-            return this;
-        }
-
-        public String getSearchCountFields() {
-            return this.searchCountFields;
-        }
-        
-        
-        
-        
-
-        public GetCountsRecentOptions header(String name, String value) {
+        public GetPostDraftsOptions header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -2437,47 +2459,17 @@ public final class PostsClient {
             return this.headers;
         }
 
-        public GetCountsRecentOptions copy() {
-            GetCountsRecentOptions c = new GetCountsRecentOptions();
+        public GetPostDraftsOptions copy() {
+            GetPostDraftsOptions c = new GetPostDraftsOptions();
             
             
             
-            c.startTime = this.startTime;
-            
-            
-            
-            
-            c.endTime = this.endTime;
-            
-            
-            
-            
-            c.sinceId = this.sinceId;
-            
-            
-            
-            
-            c.untilId = this.untilId;
-            
-            
-            
-            
-            c.nextToken = this.nextToken;
+            c.maxResults = this.maxResults;
             
             
             
             
             c.paginationToken = this.paginationToken;
-            
-            
-            
-            
-            c.granularity = this.granularity;
-            
-            
-            
-            
-            c.searchCountFields = this.searchCountFields;
             
             
             
@@ -2491,6 +2483,404 @@ public final class PostsClient {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetPostsAnalyticsResponse getAnalytics(List<String> ids, String startTime, String endTime) {
+        return getAnalytics(ids, startTime, endTime, new GetAnalyticsOptions());
+    }
+    
+
+    public Schemas.GetPostsAnalyticsResponse getAnalytics(List<String> ids, String startTime, String endTime, GetAnalyticsOptions options) {
+        
+        GetAnalyticsOptions opts = options != null ? options : new GetAnalyticsOptions();
+        
+        String path = "/2/tweets/analytics";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "ids", ids);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", startTime);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", endTime);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "granularity", opts.getGranularity());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "analytics.fields", opts.getAnalyticsFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetPostsAnalyticsResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetPostsByIdResponse getById(String id) {
+        return getById(id, new GetByIdOptions());
+    }
+    
+
+    public Schemas.GetPostsByIdResponse getById(String id, GetByIdOptions options) {
+        
+        GetByIdOptions opts = options != null ? options : new GetByIdOptions();
+        
+        String path = "/2/tweets/{id}";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetPostsByIdResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.DeletePostsResponse delete(String id) {
+        
+        String path = "/2/tweets/{id}";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "DELETE",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.DeletePostsResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.HidePostsReplyResponse hideReply(String tweetId, Schemas.HidePostsReplyRequest body) {
+        
+        String path = "/2/tweets/{tweet_id}/hidden";
+        
+        
+        path = path.replace("{tweet_id}", XClient.encodePathSegment(tweetId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "PUT",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.HidePostsReplyResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetPostsByIdsResponse getByIds(List<String> ids) {
+        return getByIds(ids, new GetByIdsOptions());
+    }
+    
+
+    public Schemas.GetPostsByIdsResponse getByIds(List<String> ids, GetByIdsOptions options) {
+        
+        GetByIdsOptions opts = options != null ? options : new GetByIdsOptions();
+        
+        String path = "/2/tweets";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "ids", ids);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetPostsByIdsResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.CreatePostsResponse create(Schemas.CreatePostsRequest body) {
+        
+        String path = "/2/tweets";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.CreatePostsResponse.class);
+        
+    }
+
+    
+    
 
 
 
@@ -2613,386 +3003,6 @@ public final class PostsClient {
                     GetQuotedOptions pageOpts = baseOpts.copy();
                     pageOpts.paginationToken(token);
                     return getQuoted(id, pageOpts);
-                },
-                initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetPostsLikingUsersResponse getLikingUsers(String id) {
-        return getLikingUsers(id, new GetLikingUsersOptions());
-    }
-    
-
-    public Schemas.GetPostsLikingUsersResponse getLikingUsers(String id, GetLikingUsersOptions options) {
-        
-        GetLikingUsersOptions opts = options != null ? options : new GetLikingUsersOptions();
-        
-        String path = "/2/tweets/{id}/liking_users";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetPostsLikingUsersResponse.class);
-        
-    }
-
-    
-    
-    
-    
-    
-
-    public Paginator<Schemas.GetPostsLikingUsersResponse> getLikingUsersPages(String id) {
-        return getLikingUsersPages(id, new GetLikingUsersOptions());
-    }
-
-    public Paginator<Schemas.GetPostsLikingUsersResponse> getLikingUsersPages(String id, GetLikingUsersOptions options) {
-        GetLikingUsersOptions baseOpts = options != null ? options.copy() : new GetLikingUsersOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    GetLikingUsersOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return getLikingUsers(id, pageOpts);
-                },
-                initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetPostsRepostsResponse getReposts(String id) {
-        return getReposts(id, new GetRepostsOptions());
-    }
-    
-
-    public Schemas.GetPostsRepostsResponse getReposts(String id, GetRepostsOptions options) {
-        
-        GetRepostsOptions opts = options != null ? options : new GetRepostsOptions();
-        
-        String path = "/2/tweets/{id}/retweets";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetPostsRepostsResponse.class);
-        
-    }
-
-    
-    
-    
-    
-    
-
-    public Paginator<Schemas.GetPostsRepostsResponse> getRepostsPages(String id) {
-        return getRepostsPages(id, new GetRepostsOptions());
-    }
-
-    public Paginator<Schemas.GetPostsRepostsResponse> getRepostsPages(String id, GetRepostsOptions options) {
-        GetRepostsOptions baseOpts = options != null ? options.copy() : new GetRepostsOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    GetRepostsOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return getReposts(id, pageOpts);
-                },
-                initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.SearchPostsAllResponse searchAll(String query) {
-        return searchAll(query, new SearchAllOptions());
-    }
-    
-
-    public Schemas.SearchPostsAllResponse searchAll(String query, SearchAllOptions options) {
-        
-        SearchAllOptions opts = options != null ? options : new SearchAllOptions();
-        
-        String path = "/2/tweets/search/all";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "query", query);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "since_id", opts.getSinceId());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "until_id", opts.getUntilId());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "next_token", opts.getNextToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "sort_order", opts.getSortOrder());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.SearchPostsAllResponse.class);
-        
-    }
-
-    
-    
-    
-    
-    
-
-    public Paginator<Schemas.SearchPostsAllResponse> searchAllPages(String query) {
-        return searchAllPages(query, new SearchAllOptions());
-    }
-
-    public Paginator<Schemas.SearchPostsAllResponse> searchAllPages(String query, SearchAllOptions options) {
-        SearchAllOptions baseOpts = options != null ? options.copy() : new SearchAllOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    SearchAllOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return searchAll(query, pageOpts);
                 },
                 initialToken);
     }
@@ -3165,16 +3175,142 @@ public final class PostsClient {
 
 
     
-    public Schemas.GetPostDraftsResponse getPostDrafts() {
-        return getPostDrafts(new GetPostDraftsOptions());
+    public Schemas.GetPostsCountsRecentResponse getCountsRecent(String query) {
+        return getCountsRecent(query, new GetCountsRecentOptions());
     }
     
 
-    public Schemas.GetPostDraftsResponse getPostDrafts(GetPostDraftsOptions options) {
+    public Schemas.GetPostsCountsRecentResponse getCountsRecent(String query, GetCountsRecentOptions options) {
         
-        GetPostDraftsOptions opts = options != null ? options : new GetPostDraftsOptions();
+        GetCountsRecentOptions opts = options != null ? options : new GetCountsRecentOptions();
         
-        String path = "/2/posts/drafts";
+        String path = "/2/tweets/counts/recent";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "query", query);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "since_id", opts.getSinceId());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "until_id", opts.getUntilId());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "next_token", opts.getNextToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "granularity", opts.getGranularity());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "search_count.fields", opts.getSearchCountFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetPostsCountsRecentResponse.class);
+        
+    }
+
+    
+    
+    
+    
+    
+
+    public Paginator<Schemas.GetPostsCountsRecentResponse> getCountsRecentPages(String query) {
+        return getCountsRecentPages(query, new GetCountsRecentOptions());
+    }
+
+    public Paginator<Schemas.GetPostsCountsRecentResponse> getCountsRecentPages(String query, GetCountsRecentOptions options) {
+        GetCountsRecentOptions baseOpts = options != null ? options.copy() : new GetCountsRecentOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    GetCountsRecentOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return getCountsRecent(query, pageOpts);
+                },
+                initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetPostsRepostedByResponse getRepostedBy(String id) {
+        return getRepostedBy(id, new GetRepostedByOptions());
+    }
+    
+
+    public Schemas.GetPostsRepostedByResponse getRepostedBy(String id, GetRepostedByOptions options) {
+        
+        GetRepostedByOptions opts = options != null ? options : new GetRepostedByOptions();
+        
+        String path = "/2/tweets/{id}/retweeted_by";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -3188,6 +3324,126 @@ public final class PostsClient {
         
         
         XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetPostsRepostedByResponse.class);
+        
+    }
+
+    
+    
+    
+    
+    
+
+    public Paginator<Schemas.GetPostsRepostedByResponse> getRepostedByPages(String id) {
+        return getRepostedByPages(id, new GetRepostedByOptions());
+    }
+
+    public Paginator<Schemas.GetPostsRepostedByResponse> getRepostedByPages(String id, GetRepostedByOptions options) {
+        GetRepostedByOptions baseOpts = options != null ? options.copy() : new GetRepostedByOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    GetRepostedByOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return getRepostedBy(id, pageOpts);
+                },
+                initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetPostsLikingUsersResponse getLikingUsers(String id) {
+        return getLikingUsers(id, new GetLikingUsersOptions());
+    }
+    
+
+    public Schemas.GetPostsLikingUsersResponse getLikingUsers(String id, GetLikingUsersOptions options) {
+        
+        GetLikingUsersOptions opts = options != null ? options : new GetLikingUsersOptions();
+        
+        String path = "/2/tweets/{id}/liking_users";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
         
         
         
@@ -3209,7 +3465,7 @@ public final class PostsClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetPostDraftsResponse.class);
+                Schemas.GetPostsLikingUsersResponse.class);
         
     }
 
@@ -3219,18 +3475,18 @@ public final class PostsClient {
     
     
 
-    public Paginator<Schemas.GetPostDraftsResponse> getPostDraftsPages() {
-        return getPostDraftsPages(new GetPostDraftsOptions());
+    public Paginator<Schemas.GetPostsLikingUsersResponse> getLikingUsersPages(String id) {
+        return getLikingUsersPages(id, new GetLikingUsersOptions());
     }
 
-    public Paginator<Schemas.GetPostDraftsResponse> getPostDraftsPages(GetPostDraftsOptions options) {
-        GetPostDraftsOptions baseOpts = options != null ? options.copy() : new GetPostDraftsOptions();
+    public Paginator<Schemas.GetPostsLikingUsersResponse> getLikingUsersPages(String id, GetLikingUsersOptions options) {
+        GetLikingUsersOptions baseOpts = options != null ? options.copy() : new GetLikingUsersOptions();
         String initialToken = baseOpts.getPaginationToken();
         return new Paginator<>(
                 token -> {
-                    GetPostDraftsOptions pageOpts = baseOpts.copy();
+                    GetLikingUsersOptions pageOpts = baseOpts.copy();
                     pageOpts.paginationToken(token);
-                    return getPostDrafts(pageOpts);
+                    return getLikingUsers(id, pageOpts);
                 },
                 initialToken);
     }
@@ -3245,37 +3501,153 @@ public final class PostsClient {
 
 
     
+    public Schemas.SearchPostsAllResponse searchAll(String query) {
+        return searchAll(query, new SearchAllOptions());
+    }
+    
 
-    public Schemas.CreatePostDraftResponse createPostDraft(Schemas.CreatePostDraftRequest body) {
+    public Schemas.SearchPostsAllResponse searchAll(String query, SearchAllOptions options) {
         
-        String path = "/2/posts/drafts";
+        SearchAllOptions opts = options != null ? options : new SearchAllOptions();
+        
+        String path = "/2/tweets/search/all";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
         
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+        
+        XClient.addQueryParam(queryParams, "query", query);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "since_id", opts.getSinceId());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "until_id", opts.getUntilId());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "next_token", opts.getNextToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "sort_order", opts.getSortOrder());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
+        
+        
         
 
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
 
-        Object requestBody = body;
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
+
+        Object requestBody = null;
         String contentType = "application/json";
 
         
         return client.sendJson(
-                "POST",
+                "GET",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.CreatePostDraftResponse.class);
+                Schemas.SearchPostsAllResponse.class);
         
     }
 
     
+    
+    
+    
+    
+
+    public Paginator<Schemas.SearchPostsAllResponse> searchAllPages(String query) {
+        return searchAllPages(query, new SearchAllOptions());
+    }
+
+    public Paginator<Schemas.SearchPostsAllResponse> searchAllPages(String query, SearchAllOptions options) {
+        SearchAllOptions baseOpts = options != null ? options.copy() : new SearchAllOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    SearchAllOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return searchAll(query, pageOpts);
+                },
+                initialToken);
+    }
     
 
 
@@ -3409,226 +3781,16 @@ public final class PostsClient {
 
 
     
-    public Schemas.GetPostsByIdsResponse getByIds(List<String> ids) {
-        return getByIds(ids, new GetByIdsOptions());
+    public Schemas.GetPostsRepostsResponse getReposts(String id) {
+        return getReposts(id, new GetRepostsOptions());
     }
     
 
-    public Schemas.GetPostsByIdsResponse getByIds(List<String> ids, GetByIdsOptions options) {
+    public Schemas.GetPostsRepostsResponse getReposts(String id, GetRepostsOptions options) {
         
-        GetByIdsOptions opts = options != null ? options : new GetByIdsOptions();
+        GetRepostsOptions opts = options != null ? options : new GetRepostsOptions();
         
-        String path = "/2/tweets";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "ids", ids);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetPostsByIdsResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.CreatePostsResponse create(Schemas.CreatePostsRequest body) {
-        
-        String path = "/2/tweets";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.CreatePostsResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetPostsAnalyticsResponse getAnalytics(List<String> ids, String startTime, String endTime) {
-        return getAnalytics(ids, startTime, endTime, new GetAnalyticsOptions());
-    }
-    
-
-    public Schemas.GetPostsAnalyticsResponse getAnalytics(List<String> ids, String startTime, String endTime, GetAnalyticsOptions options) {
-        
-        GetAnalyticsOptions opts = options != null ? options : new GetAnalyticsOptions();
-        
-        String path = "/2/tweets/analytics";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "ids", ids);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", startTime);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", endTime);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "granularity", opts.getGranularity());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "analytics.fields", opts.getAnalyticsFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetPostsAnalyticsResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetPostsRepostedByResponse getRepostedBy(String id) {
-        return getRepostedBy(id, new GetRepostedByOptions());
-    }
-    
-
-    public Schemas.GetPostsRepostedByResponse getRepostedBy(String id, GetRepostedByOptions options) {
-        
-        GetRepostedByOptions opts = options != null ? options : new GetRepostedByOptions();
-        
-        String path = "/2/tweets/{id}/retweeted_by";
+        String path = "/2/tweets/{id}/retweets";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -3651,96 +3813,6 @@ public final class PostsClient {
         
         
         
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetPostsRepostedByResponse.class);
-        
-    }
-
-    
-    
-    
-    
-    
-
-    public Paginator<Schemas.GetPostsRepostedByResponse> getRepostedByPages(String id) {
-        return getRepostedByPages(id, new GetRepostedByOptions());
-    }
-
-    public Paginator<Schemas.GetPostsRepostedByResponse> getRepostedByPages(String id, GetRepostedByOptions options) {
-        GetRepostedByOptions baseOpts = options != null ? options.copy() : new GetRepostedByOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    GetRepostedByOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return getRepostedBy(id, pageOpts);
-                },
-                initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetPostsByIdResponse getById(String id) {
-        return getById(id, new GetByIdOptions());
-    }
-    
-
-    public Schemas.GetPostsByIdResponse getById(String id, GetByIdOptions options) {
-        
-        GetByIdOptions opts = options != null ? options : new GetByIdOptions();
-        
-        String path = "/2/tweets/{id}";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
         XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
         
         
@@ -3793,12 +3865,112 @@ public final class PostsClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetPostsByIdResponse.class);
+                Schemas.GetPostsRepostsResponse.class);
         
     }
 
     
     
+    
+    
+    
+
+    public Paginator<Schemas.GetPostsRepostsResponse> getRepostsPages(String id) {
+        return getRepostsPages(id, new GetRepostsOptions());
+    }
+
+    public Paginator<Schemas.GetPostsRepostsResponse> getRepostsPages(String id, GetRepostsOptions options) {
+        GetRepostsOptions baseOpts = options != null ? options.copy() : new GetRepostsOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    GetRepostsOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return getReposts(id, pageOpts);
+                },
+                initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetPostDraftsResponse getPostDrafts() {
+        return getPostDrafts(new GetPostDraftsOptions());
+    }
+    
+
+    public Schemas.GetPostDraftsResponse getPostDrafts(GetPostDraftsOptions options) {
+        
+        GetPostDraftsOptions opts = options != null ? options : new GetPostDraftsOptions();
+        
+        String path = "/2/posts/drafts";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetPostDraftsResponse.class);
+        
+    }
+
+    
+    
+    
+    
+    
+
+    public Paginator<Schemas.GetPostDraftsResponse> getPostDraftsPages() {
+        return getPostDraftsPages(new GetPostDraftsOptions());
+    }
+
+    public Paginator<Schemas.GetPostDraftsResponse> getPostDraftsPages(GetPostDraftsOptions options) {
+        GetPostDraftsOptions baseOpts = options != null ? options.copy() : new GetPostDraftsOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    GetPostDraftsOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return getPostDrafts(pageOpts);
+                },
+                initialToken);
+    }
+    
 
 
 
@@ -3810,13 +3982,9 @@ public final class PostsClient {
 
     
 
-    public Schemas.DeletePostsResponse delete(String id) {
+    public Schemas.CreatePostDraftResponse createPostDraft(Schemas.CreatePostDraftRequest body) {
         
-        String path = "/2/tweets/{id}";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
+        String path = "/2/posts/drafts";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -3827,19 +3995,19 @@ public final class PostsClient {
 
         List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
 
-        Object requestBody = null;
+        Object requestBody = body;
         String contentType = "application/json";
 
         
         return client.sendJson(
-                "DELETE",
+                "POST",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.DeletePostsResponse.class);
+                Schemas.CreatePostDraftResponse.class);
         
     }
 
@@ -3890,174 +4058,6 @@ public final class PostsClient {
     }
 
     
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.HidePostsReplyResponse hideReply(String tweetId, Schemas.HidePostsReplyRequest body) {
-        
-        String path = "/2/tweets/{tweet_id}/hidden";
-        
-        
-        path = path.replace("{tweet_id}", XClient.encodePathSegment(tweetId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "PUT",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.HidePostsReplyResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetPostsCountsRecentResponse getCountsRecent(String query) {
-        return getCountsRecent(query, new GetCountsRecentOptions());
-    }
-    
-
-    public Schemas.GetPostsCountsRecentResponse getCountsRecent(String query, GetCountsRecentOptions options) {
-        
-        GetCountsRecentOptions opts = options != null ? options : new GetCountsRecentOptions();
-        
-        String path = "/2/tweets/counts/recent";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "query", query);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "since_id", opts.getSinceId());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "until_id", opts.getUntilId());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "next_token", opts.getNextToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "granularity", opts.getGranularity());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "search_count.fields", opts.getSearchCountFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetPostsCountsRecentResponse.class);
-        
-    }
-
-    
-    
-    
-    
-    
-
-    public Paginator<Schemas.GetPostsCountsRecentResponse> getCountsRecentPages(String query) {
-        return getCountsRecentPages(query, new GetCountsRecentOptions());
-    }
-
-    public Paginator<Schemas.GetPostsCountsRecentResponse> getCountsRecentPages(String query, GetCountsRecentOptions options) {
-        GetCountsRecentOptions baseOpts = options != null ? options.copy() : new GetCountsRecentOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    GetCountsRecentOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return getCountsRecent(query, pageOpts);
-                },
-                initialToken);
-    }
     
 
 }

@@ -42,6 +42,215 @@ public final class CallsClient {
 
 
 
+    /**
+     * Optional parameters for {@link #listScheduled}.
+     */
+    public static final class ListScheduledOptions {
+        
+        
+        private String startTime;
+        
+        
+        
+        private String endTime;
+        
+        
+        
+        private Integer maxResults;
+        
+        
+        
+        private List<String> scheduledCallFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> callFields;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public ListScheduledOptions() {}
+
+        public static ListScheduledOptions builder() {
+            return new ListScheduledOptions();
+        }
+
+        
+        
+        
+        
+        public ListScheduledOptions startTime(String startTime) {
+            this.startTime = startTime;
+            return this;
+        }
+
+        public String getStartTime() {
+            return this.startTime;
+        }
+        
+        
+        
+        
+        
+        public ListScheduledOptions endTime(String endTime) {
+            this.endTime = endTime;
+            return this;
+        }
+
+        public String getEndTime() {
+            return this.endTime;
+        }
+        
+        
+        
+        
+        
+        public ListScheduledOptions maxResults(Integer maxResults) {
+            this.maxResults = maxResults;
+            return this;
+        }
+
+        public Integer getMaxResults() {
+            return this.maxResults;
+        }
+        
+        
+        
+        
+        
+        public ListScheduledOptions scheduledCallFields(List<String> scheduledCallFields) {
+            this.scheduledCallFields = scheduledCallFields;
+            return this;
+        }
+
+        public List<String> getScheduledCallFields() {
+            return this.scheduledCallFields;
+        }
+        
+        
+        
+        
+        
+        public ListScheduledOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public ListScheduledOptions callFields(List<String> callFields) {
+            this.callFields = callFields;
+            return this;
+        }
+
+        public List<String> getCallFields() {
+            return this.callFields;
+        }
+        
+        
+        
+        
+        
+        public ListScheduledOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+
+        public ListScheduledOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public ListScheduledOptions copy() {
+            ListScheduledOptions c = new ListScheduledOptions();
+            
+            
+            
+            c.startTime = this.startTime;
+            
+            
+            
+            
+            c.endTime = this.endTime;
+            
+            
+            
+            
+            c.maxResults = this.maxResults;
+            
+            
+            
+            
+            c.scheduledCallFields = this.scheduledCallFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.callFields = this.callFields;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -149,14 +358,6 @@ public final class CallsClient {
             return c;
         }
     }
-
-
-
-
-
-
-
-
 
 
 
@@ -411,198 +612,95 @@ public final class CallsClient {
 
 
 
-    /**
-     * Optional parameters for {@link #listScheduled}.
-     */
-    public static final class ListScheduledOptions {
-        
-        
-        private String startTime;
-        
-        
-        
-        private String endTime;
-        
-        
-        
-        private Integer maxResults;
-        
-        
-        
-        private List<String> scheduledCallFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> callFields;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
 
-        public ListScheduledOptions() {}
 
-        public static ListScheduledOptions builder() {
-            return new ListScheduledOptions();
-        }
 
-        
-        
-        
-        
-        public ListScheduledOptions startTime(String startTime) {
-            this.startTime = startTime;
-            return this;
-        }
 
-        public String getStartTime() {
-            return this.startTime;
-        }
-        
-        
-        
-        
-        
-        public ListScheduledOptions endTime(String endTime) {
-            this.endTime = endTime;
-            return this;
-        }
 
-        public String getEndTime() {
-            return this.endTime;
-        }
-        
-        
-        
-        
-        
-        public ListScheduledOptions maxResults(Integer maxResults) {
-            this.maxResults = maxResults;
-            return this;
-        }
 
-        public Integer getMaxResults() {
-            return this.maxResults;
-        }
-        
-        
-        
-        
-        
-        public ListScheduledOptions scheduledCallFields(List<String> scheduledCallFields) {
-            this.scheduledCallFields = scheduledCallFields;
-            return this;
-        }
 
-        public List<String> getScheduledCallFields() {
-            return this.scheduledCallFields;
-        }
-        
-        
-        
-        
-        
-        public ListScheduledOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
 
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public ListScheduledOptions callFields(List<String> callFields) {
-            this.callFields = callFields;
-            return this;
-        }
+    
+    public Schemas.ListScheduledCallsResponse listScheduled() {
+        return listScheduled(new ListScheduledOptions());
+    }
+    
 
-        public List<String> getCallFields() {
-            return this.callFields;
-        }
+    public Schemas.ListScheduledCallsResponse listScheduled(ListScheduledOptions options) {
         
+        ListScheduledOptions opts = options != null ? options : new ListScheduledOptions();
         
+        String path = "/2/calls/scheduled";
         
-        
-        
-        public ListScheduledOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
 
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
+        Map<String, String> queryParams = new LinkedHashMap<>();
         
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "scheduled_call.fields", opts.getScheduledCallFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "call.fields", opts.getCallFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
         
         
         
 
-        public ListScheduledOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
 
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
 
-        public ListScheduledOptions copy() {
-            ListScheduledOptions c = new ListScheduledOptions();
-            
-            
-            
-            c.startTime = this.startTime;
-            
-            
-            
-            
-            c.endTime = this.endTime;
-            
-            
-            
-            
-            c.maxResults = this.maxResults;
-            
-            
-            
-            
-            c.scheduledCallFields = this.scheduledCallFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.callFields = this.callFields;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.ListScheduledCallsResponse.class);
+        
     }
 
+    
+    
 
 
 
@@ -611,6 +709,128 @@ public final class CallsClient {
 
 
 
+
+    
+
+    public Schemas.ScheduleCallResponse scheduleCall(Schemas.ScheduleCallRequest body) {
+        
+        String path = "/2/calls/scheduled";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.ScheduleCallResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.CreateCallResponse createCall(Schemas.CreateCallRequest body) {
+        
+        String path = "/2/calls";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.CreateCallResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.JoinCallResponse joinCall(String id, Schemas.JoinCallRequest body) {
+        
+        String path = "/2/calls/{id}/join";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.JoinCallResponse.class);
+        
+    }
+
+    
+    
 
 
 
@@ -738,48 +958,6 @@ public final class CallsClient {
 
     
 
-    public Schemas.CreateCallResponse createCall(Schemas.CreateCallRequest body) {
-        
-        String path = "/2/calls";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.CreateCallResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
     public Schemas.RespondToScheduledCallResponse respondToScheduledCall(String id, Schemas.RespondToScheduledCallRequest body) {
         
         String path = "/2/calls/scheduled/{id}/rsvp";
@@ -810,52 +988,6 @@ public final class CallsClient {
                 contentType,
                 securitySchemes,
                 Schemas.RespondToScheduledCallResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.JoinCallResponse joinCall(String id, Schemas.JoinCallRequest body) {
-        
-        String path = "/2/calls/{id}/join";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.JoinCallResponse.class);
         
     }
 
@@ -1048,138 +1180,6 @@ public final class CallsClient {
                 contentType,
                 securitySchemes,
                 Schemas.CancelScheduledCallResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.ListScheduledCallsResponse listScheduled() {
-        return listScheduled(new ListScheduledOptions());
-    }
-    
-
-    public Schemas.ListScheduledCallsResponse listScheduled(ListScheduledOptions options) {
-        
-        ListScheduledOptions opts = options != null ? options : new ListScheduledOptions();
-        
-        String path = "/2/calls/scheduled";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "scheduled_call.fields", opts.getScheduledCallFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "call.fields", opts.getCallFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.ListScheduledCallsResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.ScheduleCallResponse scheduleCall(Schemas.ScheduleCallRequest body) {
-        
-        String path = "/2/calls/scheduled";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.ScheduleCallResponse.class);
         
     }
 

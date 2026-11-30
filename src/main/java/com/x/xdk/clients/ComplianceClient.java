@@ -43,6 +43,223 @@ public final class ComplianceClient {
 
 
     /**
+     * Optional parameters for {@link #getJobs}.
+     */
+    public static final class GetJobsOptions {
+        
+        
+        private String status;
+        
+        
+        
+        private List<String> complianceJobFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetJobsOptions() {}
+
+        public static GetJobsOptions builder() {
+            return new GetJobsOptions();
+        }
+
+        
+        
+        
+        
+        public GetJobsOptions status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        public String getStatus() {
+            return this.status;
+        }
+        
+        
+        
+        
+        
+        public GetJobsOptions complianceJobFields(List<String> complianceJobFields) {
+            this.complianceJobFields = complianceJobFields;
+            return this;
+        }
+
+        public List<String> getComplianceJobFields() {
+            return this.complianceJobFields;
+        }
+        
+        
+        
+        
+
+        public GetJobsOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetJobsOptions copy() {
+            GetJobsOptions c = new GetJobsOptions();
+            
+            
+            
+            c.status = this.status;
+            
+            
+            
+            
+            c.complianceJobFields = this.complianceJobFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #createJobs}.
+     */
+    public static final class CreateJobsOptions {
+        
+        
+        private List<String> complianceJobFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public CreateJobsOptions() {}
+
+        public static CreateJobsOptions builder() {
+            return new CreateJobsOptions();
+        }
+
+        
+        
+        
+        
+        public CreateJobsOptions complianceJobFields(List<String> complianceJobFields) {
+            this.complianceJobFields = complianceJobFields;
+            return this;
+        }
+
+        public List<String> getComplianceJobFields() {
+            return this.complianceJobFields;
+        }
+        
+        
+        
+        
+
+        public CreateJobsOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public CreateJobsOptions copy() {
+            CreateJobsOptions c = new CreateJobsOptions();
+            
+            
+            
+            c.complianceJobFields = this.complianceJobFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #uploadJobSubmission}.
+     */
+    public static final class UploadJobSubmissionOptions {
+        
+        
+        private List<String> complianceJobFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public UploadJobSubmissionOptions() {}
+
+        public static UploadJobSubmissionOptions builder() {
+            return new UploadJobSubmissionOptions();
+        }
+
+        
+        
+        
+        
+        public UploadJobSubmissionOptions complianceJobFields(List<String> complianceJobFields) {
+            this.complianceJobFields = complianceJobFields;
+            return this;
+        }
+
+        public List<String> getComplianceJobFields() {
+            return this.complianceJobFields;
+        }
+        
+        
+        
+        
+
+        public UploadJobSubmissionOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public UploadJobSubmissionOptions copy() {
+            UploadJobSubmissionOptions c = new UploadJobSubmissionOptions();
+            
+            
+            
+            c.complianceJobFields = this.complianceJobFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
      * Optional parameters for {@link #downloadJobResults}.
      */
     public static final class DownloadJobResultsOptions {
@@ -237,222 +454,189 @@ public final class ComplianceClient {
 
 
 
-    /**
-     * Optional parameters for {@link #uploadJobSubmission}.
-     */
-    public static final class UploadJobSubmissionOptions {
-        
-        
-        private List<String> complianceJobFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
 
-        public UploadJobSubmissionOptions() {}
 
-        public static UploadJobSubmissionOptions builder() {
-            return new UploadJobSubmissionOptions();
-        }
 
-        
-        
-        
-        
-        public UploadJobSubmissionOptions complianceJobFields(List<String> complianceJobFields) {
-            this.complianceJobFields = complianceJobFields;
-            return this;
-        }
 
-        public List<String> getComplianceJobFields() {
-            return this.complianceJobFields;
-        }
+
+
+
+
+    
+    public Schemas.GetComplianceJobsResponse getJobs(String type) {
+        return getJobs(type, new GetJobsOptions());
+    }
+    
+
+    public Schemas.GetComplianceJobsResponse getJobs(String type, GetJobsOptions options) {
         
+        GetJobsOptions opts = options != null ? options : new GetJobsOptions();
         
-        
+        String path = "/2/compliance/jobs";
         
 
-        public UploadJobSubmissionOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "type", type);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "status", opts.getStatus());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "compliance_job.fields", opts.getComplianceJobFields());
+        
+        
+        
 
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
 
-        public UploadJobSubmissionOptions copy() {
-            UploadJobSubmissionOptions c = new UploadJobSubmissionOptions();
-            
-            
-            
-            c.complianceJobFields = this.complianceJobFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetComplianceJobsResponse.class);
+        
     }
 
+    
+    
 
 
 
 
 
-    /**
-     * Optional parameters for {@link #getJobs}.
-     */
-    public static final class GetJobsOptions {
-        
-        
-        private String status;
-        
-        
-        
-        private List<String> complianceJobFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
 
-        public GetJobsOptions() {}
 
-        public static GetJobsOptions builder() {
-            return new GetJobsOptions();
-        }
 
-        
-        
-        
-        
-        public GetJobsOptions status(String status) {
-            this.status = status;
-            return this;
-        }
 
-        public String getStatus() {
-            return this.status;
-        }
-        
-        
-        
-        
-        
-        public GetJobsOptions complianceJobFields(List<String> complianceJobFields) {
-            this.complianceJobFields = complianceJobFields;
-            return this;
-        }
+    
+    public Schemas.CreateComplianceJobsResponse createJobs(Schemas.CreateComplianceJobsRequest body) {
+        return createJobs(body, new CreateJobsOptions());
+    }
+    
 
-        public List<String> getComplianceJobFields() {
-            return this.complianceJobFields;
-        }
+    public Schemas.CreateComplianceJobsResponse createJobs(Schemas.CreateComplianceJobsRequest body, CreateJobsOptions options) {
         
+        CreateJobsOptions opts = options != null ? options : new CreateJobsOptions();
+        
+        String path = "/2/compliance/jobs";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "compliance_job.fields", opts.getComplianceJobFields());
         
         
         
 
-        public GetJobsOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
 
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
+        List<String> securitySchemes = Arrays.asList("BearerToken");
 
-        public GetJobsOptions copy() {
-            GetJobsOptions c = new GetJobsOptions();
-            
-            
-            
-            c.status = this.status;
-            
-            
-            
-            
-            c.complianceJobFields = this.complianceJobFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.CreateComplianceJobsResponse.class);
+        
     }
 
+    
+    
 
 
 
 
 
-    /**
-     * Optional parameters for {@link #createJobs}.
-     */
-    public static final class CreateJobsOptions {
-        
-        
-        private List<String> complianceJobFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
 
-        public CreateJobsOptions() {}
 
-        public static CreateJobsOptions builder() {
-            return new CreateJobsOptions();
-        }
 
-        
-        
-        
-        
-        public CreateJobsOptions complianceJobFields(List<String> complianceJobFields) {
-            this.complianceJobFields = complianceJobFields;
-            return this;
-        }
 
-        public List<String> getComplianceJobFields() {
-            return this.complianceJobFields;
-        }
+    
+    public Schemas.UploadComplianceJobSubmissionResponse uploadJobSubmission(String id, String token, byte[] body) {
+        return uploadJobSubmission(id, token, body, new UploadJobSubmissionOptions());
+    }
+    
+
+    public Schemas.UploadComplianceJobSubmissionResponse uploadJobSubmission(String id, String token, byte[] body, UploadJobSubmissionOptions options) {
+        
+        UploadJobSubmissionOptions opts = options != null ? options : new UploadJobSubmissionOptions();
+        
+        String path = "/2/compliance/jobs/{id}/upload";
         
         
+        path = path.replace("{id}", XClient.encodePathSegment(id));
         
         
 
-        public CreateJobsOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "token", token);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "compliance_job.fields", opts.getComplianceJobFields());
+        
+        
+        
 
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
 
-        public CreateJobsOptions copy() {
-            CreateJobsOptions c = new CreateJobsOptions();
-            
-            
-            
-            c.complianceJobFields = this.complianceJobFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = body;
+        String contentType = "application/octet-stream";
+
+        
+        return client.sendJson(
+                "PUT",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.UploadComplianceJobSubmissionResponse.class);
+        
     }
 
-
-
-
-
+    
+    
 
 
 
@@ -627,190 +811,6 @@ public final class ComplianceClient {
                 contentType,
                 securitySchemes,
                 Schemas.DeleteComplianceJobsByIdResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.UploadComplianceJobSubmissionResponse uploadJobSubmission(String id, String token, byte[] body) {
-        return uploadJobSubmission(id, token, body, new UploadJobSubmissionOptions());
-    }
-    
-
-    public Schemas.UploadComplianceJobSubmissionResponse uploadJobSubmission(String id, String token, byte[] body, UploadJobSubmissionOptions options) {
-        
-        UploadJobSubmissionOptions opts = options != null ? options : new UploadJobSubmissionOptions();
-        
-        String path = "/2/compliance/jobs/{id}/upload";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "token", token);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "compliance_job.fields", opts.getComplianceJobFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = body;
-        String contentType = "application/octet-stream";
-
-        
-        return client.sendJson(
-                "PUT",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.UploadComplianceJobSubmissionResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetComplianceJobsResponse getJobs(String type) {
-        return getJobs(type, new GetJobsOptions());
-    }
-    
-
-    public Schemas.GetComplianceJobsResponse getJobs(String type, GetJobsOptions options) {
-        
-        GetJobsOptions opts = options != null ? options : new GetJobsOptions();
-        
-        String path = "/2/compliance/jobs";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "type", type);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "status", opts.getStatus());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "compliance_job.fields", opts.getComplianceJobFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetComplianceJobsResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.CreateComplianceJobsResponse createJobs(Schemas.CreateComplianceJobsRequest body) {
-        return createJobs(body, new CreateJobsOptions());
-    }
-    
-
-    public Schemas.CreateComplianceJobsResponse createJobs(Schemas.CreateComplianceJobsRequest body, CreateJobsOptions options) {
-        
-        CreateJobsOptions opts = options != null ? options : new CreateJobsOptions();
-        
-        String path = "/2/compliance/jobs";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "compliance_job.fields", opts.getComplianceJobFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.CreateComplianceJobsResponse.class);
         
     }
 

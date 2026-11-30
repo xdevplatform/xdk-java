@@ -38,13 +38,8 @@ public class CommunityNotesStructureTest {
         
         
         assertTrue(
-                declared.contains("create"),
-                "Expected method create on CommunityNotesClient");
-        
-        
-        assertTrue(
-                declared.contains("evaluate"),
-                "Expected method evaluate on CommunityNotesClient");
+                declared.contains("delete"),
+                "Expected method delete on CommunityNotesClient");
         
         
         assertTrue(
@@ -57,8 +52,13 @@ public class CommunityNotesStructureTest {
         
         
         assertTrue(
-                declared.contains("delete"),
-                "Expected method delete on CommunityNotesClient");
+                declared.contains("create"),
+                "Expected method create on CommunityNotesClient");
+        
+        
+        assertTrue(
+                declared.contains("evaluate"),
+                "Expected method evaluate on CommunityNotesClient");
         
         
     }

@@ -14,7 +14,7 @@ Official Java SDK for the X API v2 (Java 17+).
 <dependency>
     <groupId>com.x</groupId>
     <artifactId>xdk</artifactId>
-    <version>0.2.0</version>
+    <version>0.3.0</version>
 </dependency>
 ```
 
@@ -43,7 +43,7 @@ System.out.println(user.getData());
 ## Pagination & Streaming
 
 - Paginated operations have `*Pages(...)` variants returning `Paginator<T>` (implementing `Iterable<T>`) for automatic cursor-based iteration.
-- Streaming operations return `EventStream<T>` (implementing `Iterable<T>` and `AutoCloseable`) with incremental UTF-8 line decoding and exponential backoff reconnection.
+- Streaming operations return `EventStream<T>` (implementing `Iterable<T>` and `AutoCloseable`) with incremental UTF-8 line decoding, exponential backoff reconnection, heartbeat callbacks (`onKeepAlive`), `reconnectOnClose`, and opt-in `idleTimeout` (e.g. `Duration.ofSeconds(60)`) to recover silently stalled connections.
 
 ## Examples & Continuous Canary
 

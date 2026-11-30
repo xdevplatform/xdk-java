@@ -287,10 +287,6 @@ public final class CommunityNotesClient {
 
 
 
-
-
-
-
     /**
      * Optional parameters for {@link #searchWritten}.
      */
@@ -394,6 +390,10 @@ public final class CommunityNotesClient {
             return c;
         }
     }
+
+
+
+
 
 
 
@@ -542,51 +542,13 @@ public final class CommunityNotesClient {
 
     
 
-    public Schemas.CreateCommunityNotesResponse create(Schemas.CreateCommunityNotesRequest body) {
+    public Schemas.DeleteCommunityNotesResponse delete(String id) {
         
-        String path = "/2/notes";
+        String path = "/2/notes/{id}";
         
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
         
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        path = path.replace("{id}", XClient.encodePathSegment(id));
         
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.CreateCommunityNotesResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.EvaluateCommunityNotesResponse evaluate(Schemas.EvaluateCommunityNotesRequest body) {
-        
-        String path = "/2/notes/evaluate";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -597,19 +559,19 @@ public final class CommunityNotesClient {
 
         List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
 
-        Object requestBody = body;
+        Object requestBody = null;
         String contentType = "application/json";
 
         
         return client.sendJson(
-                "POST",
+                "DELETE",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.EvaluateCommunityNotesResponse.class);
+                Schemas.DeleteCommunityNotesResponse.class);
         
     }
 
@@ -718,13 +680,9 @@ public final class CommunityNotesClient {
 
     
 
-    public Schemas.DeleteCommunityNotesResponse delete(String id) {
+    public Schemas.CreateCommunityNotesResponse create(Schemas.CreateCommunityNotesRequest body) {
         
-        String path = "/2/notes/{id}";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
+        String path = "/2/notes";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -735,19 +693,61 @@ public final class CommunityNotesClient {
 
         List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
 
-        Object requestBody = null;
+        Object requestBody = body;
         String contentType = "application/json";
 
         
         return client.sendJson(
-                "DELETE",
+                "POST",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.DeleteCommunityNotesResponse.class);
+                Schemas.CreateCommunityNotesResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.EvaluateCommunityNotesResponse evaluate(Schemas.EvaluateCommunityNotesRequest body) {
+        
+        String path = "/2/notes/evaluate";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.EvaluateCommunityNotesResponse.class);
         
     }
 

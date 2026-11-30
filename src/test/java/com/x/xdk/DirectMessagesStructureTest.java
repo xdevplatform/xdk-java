@@ -29,17 +29,27 @@ public class DirectMessagesStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
+                declared.contains("createByParticipantId"),
+                "Expected method createByParticipantId on DirectMessagesClient");
+        
+        
+        assertTrue(
+                declared.contains("createConversation"),
+                "Expected method createConversation on DirectMessagesClient");
+        
+        
+        assertTrue(
+                declared.contains("dmConversationsMediaDownload"),
+                "Expected method dmConversationsMediaDownload on DirectMessagesClient");
+        
+        
+        assertTrue(
                 declared.contains("getEvents"),
                 "Expected method getEvents on DirectMessagesClient");
         
         assertTrue(
                 declared.contains("getEventsPages"),
                 "Expected pagination helper getEventsPages on DirectMessagesClient");
-        
-        
-        assertTrue(
-                declared.contains("createByConversationId"),
-                "Expected method createByConversationId on DirectMessagesClient");
         
         
         assertTrue(
@@ -52,8 +62,12 @@ public class DirectMessagesStructureTest {
         
         
         assertTrue(
-                declared.contains("createByParticipantId"),
-                "Expected method createByParticipantId on DirectMessagesClient");
+                declared.contains("getEventsByParticipantId"),
+                "Expected method getEventsByParticipantId on DirectMessagesClient");
+        
+        assertTrue(
+                declared.contains("getEventsByParticipantIdPages"),
+                "Expected pagination helper getEventsByParticipantIdPages on DirectMessagesClient");
         
         
         assertTrue(
@@ -67,22 +81,8 @@ public class DirectMessagesStructureTest {
         
         
         assertTrue(
-                declared.contains("createConversation"),
-                "Expected method createConversation on DirectMessagesClient");
-        
-        
-        assertTrue(
-                declared.contains("getEventsByParticipantId"),
-                "Expected method getEventsByParticipantId on DirectMessagesClient");
-        
-        assertTrue(
-                declared.contains("getEventsByParticipantIdPages"),
-                "Expected pagination helper getEventsByParticipantIdPages on DirectMessagesClient");
-        
-        
-        assertTrue(
-                declared.contains("dmConversationsMediaDownload"),
-                "Expected method dmConversationsMediaDownload on DirectMessagesClient");
+                declared.contains("createByConversationId"),
+                "Expected method createByConversationId on DirectMessagesClient");
         
         
     }

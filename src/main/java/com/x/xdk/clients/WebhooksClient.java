@@ -42,6 +42,18 @@ public final class WebhooksClient {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
     /**
      * Optional parameters for {@link #get}.
      */
@@ -131,9 +143,131 @@ public final class WebhooksClient {
 
 
 
+    
+
+    public Schemas.GetWebhooksStreamLinksResponse getStreamLinks() {
+        
+        String path = "/2/tweets/search/webhooks";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetWebhooksStreamLinksResponse.class);
+        
+    }
+
+    
+    
 
 
 
+
+
+
+
+
+
+    
+
+    public Schemas.CreateWebhooksStreamLinkResponse createStreamLink(String webhookId) {
+        
+        String path = "/2/tweets/search/webhooks/{webhook_id}";
+        
+        
+        path = path.replace("{webhook_id}", XClient.encodePathSegment(webhookId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.CreateWebhooksStreamLinkResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.DeleteWebhooksStreamLinkResponse deleteStreamLink(String webhookId) {
+        
+        String path = "/2/tweets/search/webhooks/{webhook_id}";
+        
+        
+        path = path.replace("{webhook_id}", XClient.encodePathSegment(webhookId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "DELETE",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.DeleteWebhooksStreamLinkResponse.class);
+        
+    }
+
+    
+    
 
 
 
@@ -283,98 +417,6 @@ public final class WebhooksClient {
 
     
 
-    public Schemas.CreateWebhooksStreamLinkResponse createStreamLink(String webhookId) {
-        
-        String path = "/2/tweets/search/webhooks/{webhook_id}";
-        
-        
-        path = path.replace("{webhook_id}", XClient.encodePathSegment(webhookId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.CreateWebhooksStreamLinkResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.DeleteWebhooksStreamLinkResponse deleteStreamLink(String webhookId) {
-        
-        String path = "/2/tweets/search/webhooks/{webhook_id}";
-        
-        
-        path = path.replace("{webhook_id}", XClient.encodePathSegment(webhookId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "DELETE",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.DeleteWebhooksStreamLinkResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
     public Schemas.ValidateWebhooksResponse validate(String webhookId) {
         
         String path = "/2/webhooks/{webhook_id}";
@@ -451,48 +493,6 @@ public final class WebhooksClient {
                 contentType,
                 securitySchemes,
                 Schemas.DeleteWebhooksResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.GetWebhooksStreamLinksResponse getStreamLinks() {
-        
-        String path = "/2/tweets/search/webhooks";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetWebhooksStreamLinksResponse.class);
         
     }
 

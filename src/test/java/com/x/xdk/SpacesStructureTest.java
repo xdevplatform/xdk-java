@@ -29,11 +29,6 @@ public class SpacesStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
-                declared.contains("getById"),
-                "Expected method getById on SpacesClient");
-        
-        
-        assertTrue(
                 declared.contains("getBuyers"),
                 "Expected method getBuyers on SpacesClient");
         
@@ -43,13 +38,18 @@ public class SpacesStructureTest {
         
         
         assertTrue(
+                declared.contains("getByIds"),
+                "Expected method getByIds on SpacesClient");
+        
+        
+        assertTrue(
                 declared.contains("search"),
                 "Expected method search on SpacesClient");
         
         
         assertTrue(
-                declared.contains("getByCreatorIds"),
-                "Expected method getByCreatorIds on SpacesClient");
+                declared.contains("getById"),
+                "Expected method getById on SpacesClient");
         
         
         assertTrue(
@@ -62,8 +62,8 @@ public class SpacesStructureTest {
         
         
         assertTrue(
-                declared.contains("getByIds"),
-                "Expected method getByIds on SpacesClient");
+                declared.contains("getByCreatorIds"),
+                "Expected method getByCreatorIds on SpacesClient");
         
         
     }

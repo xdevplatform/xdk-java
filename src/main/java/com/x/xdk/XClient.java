@@ -11,53 +11,53 @@ import com.x.xdk.auth.OAuth1;
 import com.x.xdk.auth.OAuth2Pkce;
 import com.x.xdk.auth.OAuth2Token;
 
-import com.x.xdk.clients.NewsClient;
-
-import com.x.xdk.clients.ActivityClient;
-
-import com.x.xdk.clients.UsersClient;
-
-import com.x.xdk.clients.SpacesClient;
-
-import com.x.xdk.clients.AccountActivityClient;
-
-import com.x.xdk.clients.MediaClient;
-
-import com.x.xdk.clients.AccountClient;
-
-import com.x.xdk.clients.UsageClient;
-
-import com.x.xdk.clients.GeneralClient;
-
-import com.x.xdk.clients.BroadcastsClient;
-
-import com.x.xdk.clients.StreamClient;
-
-import com.x.xdk.clients.WebhooksClient;
-
 import com.x.xdk.clients.CallsClient;
-
-import com.x.xdk.clients.CommunitiesClient;
-
-import com.x.xdk.clients.BotsClient;
-
-import com.x.xdk.clients.DirectMessagesClient;
-
-import com.x.xdk.clients.ComplianceClient;
-
-import com.x.xdk.clients.ChatClient;
-
-import com.x.xdk.clients.ArticlesClient;
-
-import com.x.xdk.clients.ConnectionsClient;
-
-import com.x.xdk.clients.TrendsClient;
-
-import com.x.xdk.clients.PostsClient;
 
 import com.x.xdk.clients.ListsClient;
 
+import com.x.xdk.clients.SpacesClient;
+
+import com.x.xdk.clients.AccountClient;
+
+import com.x.xdk.clients.ComplianceClient;
+
+import com.x.xdk.clients.UsersClient;
+
+import com.x.xdk.clients.DirectMessagesClient;
+
+import com.x.xdk.clients.GeneralClient;
+
+import com.x.xdk.clients.TrendsClient;
+
+import com.x.xdk.clients.AccountActivityClient;
+
+import com.x.xdk.clients.ConnectionsClient;
+
+import com.x.xdk.clients.BotsClient;
+
+import com.x.xdk.clients.StreamClient;
+
+import com.x.xdk.clients.BroadcastsClient;
+
+import com.x.xdk.clients.ChatClient;
+
+import com.x.xdk.clients.ActivityClient;
+
+import com.x.xdk.clients.NewsClient;
+
+import com.x.xdk.clients.MediaClient;
+
 import com.x.xdk.clients.CommunityNotesClient;
+
+import com.x.xdk.clients.WebhooksClient;
+
+import com.x.xdk.clients.PostsClient;
+
+import com.x.xdk.clients.UsageClient;
+
+import com.x.xdk.clients.ArticlesClient;
+
+import com.x.xdk.clients.CommunitiesClient;
 
 import com.x.xdk.http.HttpTransport;
 import com.x.xdk.http.JdkHttpTransport;
@@ -78,8 +78,8 @@ import java.util.Set;
  * Primary client for interacting with the X API v2.
  */
 public final class XClient implements AutoCloseable {
-    public static final String VERSION = "0.2.0";
-    public static final String USER_AGENT = "xdk-java/0.2.0";
+    public static final String VERSION = "0.3.0";
+    public static final String USER_AGENT = "xdk-java/0.3.0";
     private static final Set<Integer> RETRYABLE_STATUSES = Set.of(429, 500, 502, 503, 504);
 
     private final String baseUrl;
@@ -95,53 +95,53 @@ public final class XClient implements AutoCloseable {
     private final ObjectMapper objectMapper;
 
 
-    private final NewsClient news;
-
-    private final ActivityClient activity;
-
-    private final UsersClient users;
-
-    private final SpacesClient spaces;
-
-    private final AccountActivityClient accountActivity;
-
-    private final MediaClient media;
-
-    private final AccountClient account;
-
-    private final UsageClient usage;
-
-    private final GeneralClient general;
-
-    private final BroadcastsClient broadcasts;
-
-    private final StreamClient stream;
-
-    private final WebhooksClient webhooks;
-
     private final CallsClient calls;
-
-    private final CommunitiesClient communities;
-
-    private final BotsClient bots;
-
-    private final DirectMessagesClient directMessages;
-
-    private final ComplianceClient compliance;
-
-    private final ChatClient chat;
-
-    private final ArticlesClient articles;
-
-    private final ConnectionsClient connections;
-
-    private final TrendsClient trends;
-
-    private final PostsClient posts;
 
     private final ListsClient lists;
 
+    private final SpacesClient spaces;
+
+    private final AccountClient account;
+
+    private final ComplianceClient compliance;
+
+    private final UsersClient users;
+
+    private final DirectMessagesClient directMessages;
+
+    private final GeneralClient general;
+
+    private final TrendsClient trends;
+
+    private final AccountActivityClient accountActivity;
+
+    private final ConnectionsClient connections;
+
+    private final BotsClient bots;
+
+    private final StreamClient stream;
+
+    private final BroadcastsClient broadcasts;
+
+    private final ChatClient chat;
+
+    private final ActivityClient activity;
+
+    private final NewsClient news;
+
+    private final MediaClient media;
+
     private final CommunityNotesClient communityNotes;
+
+    private final WebhooksClient webhooks;
+
+    private final PostsClient posts;
+
+    private final UsageClient usage;
+
+    private final ArticlesClient articles;
+
+    private final CommunitiesClient communities;
 
 
     public XClient() {
@@ -172,53 +172,53 @@ public final class XClient implements AutoCloseable {
                         .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
 
-        this.news = new NewsClient(this);
-
-        this.activity = new ActivityClient(this);
-
-        this.users = new UsersClient(this);
-
-        this.spaces = new SpacesClient(this);
-
-        this.accountActivity = new AccountActivityClient(this);
-
-        this.media = new MediaClient(this);
-
-        this.account = new AccountClient(this);
-
-        this.usage = new UsageClient(this);
-
-        this.general = new GeneralClient(this);
-
-        this.broadcasts = new BroadcastsClient(this);
-
-        this.stream = new StreamClient(this);
-
-        this.webhooks = new WebhooksClient(this);
-
         this.calls = new CallsClient(this);
-
-        this.communities = new CommunitiesClient(this);
-
-        this.bots = new BotsClient(this);
-
-        this.directMessages = new DirectMessagesClient(this);
-
-        this.compliance = new ComplianceClient(this);
-
-        this.chat = new ChatClient(this);
-
-        this.articles = new ArticlesClient(this);
-
-        this.connections = new ConnectionsClient(this);
-
-        this.trends = new TrendsClient(this);
-
-        this.posts = new PostsClient(this);
 
         this.lists = new ListsClient(this);
 
+        this.spaces = new SpacesClient(this);
+
+        this.account = new AccountClient(this);
+
+        this.compliance = new ComplianceClient(this);
+
+        this.users = new UsersClient(this);
+
+        this.directMessages = new DirectMessagesClient(this);
+
+        this.general = new GeneralClient(this);
+
+        this.trends = new TrendsClient(this);
+
+        this.accountActivity = new AccountActivityClient(this);
+
+        this.connections = new ConnectionsClient(this);
+
+        this.bots = new BotsClient(this);
+
+        this.stream = new StreamClient(this);
+
+        this.broadcasts = new BroadcastsClient(this);
+
+        this.chat = new ChatClient(this);
+
+        this.activity = new ActivityClient(this);
+
+        this.news = new NewsClient(this);
+
+        this.media = new MediaClient(this);
+
         this.communityNotes = new CommunityNotesClient(this);
+
+        this.webhooks = new WebhooksClient(this);
+
+        this.posts = new PostsClient(this);
+
+        this.usage = new UsageClient(this);
+
+        this.articles = new ArticlesClient(this);
+
+        this.communities = new CommunitiesClient(this);
 
     }
 
@@ -290,180 +290,12 @@ public final class XClient implements AutoCloseable {
     }
 
 
-    public NewsClient news() {
-        return this.news;
-    }
-
-    public NewsClient getNews() {
-        return this.news;
-    }
-
-    public ActivityClient activity() {
-        return this.activity;
-    }
-
-    public ActivityClient getActivity() {
-        return this.activity;
-    }
-
-    public UsersClient users() {
-        return this.users;
-    }
-
-    public UsersClient getUsers() {
-        return this.users;
-    }
-
-    public SpacesClient spaces() {
-        return this.spaces;
-    }
-
-    public SpacesClient getSpaces() {
-        return this.spaces;
-    }
-
-    public AccountActivityClient accountActivity() {
-        return this.accountActivity;
-    }
-
-    public AccountActivityClient getAccountActivity() {
-        return this.accountActivity;
-    }
-
-    public MediaClient media() {
-        return this.media;
-    }
-
-    public MediaClient getMedia() {
-        return this.media;
-    }
-
-    public AccountClient account() {
-        return this.account;
-    }
-
-    public AccountClient getAccount() {
-        return this.account;
-    }
-
-    public UsageClient usage() {
-        return this.usage;
-    }
-
-    public UsageClient getUsage() {
-        return this.usage;
-    }
-
-    public GeneralClient general() {
-        return this.general;
-    }
-
-    public GeneralClient getGeneral() {
-        return this.general;
-    }
-
-    public BroadcastsClient broadcasts() {
-        return this.broadcasts;
-    }
-
-    public BroadcastsClient getBroadcasts() {
-        return this.broadcasts;
-    }
-
-    public StreamClient stream() {
-        return this.stream;
-    }
-
-    public StreamClient getStream() {
-        return this.stream;
-    }
-
-    public WebhooksClient webhooks() {
-        return this.webhooks;
-    }
-
-    public WebhooksClient getWebhooks() {
-        return this.webhooks;
-    }
-
     public CallsClient calls() {
         return this.calls;
     }
 
     public CallsClient getCalls() {
         return this.calls;
-    }
-
-    public CommunitiesClient communities() {
-        return this.communities;
-    }
-
-    public CommunitiesClient getCommunities() {
-        return this.communities;
-    }
-
-    public BotsClient bots() {
-        return this.bots;
-    }
-
-    public BotsClient getBots() {
-        return this.bots;
-    }
-
-    public DirectMessagesClient directMessages() {
-        return this.directMessages;
-    }
-
-    public DirectMessagesClient getDirectMessages() {
-        return this.directMessages;
-    }
-
-    public ComplianceClient compliance() {
-        return this.compliance;
-    }
-
-    public ComplianceClient getCompliance() {
-        return this.compliance;
-    }
-
-    public ChatClient chat() {
-        return this.chat;
-    }
-
-    public ChatClient getChat() {
-        return this.chat;
-    }
-
-    public ArticlesClient articles() {
-        return this.articles;
-    }
-
-    public ArticlesClient getArticles() {
-        return this.articles;
-    }
-
-    public ConnectionsClient connections() {
-        return this.connections;
-    }
-
-    public ConnectionsClient getConnections() {
-        return this.connections;
-    }
-
-    public TrendsClient trends() {
-        return this.trends;
-    }
-
-    public TrendsClient getTrends() {
-        return this.trends;
-    }
-
-    public PostsClient posts() {
-        return this.posts;
-    }
-
-    public PostsClient getPosts() {
-        return this.posts;
     }
 
     public ListsClient lists() {
@@ -474,12 +306,180 @@ public final class XClient implements AutoCloseable {
         return this.lists;
     }
 
+    public SpacesClient spaces() {
+        return this.spaces;
+    }
+
+    public SpacesClient getSpaces() {
+        return this.spaces;
+    }
+
+    public AccountClient account() {
+        return this.account;
+    }
+
+    public AccountClient getAccount() {
+        return this.account;
+    }
+
+    public ComplianceClient compliance() {
+        return this.compliance;
+    }
+
+    public ComplianceClient getCompliance() {
+        return this.compliance;
+    }
+
+    public UsersClient users() {
+        return this.users;
+    }
+
+    public UsersClient getUsers() {
+        return this.users;
+    }
+
+    public DirectMessagesClient directMessages() {
+        return this.directMessages;
+    }
+
+    public DirectMessagesClient getDirectMessages() {
+        return this.directMessages;
+    }
+
+    public GeneralClient general() {
+        return this.general;
+    }
+
+    public GeneralClient getGeneral() {
+        return this.general;
+    }
+
+    public TrendsClient trends() {
+        return this.trends;
+    }
+
+    public TrendsClient getTrends() {
+        return this.trends;
+    }
+
+    public AccountActivityClient accountActivity() {
+        return this.accountActivity;
+    }
+
+    public AccountActivityClient getAccountActivity() {
+        return this.accountActivity;
+    }
+
+    public ConnectionsClient connections() {
+        return this.connections;
+    }
+
+    public ConnectionsClient getConnections() {
+        return this.connections;
+    }
+
+    public BotsClient bots() {
+        return this.bots;
+    }
+
+    public BotsClient getBots() {
+        return this.bots;
+    }
+
+    public StreamClient stream() {
+        return this.stream;
+    }
+
+    public StreamClient getStream() {
+        return this.stream;
+    }
+
+    public BroadcastsClient broadcasts() {
+        return this.broadcasts;
+    }
+
+    public BroadcastsClient getBroadcasts() {
+        return this.broadcasts;
+    }
+
+    public ChatClient chat() {
+        return this.chat;
+    }
+
+    public ChatClient getChat() {
+        return this.chat;
+    }
+
+    public ActivityClient activity() {
+        return this.activity;
+    }
+
+    public ActivityClient getActivity() {
+        return this.activity;
+    }
+
+    public NewsClient news() {
+        return this.news;
+    }
+
+    public NewsClient getNews() {
+        return this.news;
+    }
+
+    public MediaClient media() {
+        return this.media;
+    }
+
+    public MediaClient getMedia() {
+        return this.media;
+    }
+
     public CommunityNotesClient communityNotes() {
         return this.communityNotes;
     }
 
     public CommunityNotesClient getCommunityNotes() {
         return this.communityNotes;
+    }
+
+    public WebhooksClient webhooks() {
+        return this.webhooks;
+    }
+
+    public WebhooksClient getWebhooks() {
+        return this.webhooks;
+    }
+
+    public PostsClient posts() {
+        return this.posts;
+    }
+
+    public PostsClient getPosts() {
+        return this.posts;
+    }
+
+    public UsageClient usage() {
+        return this.usage;
+    }
+
+    public UsageClient getUsage() {
+        return this.usage;
+    }
+
+    public ArticlesClient articles() {
+        return this.articles;
+    }
+
+    public ArticlesClient getArticles() {
+        return this.articles;
+    }
+
+    public CommunitiesClient communities() {
+        return this.communities;
+    }
+
+    public CommunitiesClient getCommunities() {
+        return this.communities;
     }
 
 

@@ -29,6 +29,26 @@ public class CallsStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
+                declared.contains("listScheduled"),
+                "Expected method listScheduled on CallsClient");
+        
+        
+        assertTrue(
+                declared.contains("scheduleCall"),
+                "Expected method scheduleCall on CallsClient");
+        
+        
+        assertTrue(
+                declared.contains("createCall"),
+                "Expected method createCall on CallsClient");
+        
+        
+        assertTrue(
+                declared.contains("joinCall"),
+                "Expected method joinCall on CallsClient");
+        
+        
+        assertTrue(
                 declared.contains("leaveCall"),
                 "Expected method leaveCall on CallsClient");
         
@@ -39,18 +59,8 @@ public class CallsStructureTest {
         
         
         assertTrue(
-                declared.contains("createCall"),
-                "Expected method createCall on CallsClient");
-        
-        
-        assertTrue(
                 declared.contains("respondToScheduledCall"),
                 "Expected method respondToScheduledCall on CallsClient");
-        
-        
-        assertTrue(
-                declared.contains("joinCall"),
-                "Expected method joinCall on CallsClient");
         
         
         assertTrue(
@@ -66,16 +76,6 @@ public class CallsStructureTest {
         assertTrue(
                 declared.contains("cancelScheduledCall"),
                 "Expected method cancelScheduledCall on CallsClient");
-        
-        
-        assertTrue(
-                declared.contains("listScheduled"),
-                "Expected method listScheduled on CallsClient");
-        
-        
-        assertTrue(
-                declared.contains("scheduleCall"),
-                "Expected method scheduleCall on CallsClient");
         
         
     }
