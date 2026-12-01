@@ -29,17 +29,13 @@ public class CommunityNotesStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
-                declared.contains("searchEligiblePosts"),
-                "Expected method searchEligiblePosts on CommunityNotesClient");
-        
-        assertTrue(
-                declared.contains("searchEligiblePostsPages"),
-                "Expected pagination helper searchEligiblePostsPages on CommunityNotesClient");
+                declared.contains("evaluate"),
+                "Expected method evaluate on CommunityNotesClient");
         
         
         assertTrue(
-                declared.contains("delete"),
-                "Expected method delete on CommunityNotesClient");
+                declared.contains("create"),
+                "Expected method create on CommunityNotesClient");
         
         
         assertTrue(
@@ -52,13 +48,17 @@ public class CommunityNotesStructureTest {
         
         
         assertTrue(
-                declared.contains("create"),
-                "Expected method create on CommunityNotesClient");
+                declared.contains("delete"),
+                "Expected method delete on CommunityNotesClient");
         
         
         assertTrue(
-                declared.contains("evaluate"),
-                "Expected method evaluate on CommunityNotesClient");
+                declared.contains("searchEligiblePosts"),
+                "Expected method searchEligiblePosts on CommunityNotesClient");
+        
+        assertTrue(
+                declared.contains("searchEligiblePostsPages"),
+                "Expected pagination helper searchEligiblePostsPages on CommunityNotesClient");
         
         
     }

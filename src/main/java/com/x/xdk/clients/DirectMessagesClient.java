@@ -50,26 +50,10 @@ public final class DirectMessagesClient {
 
 
 
-
-
-
-
     /**
-     * Optional parameters for {@link #getEvents}.
+     * Optional parameters for {@link #getEventsById}.
      */
-    public static final class GetEventsOptions {
-        
-        
-        private Integer maxResults;
-        
-        
-        
-        private String paginationToken;
-        
-        
-        
-        private List<String> eventTypes;
-        
+    public static final class GetEventsByIdOptions {
         
         
         private List<String> dmEventFields;
@@ -95,56 +79,17 @@ public final class DirectMessagesClient {
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public GetEventsOptions() {}
+        public GetEventsByIdOptions() {}
 
-        public static GetEventsOptions builder() {
-            return new GetEventsOptions();
-        }
-
-        
-        
-        
-        
-        public GetEventsOptions maxResults(Integer maxResults) {
-            this.maxResults = maxResults;
-            return this;
+        public static GetEventsByIdOptions builder() {
+            return new GetEventsByIdOptions();
         }
 
-        public Integer getMaxResults() {
-            return this.maxResults;
-        }
         
         
         
         
-        
-        public GetEventsOptions paginationToken(String paginationToken) {
-            this.paginationToken = paginationToken;
-            return this;
-        }
-
-        public String getPaginationToken() {
-            return this.paginationToken;
-        }
-        
-        
-        
-        
-        
-        public GetEventsOptions eventTypes(List<String> eventTypes) {
-            this.eventTypes = eventTypes;
-            return this;
-        }
-
-        public List<String> getEventTypes() {
-            return this.eventTypes;
-        }
-        
-        
-        
-        
-        
-        public GetEventsOptions dmEventFields(List<String> dmEventFields) {
+        public GetEventsByIdOptions dmEventFields(List<String> dmEventFields) {
             this.dmEventFields = dmEventFields;
             return this;
         }
@@ -157,7 +102,7 @@ public final class DirectMessagesClient {
         
         
         
-        public GetEventsOptions expansions(List<String> expansions) {
+        public GetEventsByIdOptions expansions(List<String> expansions) {
             this.expansions = expansions;
             return this;
         }
@@ -170,7 +115,7 @@ public final class DirectMessagesClient {
         
         
         
-        public GetEventsOptions userFields(List<String> userFields) {
+        public GetEventsByIdOptions userFields(List<String> userFields) {
             this.userFields = userFields;
             return this;
         }
@@ -183,7 +128,7 @@ public final class DirectMessagesClient {
         
         
         
-        public GetEventsOptions postFields(List<String> postFields) {
+        public GetEventsByIdOptions postFields(List<String> postFields) {
             this.postFields = postFields;
             return this;
         }
@@ -196,7 +141,7 @@ public final class DirectMessagesClient {
         
         
         
-        public GetEventsOptions mediaFields(List<String> mediaFields) {
+        public GetEventsByIdOptions mediaFields(List<String> mediaFields) {
             this.mediaFields = mediaFields;
             return this;
         }
@@ -209,7 +154,7 @@ public final class DirectMessagesClient {
         
         
 
-        public GetEventsOptions header(String name, String value) {
+        public GetEventsByIdOptions header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -218,23 +163,8 @@ public final class DirectMessagesClient {
             return this.headers;
         }
 
-        public GetEventsOptions copy() {
-            GetEventsOptions c = new GetEventsOptions();
-            
-            
-            
-            c.maxResults = this.maxResults;
-            
-            
-            
-            
-            c.paginationToken = this.paginationToken;
-            
-            
-            
-            
-            c.eventTypes = this.eventTypes;
-            
+        public GetEventsByIdOptions copy() {
+            GetEventsByIdOptions c = new GetEventsByIdOptions();
             
             
             
@@ -267,6 +197,10 @@ public final class DirectMessagesClient {
             return c;
         }
     }
+
+
+
+
 
 
 
@@ -492,6 +426,10 @@ public final class DirectMessagesClient {
 
 
 
+
+
+
+
     /**
      * Optional parameters for {@link #getEventsByParticipantId}.
      */
@@ -711,10 +649,26 @@ public final class DirectMessagesClient {
 
 
 
+
+
+
+
     /**
-     * Optional parameters for {@link #getEventsById}.
+     * Optional parameters for {@link #getEvents}.
      */
-    public static final class GetEventsByIdOptions {
+    public static final class GetEventsOptions {
+        
+        
+        private Integer maxResults;
+        
+        
+        
+        private String paginationToken;
+        
+        
+        
+        private List<String> eventTypes;
+        
         
         
         private List<String> dmEventFields;
@@ -740,17 +694,56 @@ public final class DirectMessagesClient {
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public GetEventsByIdOptions() {}
+        public GetEventsOptions() {}
 
-        public static GetEventsByIdOptions builder() {
-            return new GetEventsByIdOptions();
+        public static GetEventsOptions builder() {
+            return new GetEventsOptions();
         }
 
         
         
         
         
-        public GetEventsByIdOptions dmEventFields(List<String> dmEventFields) {
+        public GetEventsOptions maxResults(Integer maxResults) {
+            this.maxResults = maxResults;
+            return this;
+        }
+
+        public Integer getMaxResults() {
+            return this.maxResults;
+        }
+        
+        
+        
+        
+        
+        public GetEventsOptions paginationToken(String paginationToken) {
+            this.paginationToken = paginationToken;
+            return this;
+        }
+
+        public String getPaginationToken() {
+            return this.paginationToken;
+        }
+        
+        
+        
+        
+        
+        public GetEventsOptions eventTypes(List<String> eventTypes) {
+            this.eventTypes = eventTypes;
+            return this;
+        }
+
+        public List<String> getEventTypes() {
+            return this.eventTypes;
+        }
+        
+        
+        
+        
+        
+        public GetEventsOptions dmEventFields(List<String> dmEventFields) {
             this.dmEventFields = dmEventFields;
             return this;
         }
@@ -763,7 +756,7 @@ public final class DirectMessagesClient {
         
         
         
-        public GetEventsByIdOptions expansions(List<String> expansions) {
+        public GetEventsOptions expansions(List<String> expansions) {
             this.expansions = expansions;
             return this;
         }
@@ -776,7 +769,7 @@ public final class DirectMessagesClient {
         
         
         
-        public GetEventsByIdOptions userFields(List<String> userFields) {
+        public GetEventsOptions userFields(List<String> userFields) {
             this.userFields = userFields;
             return this;
         }
@@ -789,7 +782,7 @@ public final class DirectMessagesClient {
         
         
         
-        public GetEventsByIdOptions postFields(List<String> postFields) {
+        public GetEventsOptions postFields(List<String> postFields) {
             this.postFields = postFields;
             return this;
         }
@@ -802,7 +795,7 @@ public final class DirectMessagesClient {
         
         
         
-        public GetEventsByIdOptions mediaFields(List<String> mediaFields) {
+        public GetEventsOptions mediaFields(List<String> mediaFields) {
             this.mediaFields = mediaFields;
             return this;
         }
@@ -815,7 +808,7 @@ public final class DirectMessagesClient {
         
         
 
-        public GetEventsByIdOptions header(String name, String value) {
+        public GetEventsOptions header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -824,8 +817,23 @@ public final class DirectMessagesClient {
             return this.headers;
         }
 
-        public GetEventsByIdOptions copy() {
-            GetEventsByIdOptions c = new GetEventsByIdOptions();
+        public GetEventsOptions copy() {
+            GetEventsOptions c = new GetEventsOptions();
+            
+            
+            
+            c.maxResults = this.maxResults;
+            
+            
+            
+            
+            c.paginationToken = this.paginationToken;
+            
+            
+            
+            
+            c.eventTypes = this.eventTypes;
+            
             
             
             
@@ -858,14 +866,6 @@ public final class DirectMessagesClient {
             return c;
         }
     }
-
-
-
-
-
-
-
-
 
 
 
@@ -928,48 +928,6 @@ public final class DirectMessagesClient {
 
     
 
-    public Schemas.CreateDirectMessagesConversationResponse createConversation(Schemas.CreateDirectMessagesConversationRequest body) {
-        
-        String path = "/2/dm_conversations";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.CreateDirectMessagesConversationResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
     public byte[] dmConversationsMediaDownload(String dmId, String mediaId, String resourceId) {
         
         String path = "/2/dm_conversations/media/{dm_id}/{media_id}/{resource_id}";
@@ -1011,362 +969,6 @@ public final class DirectMessagesClient {
     }
 
     
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetDirectMessagesEventsResponse getEvents() {
-        return getEvents(new GetEventsOptions());
-    }
-    
-
-    public Schemas.GetDirectMessagesEventsResponse getEvents(GetEventsOptions options) {
-        
-        GetEventsOptions opts = options != null ? options : new GetEventsOptions();
-        
-        String path = "/2/dm_events";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "event_types", opts.getEventTypes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "dm_event.fields", opts.getDmEventFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetDirectMessagesEventsResponse.class);
-        
-    }
-
-    
-    
-    
-    
-    
-
-    public Paginator<Schemas.GetDirectMessagesEventsResponse> getEventsPages() {
-        return getEventsPages(new GetEventsOptions());
-    }
-
-    public Paginator<Schemas.GetDirectMessagesEventsResponse> getEventsPages(GetEventsOptions options) {
-        GetEventsOptions baseOpts = options != null ? options.copy() : new GetEventsOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    GetEventsOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return getEvents(pageOpts);
-                },
-                initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetDirectMessagesEventsByConversationIdResponse getEventsByConversationId(String id) {
-        return getEventsByConversationId(id, new GetEventsByConversationIdOptions());
-    }
-    
-
-    public Schemas.GetDirectMessagesEventsByConversationIdResponse getEventsByConversationId(String id, GetEventsByConversationIdOptions options) {
-        
-        GetEventsByConversationIdOptions opts = options != null ? options : new GetEventsByConversationIdOptions();
-        
-        String path = "/2/dm_conversations/{id}/dm_events";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "event_types", opts.getEventTypes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "dm_event.fields", opts.getDmEventFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetDirectMessagesEventsByConversationIdResponse.class);
-        
-    }
-
-    
-    
-    
-    
-    
-
-    public Paginator<Schemas.GetDirectMessagesEventsByConversationIdResponse> getEventsByConversationIdPages(String id) {
-        return getEventsByConversationIdPages(id, new GetEventsByConversationIdOptions());
-    }
-
-    public Paginator<Schemas.GetDirectMessagesEventsByConversationIdResponse> getEventsByConversationIdPages(String id, GetEventsByConversationIdOptions options) {
-        GetEventsByConversationIdOptions baseOpts = options != null ? options.copy() : new GetEventsByConversationIdOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    GetEventsByConversationIdOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return getEventsByConversationId(id, pageOpts);
-                },
-                initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetDirectMessagesEventsByParticipantIdResponse getEventsByParticipantId(String participantId) {
-        return getEventsByParticipantId(participantId, new GetEventsByParticipantIdOptions());
-    }
-    
-
-    public Schemas.GetDirectMessagesEventsByParticipantIdResponse getEventsByParticipantId(String participantId, GetEventsByParticipantIdOptions options) {
-        
-        GetEventsByParticipantIdOptions opts = options != null ? options : new GetEventsByParticipantIdOptions();
-        
-        String path = "/2/dm_conversations/with/{participant_id}/dm_events";
-        
-        
-        path = path.replace("{participant_id}", XClient.encodePathSegment(participantId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "event_types", opts.getEventTypes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "dm_event.fields", opts.getDmEventFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetDirectMessagesEventsByParticipantIdResponse.class);
-        
-    }
-
-    
-    
-    
-    
-    
-
-    public Paginator<Schemas.GetDirectMessagesEventsByParticipantIdResponse> getEventsByParticipantIdPages(String participantId) {
-        return getEventsByParticipantIdPages(participantId, new GetEventsByParticipantIdOptions());
-    }
-
-    public Paginator<Schemas.GetDirectMessagesEventsByParticipantIdResponse> getEventsByParticipantIdPages(String participantId, GetEventsByParticipantIdOptions options) {
-        GetEventsByParticipantIdOptions baseOpts = options != null ? options.copy() : new GetEventsByParticipantIdOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    GetEventsByParticipantIdOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return getEventsByParticipantId(participantId, pageOpts);
-                },
-                initialToken);
-    }
     
 
 
@@ -1506,6 +1108,288 @@ public final class DirectMessagesClient {
 
 
     
+    public Schemas.GetDirectMessagesEventsByConversationIdResponse getEventsByConversationId(String id) {
+        return getEventsByConversationId(id, new GetEventsByConversationIdOptions());
+    }
+    
+
+    public Schemas.GetDirectMessagesEventsByConversationIdResponse getEventsByConversationId(String id, GetEventsByConversationIdOptions options) {
+        
+        GetEventsByConversationIdOptions opts = options != null ? options : new GetEventsByConversationIdOptions();
+        
+        String path = "/2/dm_conversations/{id}/dm_events";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "event_types", opts.getEventTypes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "dm_event.fields", opts.getDmEventFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetDirectMessagesEventsByConversationIdResponse.class);
+        
+    }
+
+    
+    
+    
+    
+    
+
+    public Paginator<Schemas.GetDirectMessagesEventsByConversationIdResponse> getEventsByConversationIdPages(String id) {
+        return getEventsByConversationIdPages(id, new GetEventsByConversationIdOptions());
+    }
+
+    public Paginator<Schemas.GetDirectMessagesEventsByConversationIdResponse> getEventsByConversationIdPages(String id, GetEventsByConversationIdOptions options) {
+        GetEventsByConversationIdOptions baseOpts = options != null ? options.copy() : new GetEventsByConversationIdOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    GetEventsByConversationIdOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return getEventsByConversationId(id, pageOpts);
+                },
+                initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.CreateDirectMessagesConversationResponse createConversation(Schemas.CreateDirectMessagesConversationRequest body) {
+        
+        String path = "/2/dm_conversations";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.CreateDirectMessagesConversationResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetDirectMessagesEventsByParticipantIdResponse getEventsByParticipantId(String participantId) {
+        return getEventsByParticipantId(participantId, new GetEventsByParticipantIdOptions());
+    }
+    
+
+    public Schemas.GetDirectMessagesEventsByParticipantIdResponse getEventsByParticipantId(String participantId, GetEventsByParticipantIdOptions options) {
+        
+        GetEventsByParticipantIdOptions opts = options != null ? options : new GetEventsByParticipantIdOptions();
+        
+        String path = "/2/dm_conversations/with/{participant_id}/dm_events";
+        
+        
+        path = path.replace("{participant_id}", XClient.encodePathSegment(participantId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "event_types", opts.getEventTypes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "dm_event.fields", opts.getDmEventFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetDirectMessagesEventsByParticipantIdResponse.class);
+        
+    }
+
+    
+    
+    
+    
+    
+
+    public Paginator<Schemas.GetDirectMessagesEventsByParticipantIdResponse> getEventsByParticipantIdPages(String participantId) {
+        return getEventsByParticipantIdPages(participantId, new GetEventsByParticipantIdOptions());
+    }
+
+    public Paginator<Schemas.GetDirectMessagesEventsByParticipantIdResponse> getEventsByParticipantIdPages(String participantId, GetEventsByParticipantIdOptions options) {
+        GetEventsByParticipantIdOptions baseOpts = options != null ? options.copy() : new GetEventsByParticipantIdOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    GetEventsByParticipantIdOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return getEventsByParticipantId(participantId, pageOpts);
+                },
+                initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+    
 
     public Schemas.CreateDirectMessagesByConversationIdResponse createByConversationId(String dmConversationId, Schemas.CreateDirectMessagesByConversationIdRequest body) {
         
@@ -1541,6 +1425,122 @@ public final class DirectMessagesClient {
     }
 
     
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetDirectMessagesEventsResponse getEvents() {
+        return getEvents(new GetEventsOptions());
+    }
+    
+
+    public Schemas.GetDirectMessagesEventsResponse getEvents(GetEventsOptions options) {
+        
+        GetEventsOptions opts = options != null ? options : new GetEventsOptions();
+        
+        String path = "/2/dm_events";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "event_types", opts.getEventTypes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "dm_event.fields", opts.getDmEventFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetDirectMessagesEventsResponse.class);
+        
+    }
+
+    
+    
+    
+    
+    
+
+    public Paginator<Schemas.GetDirectMessagesEventsResponse> getEventsPages() {
+        return getEventsPages(new GetEventsOptions());
+    }
+
+    public Paginator<Schemas.GetDirectMessagesEventsResponse> getEventsPages(GetEventsOptions options) {
+        GetEventsOptions baseOpts = options != null ? options.copy() : new GetEventsOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    GetEventsOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return getEvents(pageOpts);
+                },
+                initialToken);
+    }
     
 
 }

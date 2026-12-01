@@ -29,18 +29,8 @@ public class WebhooksStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
-                declared.contains("getStreamLinks"),
-                "Expected method getStreamLinks on WebhooksClient");
-        
-        
-        assertTrue(
-                declared.contains("createStreamLink"),
-                "Expected method createStreamLink on WebhooksClient");
-        
-        
-        assertTrue(
-                declared.contains("deleteStreamLink"),
-                "Expected method deleteStreamLink on WebhooksClient");
+                declared.contains("createWebhookReplayJob"),
+                "Expected method createWebhookReplayJob on WebhooksClient");
         
         
         assertTrue(
@@ -54,8 +44,18 @@ public class WebhooksStructureTest {
         
         
         assertTrue(
-                declared.contains("createWebhookReplayJob"),
-                "Expected method createWebhookReplayJob on WebhooksClient");
+                declared.contains("createStreamLink"),
+                "Expected method createStreamLink on WebhooksClient");
+        
+        
+        assertTrue(
+                declared.contains("deleteStreamLink"),
+                "Expected method deleteStreamLink on WebhooksClient");
+        
+        
+        assertTrue(
+                declared.contains("getStreamLinks"),
+                "Expected method getStreamLinks on WebhooksClient");
         
         
         assertTrue(

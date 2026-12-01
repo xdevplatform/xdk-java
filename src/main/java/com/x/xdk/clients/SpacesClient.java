@@ -43,6 +43,137 @@ public final class SpacesClient {
 
 
     /**
+     * Optional parameters for {@link #getByCreatorIds}.
+     */
+    public static final class GetByCreatorIdsOptions {
+        
+        
+        private List<String> spaceFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        private List<String> topicFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetByCreatorIdsOptions() {}
+
+        public static GetByCreatorIdsOptions builder() {
+            return new GetByCreatorIdsOptions();
+        }
+
+        
+        
+        
+        
+        public GetByCreatorIdsOptions spaceFields(List<String> spaceFields) {
+            this.spaceFields = spaceFields;
+            return this;
+        }
+
+        public List<String> getSpaceFields() {
+            return this.spaceFields;
+        }
+        
+        
+        
+        
+        
+        public GetByCreatorIdsOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public GetByCreatorIdsOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public GetByCreatorIdsOptions topicFields(List<String> topicFields) {
+            this.topicFields = topicFields;
+            return this;
+        }
+
+        public List<String> getTopicFields() {
+            return this.topicFields;
+        }
+        
+        
+        
+        
+
+        public GetByCreatorIdsOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetByCreatorIdsOptions copy() {
+            GetByCreatorIdsOptions c = new GetByCreatorIdsOptions();
+            
+            
+            
+            c.spaceFields = this.spaceFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.topicFields = this.topicFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
      * Optional parameters for {@link #getBuyers}.
      */
     public static final class GetBuyersOptions {
@@ -181,137 +312,6 @@ public final class SpacesClient {
             
             
             c.postFields = this.postFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #getByIds}.
-     */
-    public static final class GetByIdsOptions {
-        
-        
-        private List<String> spaceFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        private List<String> topicFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetByIdsOptions() {}
-
-        public static GetByIdsOptions builder() {
-            return new GetByIdsOptions();
-        }
-
-        
-        
-        
-        
-        public GetByIdsOptions spaceFields(List<String> spaceFields) {
-            this.spaceFields = spaceFields;
-            return this;
-        }
-
-        public List<String> getSpaceFields() {
-            return this.spaceFields;
-        }
-        
-        
-        
-        
-        
-        public GetByIdsOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
-
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public GetByIdsOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
-
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-        
-        public GetByIdsOptions topicFields(List<String> topicFields) {
-            this.topicFields = topicFields;
-            return this;
-        }
-
-        public List<String> getTopicFields() {
-            return this.topicFields;
-        }
-        
-        
-        
-        
-
-        public GetByIdsOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetByIdsOptions copy() {
-            GetByIdsOptions c = new GetByIdsOptions();
-            
-            
-            
-            c.spaceFields = this.spaceFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.topicFields = this.topicFields;
             
             
             
@@ -633,6 +633,137 @@ public final class SpacesClient {
 
 
     /**
+     * Optional parameters for {@link #getByIds}.
+     */
+    public static final class GetByIdsOptions {
+        
+        
+        private List<String> spaceFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        private List<String> topicFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetByIdsOptions() {}
+
+        public static GetByIdsOptions builder() {
+            return new GetByIdsOptions();
+        }
+
+        
+        
+        
+        
+        public GetByIdsOptions spaceFields(List<String> spaceFields) {
+            this.spaceFields = spaceFields;
+            return this;
+        }
+
+        public List<String> getSpaceFields() {
+            return this.spaceFields;
+        }
+        
+        
+        
+        
+        
+        public GetByIdsOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public GetByIdsOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public GetByIdsOptions topicFields(List<String> topicFields) {
+            this.topicFields = topicFields;
+            return this;
+        }
+
+        public List<String> getTopicFields() {
+            return this.topicFields;
+        }
+        
+        
+        
+        
+
+        public GetByIdsOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetByIdsOptions copy() {
+            GetByIdsOptions c = new GetByIdsOptions();
+            
+            
+            
+            c.spaceFields = this.spaceFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.topicFields = this.topicFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
      * Optional parameters for {@link #getPosts}.
      */
     public static final class GetPostsOptions {
@@ -851,136 +982,83 @@ public final class SpacesClient {
 
 
 
-    /**
-     * Optional parameters for {@link #getByCreatorIds}.
-     */
-    public static final class GetByCreatorIdsOptions {
-        
-        
-        private List<String> spaceFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        private List<String> topicFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
 
-        public GetByCreatorIdsOptions() {}
 
-        public static GetByCreatorIdsOptions builder() {
-            return new GetByCreatorIdsOptions();
-        }
 
-        
-        
-        
-        
-        public GetByCreatorIdsOptions spaceFields(List<String> spaceFields) {
-            this.spaceFields = spaceFields;
-            return this;
-        }
 
-        public List<String> getSpaceFields() {
-            return this.spaceFields;
-        }
-        
-        
-        
-        
-        
-        public GetByCreatorIdsOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
 
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public GetByCreatorIdsOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
 
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-        
-        public GetByCreatorIdsOptions topicFields(List<String> topicFields) {
-            this.topicFields = topicFields;
-            return this;
-        }
 
-        public List<String> getTopicFields() {
-            return this.topicFields;
-        }
+
+    
+    public Schemas.GetSpacesByCreatorIdsResponse getByCreatorIds(List<String> userIds) {
+        return getByCreatorIds(userIds, new GetByCreatorIdsOptions());
+    }
+    
+
+    public Schemas.GetSpacesByCreatorIdsResponse getByCreatorIds(List<String> userIds, GetByCreatorIdsOptions options) {
         
+        GetByCreatorIdsOptions opts = options != null ? options : new GetByCreatorIdsOptions();
+        
+        String path = "/2/spaces/by/creator_ids";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user_ids", userIds);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "space.fields", opts.getSpaceFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "topic.fields", opts.getTopicFields());
         
         
         
 
-        public GetByCreatorIdsOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
 
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "BearerToken");
 
-        public GetByCreatorIdsOptions copy() {
-            GetByCreatorIdsOptions c = new GetByCreatorIdsOptions();
-            
-            
-            
-            c.spaceFields = this.spaceFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.topicFields = this.topicFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetSpacesByCreatorIdsResponse.class);
+        
     }
 
-
-
-
-
+    
+    
 
 
 
@@ -1082,84 +1160,6 @@ public final class SpacesClient {
                 },
                 initialToken);
     }
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetSpacesByIdsResponse getByIds(List<String> ids) {
-        return getByIds(ids, new GetByIdsOptions());
-    }
-    
-
-    public Schemas.GetSpacesByIdsResponse getByIds(List<String> ids, GetByIdsOptions options) {
-        
-        GetByIdsOptions opts = options != null ? options : new GetByIdsOptions();
-        
-        String path = "/2/spaces";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "ids", ids);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "space.fields", opts.getSpaceFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "topic.fields", opts.getTopicFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetSpacesByIdsResponse.class);
-        
-    }
-
-    
     
 
 
@@ -1337,6 +1337,84 @@ public final class SpacesClient {
 
 
     
+    public Schemas.GetSpacesByIdsResponse getByIds(List<String> ids) {
+        return getByIds(ids, new GetByIdsOptions());
+    }
+    
+
+    public Schemas.GetSpacesByIdsResponse getByIds(List<String> ids, GetByIdsOptions options) {
+        
+        GetByIdsOptions opts = options != null ? options : new GetByIdsOptions();
+        
+        String path = "/2/spaces";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "ids", ids);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "space.fields", opts.getSpaceFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "topic.fields", opts.getTopicFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetSpacesByIdsResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
     public Schemas.GetSpacesPostsResponse getPosts(String id) {
         return getPosts(id, new GetPostsOptions());
     }
@@ -1446,84 +1524,6 @@ public final class SpacesClient {
                 },
                 initialToken);
     }
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetSpacesByCreatorIdsResponse getByCreatorIds(List<String> userIds) {
-        return getByCreatorIds(userIds, new GetByCreatorIdsOptions());
-    }
-    
-
-    public Schemas.GetSpacesByCreatorIdsResponse getByCreatorIds(List<String> userIds, GetByCreatorIdsOptions options) {
-        
-        GetByCreatorIdsOptions opts = options != null ? options : new GetByCreatorIdsOptions();
-        
-        String path = "/2/spaces/by/creator_ids";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user_ids", userIds);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "space.fields", opts.getSpaceFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "topic.fields", opts.getTopicFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetSpacesByCreatorIdsResponse.class);
-        
-    }
-
-    
     
 
 }

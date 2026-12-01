@@ -39,13 +39,13 @@ public class ComplianceStructureTest {
         
         
         assertTrue(
-                declared.contains("uploadJobSubmission"),
-                "Expected method uploadJobSubmission on ComplianceClient");
+                declared.contains("downloadJobResults"),
+                "Expected method downloadJobResults on ComplianceClient");
         
         
         assertTrue(
-                declared.contains("downloadJobResults"),
-                "Expected method downloadJobResults on ComplianceClient");
+                declared.contains("uploadJobSubmission"),
+                "Expected method uploadJobSubmission on ComplianceClient");
         
         
         assertTrue(

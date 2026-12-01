@@ -60,6 +60,67 @@ public class TrendsContractsTest {
 
     
     @Test
+    void contract_getPersonalized() throws Exception {
+        String mockJson = "{\"data\":[{\"category\":\"test_value\",\"post_count\":\"test_value\",\"trend_name\":\"test_value\",\"trending_since\":\"test_value\"}]}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+
+        
+        TrendsClient.GetPersonalizedOptions options =
+                TrendsClient.GetPersonalizedOptions.builder()
+                        .header("X-Contract-Operation", "getPersonalized");
+        
+        
+        
+        options.personalizedTrendFields(Arrays.asList("id", "created_at"));
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.trends()
+                        .getPersonalized(options);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("GET", captured.getMethod());
+        String baseSegment = "/2/users/personalized_trends";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        assertEquals("getPersonalized", captured.firstHeader("x-contract-operation"));
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+    }
+    
+    @Test
     void contract_getByWoeid() throws Exception {
         String mockJson = "{\"data\":[{\"trend_name\":\"test_value\",\"tweet_count\":1}],\"meta\":{\"location\":{}}}";
         
@@ -184,67 +245,6 @@ public class TrendsContractsTest {
                 "Expected path to contain " + baseSegment + " but got " + captured.getPath());
         
         assertEquals("getLocations", captured.firstHeader("x-contract-operation"));
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-    }
-    
-    @Test
-    void contract_getPersonalized() throws Exception {
-        String mockJson = "{\"data\":[{\"category\":\"test_value\",\"post_count\":\"test_value\",\"trend_name\":\"test_value\",\"trending_since\":\"test_value\"}]}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-
-        
-        TrendsClient.GetPersonalizedOptions options =
-                TrendsClient.GetPersonalizedOptions.builder()
-                        .header("X-Contract-Operation", "getPersonalized");
-        
-        
-        
-        options.personalizedTrendFields(Arrays.asList("id", "created_at"));
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.trends()
-                        .getPersonalized(options);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("GET", captured.getMethod());
-        String baseSegment = "/2/users/personalized_trends";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        assertEquals("getPersonalized", captured.firstHeader("x-contract-operation"));
         
         
         assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");

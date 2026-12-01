@@ -72,13 +72,9 @@ public final class AccountActivityClient {
 
     
 
-    public Schemas.GetAccountActivitySubscriptionsResponse getSubscriptions(String webhookId) {
+    public Schemas.GetAccountActivitySubscriptionCountResponse getSubscriptionCount() {
         
-        String path = "/2/account_activity/webhooks/{webhook_id}/subscriptions/all/list";
-        
-        
-        path = path.replace("{webhook_id}", XClient.encodePathSegment(webhookId));
-        
+        String path = "/2/account_activity/subscriptions/count";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -101,7 +97,7 @@ public final class AccountActivityClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetAccountActivitySubscriptionsResponse.class);
+                Schemas.GetAccountActivitySubscriptionCountResponse.class);
         
     }
 
@@ -210,48 +206,6 @@ public final class AccountActivityClient {
 
     
 
-    public Schemas.GetAccountActivitySubscriptionCountResponse getSubscriptionCount() {
-        
-        String path = "/2/account_activity/subscriptions/count";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetAccountActivitySubscriptionCountResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
     public Schemas.DeleteAccountActivitySubscriptionResponse deleteSubscription(String webhookId, String userId) {
         
         String path = "/2/account_activity/webhooks/{webhook_id}/subscriptions/{user_id}/all";
@@ -286,6 +240,52 @@ public final class AccountActivityClient {
                 contentType,
                 securitySchemes,
                 Schemas.DeleteAccountActivitySubscriptionResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.GetAccountActivitySubscriptionsResponse getSubscriptions(String webhookId) {
+        
+        String path = "/2/account_activity/webhooks/{webhook_id}/subscriptions/all/list";
+        
+        
+        path = path.replace("{webhook_id}", XClient.encodePathSegment(webhookId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetAccountActivitySubscriptionsResponse.class);
         
     }
 

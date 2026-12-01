@@ -29,13 +29,12 @@ public class ListsStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
-                declared.contains("removeMemberByUserId"),
-                "Expected method removeMemberByUserId on ListsClient");
-        
+                declared.contains("getFollowers"),
+                "Expected method getFollowers on ListsClient");
         
         assertTrue(
-                declared.contains("create"),
-                "Expected method create on ListsClient");
+                declared.contains("getFollowersPages"),
+                "Expected pagination helper getFollowersPages on ListsClient");
         
         
         assertTrue(
@@ -54,12 +53,22 @@ public class ListsStructureTest {
         
         
         assertTrue(
-                declared.contains("getFollowers"),
-                "Expected method getFollowers on ListsClient");
+                declared.contains("getMembers"),
+                "Expected method getMembers on ListsClient");
         
         assertTrue(
-                declared.contains("getFollowersPages"),
-                "Expected pagination helper getFollowersPages on ListsClient");
+                declared.contains("getMembersPages"),
+                "Expected pagination helper getMembersPages on ListsClient");
+        
+        
+        assertTrue(
+                declared.contains("addMember"),
+                "Expected method addMember on ListsClient");
+        
+        
+        assertTrue(
+                declared.contains("create"),
+                "Expected method create on ListsClient");
         
         
         assertTrue(
@@ -72,17 +81,8 @@ public class ListsStructureTest {
         
         
         assertTrue(
-                declared.contains("getMembers"),
-                "Expected method getMembers on ListsClient");
-        
-        assertTrue(
-                declared.contains("getMembersPages"),
-                "Expected pagination helper getMembersPages on ListsClient");
-        
-        
-        assertTrue(
-                declared.contains("addMember"),
-                "Expected method addMember on ListsClient");
+                declared.contains("removeMemberByUserId"),
+                "Expected method removeMemberByUserId on ListsClient");
         
         
     }

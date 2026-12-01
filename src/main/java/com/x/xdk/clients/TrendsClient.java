@@ -43,6 +43,71 @@ public final class TrendsClient {
 
 
     /**
+     * Optional parameters for {@link #getPersonalized}.
+     */
+    public static final class GetPersonalizedOptions {
+        
+        
+        private List<String> personalizedTrendFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetPersonalizedOptions() {}
+
+        public static GetPersonalizedOptions builder() {
+            return new GetPersonalizedOptions();
+        }
+
+        
+        
+        
+        
+        public GetPersonalizedOptions personalizedTrendFields(List<String> personalizedTrendFields) {
+            this.personalizedTrendFields = personalizedTrendFields;
+            return this;
+        }
+
+        public List<String> getPersonalizedTrendFields() {
+            return this.personalizedTrendFields;
+        }
+        
+        
+        
+        
+
+        public GetPersonalizedOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetPersonalizedOptions copy() {
+            GetPersonalizedOptions c = new GetPersonalizedOptions();
+            
+            
+            
+            c.personalizedTrendFields = this.personalizedTrendFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
      * Optional parameters for {@link #getByWoeid}.
      */
     public static final class GetByWoeidOptions {
@@ -194,70 +259,59 @@ public final class TrendsClient {
 
 
 
-    /**
-     * Optional parameters for {@link #getPersonalized}.
-     */
-    public static final class GetPersonalizedOptions {
-        
-        
-        private List<String> personalizedTrendFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
 
-        public GetPersonalizedOptions() {}
 
-        public static GetPersonalizedOptions builder() {
-            return new GetPersonalizedOptions();
-        }
 
-        
-        
-        
-        
-        public GetPersonalizedOptions personalizedTrendFields(List<String> personalizedTrendFields) {
-            this.personalizedTrendFields = personalizedTrendFields;
-            return this;
-        }
 
-        public List<String> getPersonalizedTrendFields() {
-            return this.personalizedTrendFields;
-        }
+
+
+
+
+    
+    public Schemas.GetTrendsPersonalizedTrendsResponse getPersonalized() {
+        return getPersonalized(new GetPersonalizedOptions());
+    }
+    
+
+    public Schemas.GetTrendsPersonalizedTrendsResponse getPersonalized(GetPersonalizedOptions options) {
         
+        GetPersonalizedOptions opts = options != null ? options : new GetPersonalizedOptions();
+        
+        String path = "/2/users/personalized_trends";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "personalized_trend.fields", opts.getPersonalizedTrendFields());
         
         
         
 
-        public GetPersonalizedOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
 
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
 
-        public GetPersonalizedOptions copy() {
-            GetPersonalizedOptions c = new GetPersonalizedOptions();
-            
-            
-            
-            c.personalizedTrendFields = this.personalizedTrendFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetTrendsPersonalizedTrendsResponse.class);
+        
     }
 
-
-
-
-
+    
+    
 
 
 
@@ -371,60 +425,6 @@ public final class TrendsClient {
                 contentType,
                 securitySchemes,
                 Schemas.GetTrendsLocationsResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetTrendsPersonalizedTrendsResponse getPersonalized() {
-        return getPersonalized(new GetPersonalizedOptions());
-    }
-    
-
-    public Schemas.GetTrendsPersonalizedTrendsResponse getPersonalized(GetPersonalizedOptions options) {
-        
-        GetPersonalizedOptions opts = options != null ? options : new GetPersonalizedOptions();
-        
-        String path = "/2/users/personalized_trends";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "personalized_trend.fields", opts.getPersonalizedTrendFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetTrendsPersonalizedTrendsResponse.class);
         
     }
 

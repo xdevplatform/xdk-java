@@ -29,23 +29,8 @@ public class MediaStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
-                declared.contains("createMetadata"),
-                "Expected method createMetadata on MediaClient");
-        
-        
-        assertTrue(
-                declared.contains("addToLibrary"),
-                "Expected method addToLibrary on MediaClient");
-        
-        
-        assertTrue(
-                declared.contains("getUploadStatus"),
-                "Expected method getUploadStatus on MediaClient");
-        
-        
-        assertTrue(
-                declared.contains("upload"),
-                "Expected method upload on MediaClient");
+                declared.contains("initializeUpload"),
+                "Expected method initializeUpload on MediaClient");
         
         
         assertTrue(
@@ -59,48 +44,13 @@ public class MediaStructureTest {
         
         
         assertTrue(
-                declared.contains("initializeUpload"),
-                "Expected method initializeUpload on MediaClient");
+                declared.contains("createSubtitles"),
+                "Expected method createSubtitles on MediaClient");
         
         
         assertTrue(
-                declared.contains("finalizeUpload"),
-                "Expected method finalizeUpload on MediaClient");
-        
-        
-        assertTrue(
-                declared.contains("addPostToAmplifyPrograms"),
-                "Expected method addPostToAmplifyPrograms on MediaClient");
-        
-        
-        assertTrue(
-                declared.contains("getLibraryCategories"),
-                "Expected method getLibraryCategories on MediaClient");
-        
-        
-        assertTrue(
-                declared.contains("getAmplifyPrograms"),
-                "Expected method getAmplifyPrograms on MediaClient");
-        
-        
-        assertTrue(
-                declared.contains("getByKey"),
-                "Expected method getByKey on MediaClient");
-        
-        
-        assertTrue(
-                declared.contains("getAmplifyProgram"),
-                "Expected method getAmplifyProgram on MediaClient");
-        
-        
-        assertTrue(
-                declared.contains("getByKeys"),
-                "Expected method getByKeys on MediaClient");
-        
-        
-        assertTrue(
-                declared.contains("getAnalytics"),
-                "Expected method getAnalytics on MediaClient");
+                declared.contains("deleteSubtitles"),
+                "Expected method deleteSubtitles on MediaClient");
         
         
         assertTrue(
@@ -114,13 +64,63 @@ public class MediaStructureTest {
         
         
         assertTrue(
-                declared.contains("createSubtitles"),
-                "Expected method createSubtitles on MediaClient");
+                declared.contains("getAmplifyProgram"),
+                "Expected method getAmplifyProgram on MediaClient");
         
         
         assertTrue(
-                declared.contains("deleteSubtitles"),
-                "Expected method deleteSubtitles on MediaClient");
+                declared.contains("getLibraryCategories"),
+                "Expected method getLibraryCategories on MediaClient");
+        
+        
+        assertTrue(
+                declared.contains("addToLibrary"),
+                "Expected method addToLibrary on MediaClient");
+        
+        
+        assertTrue(
+                declared.contains("createMetadata"),
+                "Expected method createMetadata on MediaClient");
+        
+        
+        assertTrue(
+                declared.contains("getByKeys"),
+                "Expected method getByKeys on MediaClient");
+        
+        
+        assertTrue(
+                declared.contains("getUploadStatus"),
+                "Expected method getUploadStatus on MediaClient");
+        
+        
+        assertTrue(
+                declared.contains("upload"),
+                "Expected method upload on MediaClient");
+        
+        
+        assertTrue(
+                declared.contains("addPostToAmplifyPrograms"),
+                "Expected method addPostToAmplifyPrograms on MediaClient");
+        
+        
+        assertTrue(
+                declared.contains("getAmplifyPrograms"),
+                "Expected method getAmplifyPrograms on MediaClient");
+        
+        
+        assertTrue(
+                declared.contains("getAnalytics"),
+                "Expected method getAnalytics on MediaClient");
+        
+        
+        assertTrue(
+                declared.contains("getByKey"),
+                "Expected method getByKey on MediaClient");
+        
+        
+        assertTrue(
+                declared.contains("finalizeUpload"),
+                "Expected method finalizeUpload on MediaClient");
         
         
     }

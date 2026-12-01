@@ -43,9 +43,9 @@ public final class StreamClient {
 
 
     /**
-     * Optional parameters for {@link #postsSample10}.
+     * Optional parameters for {@link #postsFirehoseKo}.
      */
-    public static final class PostsSample10Options {
+    public static final class PostsFirehoseKoOptions {
         
         
         private Integer backfillMinutes;
@@ -89,17 +89,17 @@ public final class StreamClient {
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public PostsSample10Options() {}
+        public PostsFirehoseKoOptions() {}
 
-        public static PostsSample10Options builder() {
-            return new PostsSample10Options();
+        public static PostsFirehoseKoOptions builder() {
+            return new PostsFirehoseKoOptions();
         }
 
         
         
         
         
-        public PostsSample10Options backfillMinutes(Integer backfillMinutes) {
+        public PostsFirehoseKoOptions backfillMinutes(Integer backfillMinutes) {
             this.backfillMinutes = backfillMinutes;
             return this;
         }
@@ -112,7 +112,7 @@ public final class StreamClient {
         
         
         
-        public PostsSample10Options tweetFields(List<String> tweetFields) {
+        public PostsFirehoseKoOptions tweetFields(List<String> tweetFields) {
             this.tweetFields = tweetFields;
             return this;
         }
@@ -125,7 +125,7 @@ public final class StreamClient {
         
         
         
-        public PostsSample10Options expansions(List<String> expansions) {
+        public PostsFirehoseKoOptions expansions(List<String> expansions) {
             this.expansions = expansions;
             return this;
         }
@@ -138,7 +138,7 @@ public final class StreamClient {
         
         
         
-        public PostsSample10Options mediaFields(List<String> mediaFields) {
+        public PostsFirehoseKoOptions mediaFields(List<String> mediaFields) {
             this.mediaFields = mediaFields;
             return this;
         }
@@ -151,7 +151,7 @@ public final class StreamClient {
         
         
         
-        public PostsSample10Options pollFields(List<String> pollFields) {
+        public PostsFirehoseKoOptions pollFields(List<String> pollFields) {
             this.pollFields = pollFields;
             return this;
         }
@@ -164,7 +164,7 @@ public final class StreamClient {
         
         
         
-        public PostsSample10Options userFields(List<String> userFields) {
+        public PostsFirehoseKoOptions userFields(List<String> userFields) {
             this.userFields = userFields;
             return this;
         }
@@ -177,7 +177,7 @@ public final class StreamClient {
         
         
         
-        public PostsSample10Options placeFields(List<String> placeFields) {
+        public PostsFirehoseKoOptions placeFields(List<String> placeFields) {
             this.placeFields = placeFields;
             return this;
         }
@@ -190,7 +190,7 @@ public final class StreamClient {
         
         
         
-        public PostsSample10Options startTime(String startTime) {
+        public PostsFirehoseKoOptions startTime(String startTime) {
             this.startTime = startTime;
             return this;
         }
@@ -203,7 +203,7 @@ public final class StreamClient {
         
         
         
-        public PostsSample10Options endTime(String endTime) {
+        public PostsFirehoseKoOptions endTime(String endTime) {
             this.endTime = endTime;
             return this;
         }
@@ -215,7 +215,7 @@ public final class StreamClient {
         
         
         
-        public PostsSample10Options streamConfig(StreamConfig streamConfig) {
+        public PostsFirehoseKoOptions streamConfig(StreamConfig streamConfig) {
             this.streamConfig = streamConfig;
             return this;
         }
@@ -225,7 +225,7 @@ public final class StreamClient {
         }
         
 
-        public PostsSample10Options header(String name, String value) {
+        public PostsFirehoseKoOptions header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -234,8 +234,8 @@ public final class StreamClient {
             return this.headers;
         }
 
-        public PostsSample10Options copy() {
-            PostsSample10Options c = new PostsSample10Options();
+        public PostsFirehoseKoOptions copy() {
+            PostsFirehoseKoOptions c = new PostsFirehoseKoOptions();
             
             
             
@@ -297,9 +297,9 @@ public final class StreamClient {
 
 
     /**
-     * Optional parameters for {@link #activity}.
+     * Optional parameters for {@link #likesCompliance}.
      */
-    public static final class ActivityOptions {
+    public static final class LikesComplianceOptions {
         
         
         private Integer backfillMinutes;
@@ -319,17 +319,17 @@ public final class StreamClient {
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public ActivityOptions() {}
+        public LikesComplianceOptions() {}
 
-        public static ActivityOptions builder() {
-            return new ActivityOptions();
+        public static LikesComplianceOptions builder() {
+            return new LikesComplianceOptions();
         }
 
         
         
         
         
-        public ActivityOptions backfillMinutes(Integer backfillMinutes) {
+        public LikesComplianceOptions backfillMinutes(Integer backfillMinutes) {
             this.backfillMinutes = backfillMinutes;
             return this;
         }
@@ -342,7 +342,7 @@ public final class StreamClient {
         
         
         
-        public ActivityOptions startTime(String startTime) {
+        public LikesComplianceOptions startTime(String startTime) {
             this.startTime = startTime;
             return this;
         }
@@ -355,7 +355,7 @@ public final class StreamClient {
         
         
         
-        public ActivityOptions endTime(String endTime) {
+        public LikesComplianceOptions endTime(String endTime) {
             this.endTime = endTime;
             return this;
         }
@@ -367,7 +367,7 @@ public final class StreamClient {
         
         
         
-        public ActivityOptions streamConfig(StreamConfig streamConfig) {
+        public LikesComplianceOptions streamConfig(StreamConfig streamConfig) {
             this.streamConfig = streamConfig;
             return this;
         }
@@ -377,7 +377,7 @@ public final class StreamClient {
         }
         
 
-        public ActivityOptions header(String name, String value) {
+        public LikesComplianceOptions header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -386,8 +386,8 @@ public final class StreamClient {
             return this.headers;
         }
 
-        public ActivityOptions copy() {
-            ActivityOptions c = new ActivityOptions();
+        public LikesComplianceOptions copy() {
+            LikesComplianceOptions c = new LikesComplianceOptions();
             
             
             
@@ -419,263 +419,9 @@ public final class StreamClient {
 
 
     /**
-     * Optional parameters for {@link #postsFirehose}.
+     * Optional parameters for {@link #labelsCompliance}.
      */
-    public static final class PostsFirehoseOptions {
-        
-        
-        private Integer backfillMinutes;
-        
-        
-        
-        private List<String> tweetFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> mediaFields;
-        
-        
-        
-        private List<String> pollFields;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        private List<String> placeFields;
-        
-        
-        
-        private String startTime;
-        
-        
-        
-        private String endTime;
-        
-        
-        
-        
-        private StreamConfig streamConfig;
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public PostsFirehoseOptions() {}
-
-        public static PostsFirehoseOptions builder() {
-            return new PostsFirehoseOptions();
-        }
-
-        
-        
-        
-        
-        public PostsFirehoseOptions backfillMinutes(Integer backfillMinutes) {
-            this.backfillMinutes = backfillMinutes;
-            return this;
-        }
-
-        public Integer getBackfillMinutes() {
-            return this.backfillMinutes;
-        }
-        
-        
-        
-        
-        
-        public PostsFirehoseOptions tweetFields(List<String> tweetFields) {
-            this.tweetFields = tweetFields;
-            return this;
-        }
-
-        public List<String> getTweetFields() {
-            return this.tweetFields;
-        }
-        
-        
-        
-        
-        
-        public PostsFirehoseOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
-
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public PostsFirehoseOptions mediaFields(List<String> mediaFields) {
-            this.mediaFields = mediaFields;
-            return this;
-        }
-
-        public List<String> getMediaFields() {
-            return this.mediaFields;
-        }
-        
-        
-        
-        
-        
-        public PostsFirehoseOptions pollFields(List<String> pollFields) {
-            this.pollFields = pollFields;
-            return this;
-        }
-
-        public List<String> getPollFields() {
-            return this.pollFields;
-        }
-        
-        
-        
-        
-        
-        public PostsFirehoseOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
-
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-        
-        public PostsFirehoseOptions placeFields(List<String> placeFields) {
-            this.placeFields = placeFields;
-            return this;
-        }
-
-        public List<String> getPlaceFields() {
-            return this.placeFields;
-        }
-        
-        
-        
-        
-        
-        public PostsFirehoseOptions startTime(String startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public String getStartTime() {
-            return this.startTime;
-        }
-        
-        
-        
-        
-        
-        public PostsFirehoseOptions endTime(String endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public String getEndTime() {
-            return this.endTime;
-        }
-        
-        
-        
-        
-        public PostsFirehoseOptions streamConfig(StreamConfig streamConfig) {
-            this.streamConfig = streamConfig;
-            return this;
-        }
-
-        public StreamConfig getStreamConfig() {
-            return this.streamConfig;
-        }
-        
-
-        public PostsFirehoseOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public PostsFirehoseOptions copy() {
-            PostsFirehoseOptions c = new PostsFirehoseOptions();
-            
-            
-            
-            c.backfillMinutes = this.backfillMinutes;
-            
-            
-            
-            
-            c.tweetFields = this.tweetFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.mediaFields = this.mediaFields;
-            
-            
-            
-            
-            c.pollFields = this.pollFields;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.placeFields = this.placeFields;
-            
-            
-            
-            
-            c.startTime = this.startTime;
-            
-            
-            
-            
-            c.endTime = this.endTime;
-            
-            
-            
-            
-            c.streamConfig = this.streamConfig;
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #likesFirehose}.
-     */
-    public static final class LikesFirehoseOptions {
+    public static final class LabelsComplianceOptions {
         
         
         private Integer backfillMinutes;
@@ -690,42 +436,22 @@ public final class StreamClient {
         
         
         
-        private List<String> likeWithTweetAuthorFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> mediaFields;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        private List<String> tweetFields;
-        
-        
-        
         
         private StreamConfig streamConfig;
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public LikesFirehoseOptions() {}
+        public LabelsComplianceOptions() {}
 
-        public static LikesFirehoseOptions builder() {
-            return new LikesFirehoseOptions();
+        public static LabelsComplianceOptions builder() {
+            return new LabelsComplianceOptions();
         }
 
         
         
         
         
-        public LikesFirehoseOptions backfillMinutes(Integer backfillMinutes) {
+        public LabelsComplianceOptions backfillMinutes(Integer backfillMinutes) {
             this.backfillMinutes = backfillMinutes;
             return this;
         }
@@ -738,7 +464,7 @@ public final class StreamClient {
         
         
         
-        public LikesFirehoseOptions startTime(String startTime) {
+        public LabelsComplianceOptions startTime(String startTime) {
             this.startTime = startTime;
             return this;
         }
@@ -751,7 +477,7 @@ public final class StreamClient {
         
         
         
-        public LikesFirehoseOptions endTime(String endTime) {
+        public LabelsComplianceOptions endTime(String endTime) {
             this.endTime = endTime;
             return this;
         }
@@ -763,72 +489,7 @@ public final class StreamClient {
         
         
         
-        
-        public LikesFirehoseOptions likeWithTweetAuthorFields(List<String> likeWithTweetAuthorFields) {
-            this.likeWithTweetAuthorFields = likeWithTweetAuthorFields;
-            return this;
-        }
-
-        public List<String> getLikeWithTweetAuthorFields() {
-            return this.likeWithTweetAuthorFields;
-        }
-        
-        
-        
-        
-        
-        public LikesFirehoseOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
-
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public LikesFirehoseOptions mediaFields(List<String> mediaFields) {
-            this.mediaFields = mediaFields;
-            return this;
-        }
-
-        public List<String> getMediaFields() {
-            return this.mediaFields;
-        }
-        
-        
-        
-        
-        
-        public LikesFirehoseOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
-
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-        
-        public LikesFirehoseOptions tweetFields(List<String> tweetFields) {
-            this.tweetFields = tweetFields;
-            return this;
-        }
-
-        public List<String> getTweetFields() {
-            return this.tweetFields;
-        }
-        
-        
-        
-        
-        public LikesFirehoseOptions streamConfig(StreamConfig streamConfig) {
+        public LabelsComplianceOptions streamConfig(StreamConfig streamConfig) {
             this.streamConfig = streamConfig;
             return this;
         }
@@ -838,7 +499,7 @@ public final class StreamClient {
         }
         
 
-        public LikesFirehoseOptions header(String name, String value) {
+        public LabelsComplianceOptions header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -847,8 +508,8 @@ public final class StreamClient {
             return this.headers;
         }
 
-        public LikesFirehoseOptions copy() {
-            LikesFirehoseOptions c = new LikesFirehoseOptions();
+        public LabelsComplianceOptions copy() {
+            LabelsComplianceOptions c = new LabelsComplianceOptions();
             
             
             
@@ -863,241 +524,6 @@ public final class StreamClient {
             
             
             c.endTime = this.endTime;
-            
-            
-            
-            
-            c.likeWithTweetAuthorFields = this.likeWithTweetAuthorFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.mediaFields = this.mediaFields;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.tweetFields = this.tweetFields;
-            
-            
-            
-            
-            c.streamConfig = this.streamConfig;
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #postsSample}.
-     */
-    public static final class PostsSampleOptions {
-        
-        
-        private Integer backfillMinutes;
-        
-        
-        
-        private List<String> tweetFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> mediaFields;
-        
-        
-        
-        private List<String> pollFields;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        private List<String> placeFields;
-        
-        
-        
-        
-        private StreamConfig streamConfig;
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public PostsSampleOptions() {}
-
-        public static PostsSampleOptions builder() {
-            return new PostsSampleOptions();
-        }
-
-        
-        
-        
-        
-        public PostsSampleOptions backfillMinutes(Integer backfillMinutes) {
-            this.backfillMinutes = backfillMinutes;
-            return this;
-        }
-
-        public Integer getBackfillMinutes() {
-            return this.backfillMinutes;
-        }
-        
-        
-        
-        
-        
-        public PostsSampleOptions tweetFields(List<String> tweetFields) {
-            this.tweetFields = tweetFields;
-            return this;
-        }
-
-        public List<String> getTweetFields() {
-            return this.tweetFields;
-        }
-        
-        
-        
-        
-        
-        public PostsSampleOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
-
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public PostsSampleOptions mediaFields(List<String> mediaFields) {
-            this.mediaFields = mediaFields;
-            return this;
-        }
-
-        public List<String> getMediaFields() {
-            return this.mediaFields;
-        }
-        
-        
-        
-        
-        
-        public PostsSampleOptions pollFields(List<String> pollFields) {
-            this.pollFields = pollFields;
-            return this;
-        }
-
-        public List<String> getPollFields() {
-            return this.pollFields;
-        }
-        
-        
-        
-        
-        
-        public PostsSampleOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
-
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-        
-        public PostsSampleOptions placeFields(List<String> placeFields) {
-            this.placeFields = placeFields;
-            return this;
-        }
-
-        public List<String> getPlaceFields() {
-            return this.placeFields;
-        }
-        
-        
-        
-        
-        public PostsSampleOptions streamConfig(StreamConfig streamConfig) {
-            this.streamConfig = streamConfig;
-            return this;
-        }
-
-        public StreamConfig getStreamConfig() {
-            return this.streamConfig;
-        }
-        
-
-        public PostsSampleOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public PostsSampleOptions copy() {
-            PostsSampleOptions c = new PostsSampleOptions();
-            
-            
-            
-            c.backfillMinutes = this.backfillMinutes;
-            
-            
-            
-            
-            c.tweetFields = this.tweetFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.mediaFields = this.mediaFields;
-            
-            
-            
-            
-            c.pollFields = this.pollFields;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.placeFields = this.placeFields;
             
             
             
@@ -1369,9 +795,327 @@ public final class StreamClient {
 
 
     /**
-     * Optional parameters for {@link #postsFirehoseKo}.
+     * Optional parameters for {@link #getRules}.
      */
-    public static final class PostsFirehoseKoOptions {
+    public static final class GetRulesOptions {
+        
+        
+        private List<String> ids;
+        
+        
+        
+        private Integer maxResults;
+        
+        
+        
+        private String paginationToken;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetRulesOptions() {}
+
+        public static GetRulesOptions builder() {
+            return new GetRulesOptions();
+        }
+
+        
+        
+        
+        
+        public GetRulesOptions ids(List<String> ids) {
+            this.ids = ids;
+            return this;
+        }
+
+        public List<String> getIds() {
+            return this.ids;
+        }
+        
+        
+        
+        
+        
+        public GetRulesOptions maxResults(Integer maxResults) {
+            this.maxResults = maxResults;
+            return this;
+        }
+
+        public Integer getMaxResults() {
+            return this.maxResults;
+        }
+        
+        
+        
+        
+        
+        public GetRulesOptions paginationToken(String paginationToken) {
+            this.paginationToken = paginationToken;
+            return this;
+        }
+
+        public String getPaginationToken() {
+            return this.paginationToken;
+        }
+        
+        
+        
+        
+
+        public GetRulesOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetRulesOptions copy() {
+            GetRulesOptions c = new GetRulesOptions();
+            
+            
+            
+            c.ids = this.ids;
+            
+            
+            
+            
+            c.maxResults = this.maxResults;
+            
+            
+            
+            
+            c.paginationToken = this.paginationToken;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #updateRules}.
+     */
+    public static final class UpdateRulesOptions {
+        
+        
+        private Boolean dryRun;
+        
+        
+        
+        private Boolean deleteAll;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public UpdateRulesOptions() {}
+
+        public static UpdateRulesOptions builder() {
+            return new UpdateRulesOptions();
+        }
+
+        
+        
+        
+        
+        public UpdateRulesOptions dryRun(Boolean dryRun) {
+            this.dryRun = dryRun;
+            return this;
+        }
+
+        public Boolean getDryRun() {
+            return this.dryRun;
+        }
+        
+        
+        
+        
+        
+        public UpdateRulesOptions deleteAll(Boolean deleteAll) {
+            this.deleteAll = deleteAll;
+            return this;
+        }
+
+        public Boolean getDeleteAll() {
+            return this.deleteAll;
+        }
+        
+        
+        
+        
+
+        public UpdateRulesOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public UpdateRulesOptions copy() {
+            UpdateRulesOptions c = new UpdateRulesOptions();
+            
+            
+            
+            c.dryRun = this.dryRun;
+            
+            
+            
+            
+            c.deleteAll = this.deleteAll;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #usersCompliance}.
+     */
+    public static final class UsersComplianceOptions {
+        
+        
+        private Integer backfillMinutes;
+        
+        
+        
+        private String startTime;
+        
+        
+        
+        private String endTime;
+        
+        
+        
+        
+        private StreamConfig streamConfig;
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public UsersComplianceOptions() {}
+
+        public static UsersComplianceOptions builder() {
+            return new UsersComplianceOptions();
+        }
+
+        
+        
+        
+        
+        public UsersComplianceOptions backfillMinutes(Integer backfillMinutes) {
+            this.backfillMinutes = backfillMinutes;
+            return this;
+        }
+
+        public Integer getBackfillMinutes() {
+            return this.backfillMinutes;
+        }
+        
+        
+        
+        
+        
+        public UsersComplianceOptions startTime(String startTime) {
+            this.startTime = startTime;
+            return this;
+        }
+
+        public String getStartTime() {
+            return this.startTime;
+        }
+        
+        
+        
+        
+        
+        public UsersComplianceOptions endTime(String endTime) {
+            this.endTime = endTime;
+            return this;
+        }
+
+        public String getEndTime() {
+            return this.endTime;
+        }
+        
+        
+        
+        
+        public UsersComplianceOptions streamConfig(StreamConfig streamConfig) {
+            this.streamConfig = streamConfig;
+            return this;
+        }
+
+        public StreamConfig getStreamConfig() {
+            return this.streamConfig;
+        }
+        
+
+        public UsersComplianceOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public UsersComplianceOptions copy() {
+            UsersComplianceOptions c = new UsersComplianceOptions();
+            
+            
+            
+            c.backfillMinutes = this.backfillMinutes;
+            
+            
+            
+            
+            c.startTime = this.startTime;
+            
+            
+            
+            
+            c.endTime = this.endTime;
+            
+            
+            
+            
+            c.streamConfig = this.streamConfig;
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #postsSample}.
+     */
+    public static final class PostsSampleOptions {
         
         
         private Integer backfillMinutes;
@@ -1402,30 +1146,22 @@ public final class StreamClient {
         
         
         
-        private String startTime;
-        
-        
-        
-        private String endTime;
-        
-        
-        
         
         private StreamConfig streamConfig;
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public PostsFirehoseKoOptions() {}
+        public PostsSampleOptions() {}
 
-        public static PostsFirehoseKoOptions builder() {
-            return new PostsFirehoseKoOptions();
+        public static PostsSampleOptions builder() {
+            return new PostsSampleOptions();
         }
 
         
         
         
         
-        public PostsFirehoseKoOptions backfillMinutes(Integer backfillMinutes) {
+        public PostsSampleOptions backfillMinutes(Integer backfillMinutes) {
             this.backfillMinutes = backfillMinutes;
             return this;
         }
@@ -1438,7 +1174,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseKoOptions tweetFields(List<String> tweetFields) {
+        public PostsSampleOptions tweetFields(List<String> tweetFields) {
             this.tweetFields = tweetFields;
             return this;
         }
@@ -1451,7 +1187,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseKoOptions expansions(List<String> expansions) {
+        public PostsSampleOptions expansions(List<String> expansions) {
             this.expansions = expansions;
             return this;
         }
@@ -1464,7 +1200,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseKoOptions mediaFields(List<String> mediaFields) {
+        public PostsSampleOptions mediaFields(List<String> mediaFields) {
             this.mediaFields = mediaFields;
             return this;
         }
@@ -1477,7 +1213,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseKoOptions pollFields(List<String> pollFields) {
+        public PostsSampleOptions pollFields(List<String> pollFields) {
             this.pollFields = pollFields;
             return this;
         }
@@ -1490,7 +1226,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseKoOptions userFields(List<String> userFields) {
+        public PostsSampleOptions userFields(List<String> userFields) {
             this.userFields = userFields;
             return this;
         }
@@ -1503,7 +1239,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseKoOptions placeFields(List<String> placeFields) {
+        public PostsSampleOptions placeFields(List<String> placeFields) {
             this.placeFields = placeFields;
             return this;
         }
@@ -1515,33 +1251,7 @@ public final class StreamClient {
         
         
         
-        
-        public PostsFirehoseKoOptions startTime(String startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public String getStartTime() {
-            return this.startTime;
-        }
-        
-        
-        
-        
-        
-        public PostsFirehoseKoOptions endTime(String endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public String getEndTime() {
-            return this.endTime;
-        }
-        
-        
-        
-        
-        public PostsFirehoseKoOptions streamConfig(StreamConfig streamConfig) {
+        public PostsSampleOptions streamConfig(StreamConfig streamConfig) {
             this.streamConfig = streamConfig;
             return this;
         }
@@ -1551,7 +1261,7 @@ public final class StreamClient {
         }
         
 
-        public PostsFirehoseKoOptions header(String name, String value) {
+        public PostsSampleOptions header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -1560,8 +1270,8 @@ public final class StreamClient {
             return this.headers;
         }
 
-        public PostsFirehoseKoOptions copy() {
-            PostsFirehoseKoOptions c = new PostsFirehoseKoOptions();
+        public PostsSampleOptions copy() {
+            PostsSampleOptions c = new PostsSampleOptions();
             
             
             
@@ -1596,16 +1306,6 @@ public final class StreamClient {
             
             
             c.placeFields = this.placeFields;
-            
-            
-            
-            
-            c.startTime = this.startTime;
-            
-            
-            
-            
-            c.endTime = this.endTime;
             
             
             
@@ -1877,6 +1577,128 @@ public final class StreamClient {
 
 
     /**
+     * Optional parameters for {@link #activity}.
+     */
+    public static final class ActivityOptions {
+        
+        
+        private Integer backfillMinutes;
+        
+        
+        
+        private String startTime;
+        
+        
+        
+        private String endTime;
+        
+        
+        
+        
+        private StreamConfig streamConfig;
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public ActivityOptions() {}
+
+        public static ActivityOptions builder() {
+            return new ActivityOptions();
+        }
+
+        
+        
+        
+        
+        public ActivityOptions backfillMinutes(Integer backfillMinutes) {
+            this.backfillMinutes = backfillMinutes;
+            return this;
+        }
+
+        public Integer getBackfillMinutes() {
+            return this.backfillMinutes;
+        }
+        
+        
+        
+        
+        
+        public ActivityOptions startTime(String startTime) {
+            this.startTime = startTime;
+            return this;
+        }
+
+        public String getStartTime() {
+            return this.startTime;
+        }
+        
+        
+        
+        
+        
+        public ActivityOptions endTime(String endTime) {
+            this.endTime = endTime;
+            return this;
+        }
+
+        public String getEndTime() {
+            return this.endTime;
+        }
+        
+        
+        
+        
+        public ActivityOptions streamConfig(StreamConfig streamConfig) {
+            this.streamConfig = streamConfig;
+            return this;
+        }
+
+        public StreamConfig getStreamConfig() {
+            return this.streamConfig;
+        }
+        
+
+        public ActivityOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public ActivityOptions copy() {
+            ActivityOptions c = new ActivityOptions();
+            
+            
+            
+            c.backfillMinutes = this.backfillMinutes;
+            
+            
+            
+            
+            c.startTime = this.startTime;
+            
+            
+            
+            
+            c.endTime = this.endTime;
+            
+            
+            
+            
+            c.streamConfig = this.streamConfig;
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
      * Optional parameters for {@link #getRuleCounts}.
      */
     public static final class GetRuleCountsOptions {
@@ -1942,205 +1764,9 @@ public final class StreamClient {
 
 
     /**
-     * Optional parameters for {@link #getRules}.
+     * Optional parameters for {@link #postsSample10}.
      */
-    public static final class GetRulesOptions {
-        
-        
-        private List<String> ids;
-        
-        
-        
-        private Integer maxResults;
-        
-        
-        
-        private String paginationToken;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetRulesOptions() {}
-
-        public static GetRulesOptions builder() {
-            return new GetRulesOptions();
-        }
-
-        
-        
-        
-        
-        public GetRulesOptions ids(List<String> ids) {
-            this.ids = ids;
-            return this;
-        }
-
-        public List<String> getIds() {
-            return this.ids;
-        }
-        
-        
-        
-        
-        
-        public GetRulesOptions maxResults(Integer maxResults) {
-            this.maxResults = maxResults;
-            return this;
-        }
-
-        public Integer getMaxResults() {
-            return this.maxResults;
-        }
-        
-        
-        
-        
-        
-        public GetRulesOptions paginationToken(String paginationToken) {
-            this.paginationToken = paginationToken;
-            return this;
-        }
-
-        public String getPaginationToken() {
-            return this.paginationToken;
-        }
-        
-        
-        
-        
-
-        public GetRulesOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetRulesOptions copy() {
-            GetRulesOptions c = new GetRulesOptions();
-            
-            
-            
-            c.ids = this.ids;
-            
-            
-            
-            
-            c.maxResults = this.maxResults;
-            
-            
-            
-            
-            c.paginationToken = this.paginationToken;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #updateRules}.
-     */
-    public static final class UpdateRulesOptions {
-        
-        
-        private Boolean dryRun;
-        
-        
-        
-        private Boolean deleteAll;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public UpdateRulesOptions() {}
-
-        public static UpdateRulesOptions builder() {
-            return new UpdateRulesOptions();
-        }
-
-        
-        
-        
-        
-        public UpdateRulesOptions dryRun(Boolean dryRun) {
-            this.dryRun = dryRun;
-            return this;
-        }
-
-        public Boolean getDryRun() {
-            return this.dryRun;
-        }
-        
-        
-        
-        
-        
-        public UpdateRulesOptions deleteAll(Boolean deleteAll) {
-            this.deleteAll = deleteAll;
-            return this;
-        }
-
-        public Boolean getDeleteAll() {
-            return this.deleteAll;
-        }
-        
-        
-        
-        
-
-        public UpdateRulesOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public UpdateRulesOptions copy() {
-            UpdateRulesOptions c = new UpdateRulesOptions();
-            
-            
-            
-            c.dryRun = this.dryRun;
-            
-            
-            
-            
-            c.deleteAll = this.deleteAll;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #postsFirehoseJa}.
-     */
-    public static final class PostsFirehoseJaOptions {
+    public static final class PostsSample10Options {
         
         
         private Integer backfillMinutes;
@@ -2184,17 +1810,17 @@ public final class StreamClient {
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public PostsFirehoseJaOptions() {}
+        public PostsSample10Options() {}
 
-        public static PostsFirehoseJaOptions builder() {
-            return new PostsFirehoseJaOptions();
+        public static PostsSample10Options builder() {
+            return new PostsSample10Options();
         }
 
         
         
         
         
-        public PostsFirehoseJaOptions backfillMinutes(Integer backfillMinutes) {
+        public PostsSample10Options backfillMinutes(Integer backfillMinutes) {
             this.backfillMinutes = backfillMinutes;
             return this;
         }
@@ -2207,7 +1833,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseJaOptions tweetFields(List<String> tweetFields) {
+        public PostsSample10Options tweetFields(List<String> tweetFields) {
             this.tweetFields = tweetFields;
             return this;
         }
@@ -2220,7 +1846,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseJaOptions expansions(List<String> expansions) {
+        public PostsSample10Options expansions(List<String> expansions) {
             this.expansions = expansions;
             return this;
         }
@@ -2233,7 +1859,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseJaOptions mediaFields(List<String> mediaFields) {
+        public PostsSample10Options mediaFields(List<String> mediaFields) {
             this.mediaFields = mediaFields;
             return this;
         }
@@ -2246,7 +1872,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseJaOptions pollFields(List<String> pollFields) {
+        public PostsSample10Options pollFields(List<String> pollFields) {
             this.pollFields = pollFields;
             return this;
         }
@@ -2259,7 +1885,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseJaOptions userFields(List<String> userFields) {
+        public PostsSample10Options userFields(List<String> userFields) {
             this.userFields = userFields;
             return this;
         }
@@ -2272,7 +1898,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseJaOptions placeFields(List<String> placeFields) {
+        public PostsSample10Options placeFields(List<String> placeFields) {
             this.placeFields = placeFields;
             return this;
         }
@@ -2285,7 +1911,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseJaOptions startTime(String startTime) {
+        public PostsSample10Options startTime(String startTime) {
             this.startTime = startTime;
             return this;
         }
@@ -2298,7 +1924,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseJaOptions endTime(String endTime) {
+        public PostsSample10Options endTime(String endTime) {
             this.endTime = endTime;
             return this;
         }
@@ -2310,7 +1936,7 @@ public final class StreamClient {
         
         
         
-        public PostsFirehoseJaOptions streamConfig(StreamConfig streamConfig) {
+        public PostsSample10Options streamConfig(StreamConfig streamConfig) {
             this.streamConfig = streamConfig;
             return this;
         }
@@ -2320,7 +1946,7 @@ public final class StreamClient {
         }
         
 
-        public PostsFirehoseJaOptions header(String name, String value) {
+        public PostsSample10Options header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -2329,8 +1955,726 @@ public final class StreamClient {
             return this.headers;
         }
 
-        public PostsFirehoseJaOptions copy() {
-            PostsFirehoseJaOptions c = new PostsFirehoseJaOptions();
+        public PostsSample10Options copy() {
+            PostsSample10Options c = new PostsSample10Options();
+            
+            
+            
+            c.backfillMinutes = this.backfillMinutes;
+            
+            
+            
+            
+            c.tweetFields = this.tweetFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.mediaFields = this.mediaFields;
+            
+            
+            
+            
+            c.pollFields = this.pollFields;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.placeFields = this.placeFields;
+            
+            
+            
+            
+            c.startTime = this.startTime;
+            
+            
+            
+            
+            c.endTime = this.endTime;
+            
+            
+            
+            
+            c.streamConfig = this.streamConfig;
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #likesSample10}.
+     */
+    public static final class LikesSample10Options {
+        
+        
+        private Integer backfillMinutes;
+        
+        
+        
+        private String startTime;
+        
+        
+        
+        private String endTime;
+        
+        
+        
+        private List<String> likeWithTweetAuthorFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> mediaFields;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        private List<String> tweetFields;
+        
+        
+        
+        
+        private StreamConfig streamConfig;
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public LikesSample10Options() {}
+
+        public static LikesSample10Options builder() {
+            return new LikesSample10Options();
+        }
+
+        
+        
+        
+        
+        public LikesSample10Options backfillMinutes(Integer backfillMinutes) {
+            this.backfillMinutes = backfillMinutes;
+            return this;
+        }
+
+        public Integer getBackfillMinutes() {
+            return this.backfillMinutes;
+        }
+        
+        
+        
+        
+        
+        public LikesSample10Options startTime(String startTime) {
+            this.startTime = startTime;
+            return this;
+        }
+
+        public String getStartTime() {
+            return this.startTime;
+        }
+        
+        
+        
+        
+        
+        public LikesSample10Options endTime(String endTime) {
+            this.endTime = endTime;
+            return this;
+        }
+
+        public String getEndTime() {
+            return this.endTime;
+        }
+        
+        
+        
+        
+        
+        public LikesSample10Options likeWithTweetAuthorFields(List<String> likeWithTweetAuthorFields) {
+            this.likeWithTweetAuthorFields = likeWithTweetAuthorFields;
+            return this;
+        }
+
+        public List<String> getLikeWithTweetAuthorFields() {
+            return this.likeWithTweetAuthorFields;
+        }
+        
+        
+        
+        
+        
+        public LikesSample10Options expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public LikesSample10Options mediaFields(List<String> mediaFields) {
+            this.mediaFields = mediaFields;
+            return this;
+        }
+
+        public List<String> getMediaFields() {
+            return this.mediaFields;
+        }
+        
+        
+        
+        
+        
+        public LikesSample10Options userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public LikesSample10Options tweetFields(List<String> tweetFields) {
+            this.tweetFields = tweetFields;
+            return this;
+        }
+
+        public List<String> getTweetFields() {
+            return this.tweetFields;
+        }
+        
+        
+        
+        
+        public LikesSample10Options streamConfig(StreamConfig streamConfig) {
+            this.streamConfig = streamConfig;
+            return this;
+        }
+
+        public StreamConfig getStreamConfig() {
+            return this.streamConfig;
+        }
+        
+
+        public LikesSample10Options header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public LikesSample10Options copy() {
+            LikesSample10Options c = new LikesSample10Options();
+            
+            
+            
+            c.backfillMinutes = this.backfillMinutes;
+            
+            
+            
+            
+            c.startTime = this.startTime;
+            
+            
+            
+            
+            c.endTime = this.endTime;
+            
+            
+            
+            
+            c.likeWithTweetAuthorFields = this.likeWithTweetAuthorFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.mediaFields = this.mediaFields;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.tweetFields = this.tweetFields;
+            
+            
+            
+            
+            c.streamConfig = this.streamConfig;
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #likesFirehose}.
+     */
+    public static final class LikesFirehoseOptions {
+        
+        
+        private Integer backfillMinutes;
+        
+        
+        
+        private String startTime;
+        
+        
+        
+        private String endTime;
+        
+        
+        
+        private List<String> likeWithTweetAuthorFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> mediaFields;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        private List<String> tweetFields;
+        
+        
+        
+        
+        private StreamConfig streamConfig;
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public LikesFirehoseOptions() {}
+
+        public static LikesFirehoseOptions builder() {
+            return new LikesFirehoseOptions();
+        }
+
+        
+        
+        
+        
+        public LikesFirehoseOptions backfillMinutes(Integer backfillMinutes) {
+            this.backfillMinutes = backfillMinutes;
+            return this;
+        }
+
+        public Integer getBackfillMinutes() {
+            return this.backfillMinutes;
+        }
+        
+        
+        
+        
+        
+        public LikesFirehoseOptions startTime(String startTime) {
+            this.startTime = startTime;
+            return this;
+        }
+
+        public String getStartTime() {
+            return this.startTime;
+        }
+        
+        
+        
+        
+        
+        public LikesFirehoseOptions endTime(String endTime) {
+            this.endTime = endTime;
+            return this;
+        }
+
+        public String getEndTime() {
+            return this.endTime;
+        }
+        
+        
+        
+        
+        
+        public LikesFirehoseOptions likeWithTweetAuthorFields(List<String> likeWithTweetAuthorFields) {
+            this.likeWithTweetAuthorFields = likeWithTweetAuthorFields;
+            return this;
+        }
+
+        public List<String> getLikeWithTweetAuthorFields() {
+            return this.likeWithTweetAuthorFields;
+        }
+        
+        
+        
+        
+        
+        public LikesFirehoseOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public LikesFirehoseOptions mediaFields(List<String> mediaFields) {
+            this.mediaFields = mediaFields;
+            return this;
+        }
+
+        public List<String> getMediaFields() {
+            return this.mediaFields;
+        }
+        
+        
+        
+        
+        
+        public LikesFirehoseOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public LikesFirehoseOptions tweetFields(List<String> tweetFields) {
+            this.tweetFields = tweetFields;
+            return this;
+        }
+
+        public List<String> getTweetFields() {
+            return this.tweetFields;
+        }
+        
+        
+        
+        
+        public LikesFirehoseOptions streamConfig(StreamConfig streamConfig) {
+            this.streamConfig = streamConfig;
+            return this;
+        }
+
+        public StreamConfig getStreamConfig() {
+            return this.streamConfig;
+        }
+        
+
+        public LikesFirehoseOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public LikesFirehoseOptions copy() {
+            LikesFirehoseOptions c = new LikesFirehoseOptions();
+            
+            
+            
+            c.backfillMinutes = this.backfillMinutes;
+            
+            
+            
+            
+            c.startTime = this.startTime;
+            
+            
+            
+            
+            c.endTime = this.endTime;
+            
+            
+            
+            
+            c.likeWithTweetAuthorFields = this.likeWithTweetAuthorFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.mediaFields = this.mediaFields;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.tweetFields = this.tweetFields;
+            
+            
+            
+            
+            c.streamConfig = this.streamConfig;
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #postsFirehose}.
+     */
+    public static final class PostsFirehoseOptions {
+        
+        
+        private Integer backfillMinutes;
+        
+        
+        
+        private List<String> tweetFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> mediaFields;
+        
+        
+        
+        private List<String> pollFields;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        private List<String> placeFields;
+        
+        
+        
+        private String startTime;
+        
+        
+        
+        private String endTime;
+        
+        
+        
+        
+        private StreamConfig streamConfig;
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public PostsFirehoseOptions() {}
+
+        public static PostsFirehoseOptions builder() {
+            return new PostsFirehoseOptions();
+        }
+
+        
+        
+        
+        
+        public PostsFirehoseOptions backfillMinutes(Integer backfillMinutes) {
+            this.backfillMinutes = backfillMinutes;
+            return this;
+        }
+
+        public Integer getBackfillMinutes() {
+            return this.backfillMinutes;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseOptions tweetFields(List<String> tweetFields) {
+            this.tweetFields = tweetFields;
+            return this;
+        }
+
+        public List<String> getTweetFields() {
+            return this.tweetFields;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseOptions mediaFields(List<String> mediaFields) {
+            this.mediaFields = mediaFields;
+            return this;
+        }
+
+        public List<String> getMediaFields() {
+            return this.mediaFields;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseOptions pollFields(List<String> pollFields) {
+            this.pollFields = pollFields;
+            return this;
+        }
+
+        public List<String> getPollFields() {
+            return this.pollFields;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseOptions placeFields(List<String> placeFields) {
+            this.placeFields = placeFields;
+            return this;
+        }
+
+        public List<String> getPlaceFields() {
+            return this.placeFields;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseOptions startTime(String startTime) {
+            this.startTime = startTime;
+            return this;
+        }
+
+        public String getStartTime() {
+            return this.startTime;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseOptions endTime(String endTime) {
+            this.endTime = endTime;
+            return this;
+        }
+
+        public String getEndTime() {
+            return this.endTime;
+        }
+        
+        
+        
+        
+        public PostsFirehoseOptions streamConfig(StreamConfig streamConfig) {
+            this.streamConfig = streamConfig;
+            return this;
+        }
+
+        public StreamConfig getStreamConfig() {
+            return this.streamConfig;
+        }
+        
+
+        public PostsFirehoseOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public PostsFirehoseOptions copy() {
+            PostsFirehoseOptions c = new PostsFirehoseOptions();
             
             
             
@@ -2646,604 +2990,6 @@ public final class StreamClient {
 
 
     /**
-     * Optional parameters for {@link #usersCompliance}.
-     */
-    public static final class UsersComplianceOptions {
-        
-        
-        private Integer backfillMinutes;
-        
-        
-        
-        private String startTime;
-        
-        
-        
-        private String endTime;
-        
-        
-        
-        
-        private StreamConfig streamConfig;
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public UsersComplianceOptions() {}
-
-        public static UsersComplianceOptions builder() {
-            return new UsersComplianceOptions();
-        }
-
-        
-        
-        
-        
-        public UsersComplianceOptions backfillMinutes(Integer backfillMinutes) {
-            this.backfillMinutes = backfillMinutes;
-            return this;
-        }
-
-        public Integer getBackfillMinutes() {
-            return this.backfillMinutes;
-        }
-        
-        
-        
-        
-        
-        public UsersComplianceOptions startTime(String startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public String getStartTime() {
-            return this.startTime;
-        }
-        
-        
-        
-        
-        
-        public UsersComplianceOptions endTime(String endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public String getEndTime() {
-            return this.endTime;
-        }
-        
-        
-        
-        
-        public UsersComplianceOptions streamConfig(StreamConfig streamConfig) {
-            this.streamConfig = streamConfig;
-            return this;
-        }
-
-        public StreamConfig getStreamConfig() {
-            return this.streamConfig;
-        }
-        
-
-        public UsersComplianceOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public UsersComplianceOptions copy() {
-            UsersComplianceOptions c = new UsersComplianceOptions();
-            
-            
-            
-            c.backfillMinutes = this.backfillMinutes;
-            
-            
-            
-            
-            c.startTime = this.startTime;
-            
-            
-            
-            
-            c.endTime = this.endTime;
-            
-            
-            
-            
-            c.streamConfig = this.streamConfig;
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #labelsCompliance}.
-     */
-    public static final class LabelsComplianceOptions {
-        
-        
-        private Integer backfillMinutes;
-        
-        
-        
-        private String startTime;
-        
-        
-        
-        private String endTime;
-        
-        
-        
-        
-        private StreamConfig streamConfig;
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public LabelsComplianceOptions() {}
-
-        public static LabelsComplianceOptions builder() {
-            return new LabelsComplianceOptions();
-        }
-
-        
-        
-        
-        
-        public LabelsComplianceOptions backfillMinutes(Integer backfillMinutes) {
-            this.backfillMinutes = backfillMinutes;
-            return this;
-        }
-
-        public Integer getBackfillMinutes() {
-            return this.backfillMinutes;
-        }
-        
-        
-        
-        
-        
-        public LabelsComplianceOptions startTime(String startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public String getStartTime() {
-            return this.startTime;
-        }
-        
-        
-        
-        
-        
-        public LabelsComplianceOptions endTime(String endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public String getEndTime() {
-            return this.endTime;
-        }
-        
-        
-        
-        
-        public LabelsComplianceOptions streamConfig(StreamConfig streamConfig) {
-            this.streamConfig = streamConfig;
-            return this;
-        }
-
-        public StreamConfig getStreamConfig() {
-            return this.streamConfig;
-        }
-        
-
-        public LabelsComplianceOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public LabelsComplianceOptions copy() {
-            LabelsComplianceOptions c = new LabelsComplianceOptions();
-            
-            
-            
-            c.backfillMinutes = this.backfillMinutes;
-            
-            
-            
-            
-            c.startTime = this.startTime;
-            
-            
-            
-            
-            c.endTime = this.endTime;
-            
-            
-            
-            
-            c.streamConfig = this.streamConfig;
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #likesCompliance}.
-     */
-    public static final class LikesComplianceOptions {
-        
-        
-        private Integer backfillMinutes;
-        
-        
-        
-        private String startTime;
-        
-        
-        
-        private String endTime;
-        
-        
-        
-        
-        private StreamConfig streamConfig;
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public LikesComplianceOptions() {}
-
-        public static LikesComplianceOptions builder() {
-            return new LikesComplianceOptions();
-        }
-
-        
-        
-        
-        
-        public LikesComplianceOptions backfillMinutes(Integer backfillMinutes) {
-            this.backfillMinutes = backfillMinutes;
-            return this;
-        }
-
-        public Integer getBackfillMinutes() {
-            return this.backfillMinutes;
-        }
-        
-        
-        
-        
-        
-        public LikesComplianceOptions startTime(String startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public String getStartTime() {
-            return this.startTime;
-        }
-        
-        
-        
-        
-        
-        public LikesComplianceOptions endTime(String endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public String getEndTime() {
-            return this.endTime;
-        }
-        
-        
-        
-        
-        public LikesComplianceOptions streamConfig(StreamConfig streamConfig) {
-            this.streamConfig = streamConfig;
-            return this;
-        }
-
-        public StreamConfig getStreamConfig() {
-            return this.streamConfig;
-        }
-        
-
-        public LikesComplianceOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public LikesComplianceOptions copy() {
-            LikesComplianceOptions c = new LikesComplianceOptions();
-            
-            
-            
-            c.backfillMinutes = this.backfillMinutes;
-            
-            
-            
-            
-            c.startTime = this.startTime;
-            
-            
-            
-            
-            c.endTime = this.endTime;
-            
-            
-            
-            
-            c.streamConfig = this.streamConfig;
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #likesSample10}.
-     */
-    public static final class LikesSample10Options {
-        
-        
-        private Integer backfillMinutes;
-        
-        
-        
-        private String startTime;
-        
-        
-        
-        private String endTime;
-        
-        
-        
-        private List<String> likeWithTweetAuthorFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> mediaFields;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        private List<String> tweetFields;
-        
-        
-        
-        
-        private StreamConfig streamConfig;
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public LikesSample10Options() {}
-
-        public static LikesSample10Options builder() {
-            return new LikesSample10Options();
-        }
-
-        
-        
-        
-        
-        public LikesSample10Options backfillMinutes(Integer backfillMinutes) {
-            this.backfillMinutes = backfillMinutes;
-            return this;
-        }
-
-        public Integer getBackfillMinutes() {
-            return this.backfillMinutes;
-        }
-        
-        
-        
-        
-        
-        public LikesSample10Options startTime(String startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public String getStartTime() {
-            return this.startTime;
-        }
-        
-        
-        
-        
-        
-        public LikesSample10Options endTime(String endTime) {
-            this.endTime = endTime;
-            return this;
-        }
-
-        public String getEndTime() {
-            return this.endTime;
-        }
-        
-        
-        
-        
-        
-        public LikesSample10Options likeWithTweetAuthorFields(List<String> likeWithTweetAuthorFields) {
-            this.likeWithTweetAuthorFields = likeWithTweetAuthorFields;
-            return this;
-        }
-
-        public List<String> getLikeWithTweetAuthorFields() {
-            return this.likeWithTweetAuthorFields;
-        }
-        
-        
-        
-        
-        
-        public LikesSample10Options expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
-
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public LikesSample10Options mediaFields(List<String> mediaFields) {
-            this.mediaFields = mediaFields;
-            return this;
-        }
-
-        public List<String> getMediaFields() {
-            return this.mediaFields;
-        }
-        
-        
-        
-        
-        
-        public LikesSample10Options userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
-
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-        
-        public LikesSample10Options tweetFields(List<String> tweetFields) {
-            this.tweetFields = tweetFields;
-            return this;
-        }
-
-        public List<String> getTweetFields() {
-            return this.tweetFields;
-        }
-        
-        
-        
-        
-        public LikesSample10Options streamConfig(StreamConfig streamConfig) {
-            this.streamConfig = streamConfig;
-            return this;
-        }
-
-        public StreamConfig getStreamConfig() {
-            return this.streamConfig;
-        }
-        
-
-        public LikesSample10Options header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public LikesSample10Options copy() {
-            LikesSample10Options c = new LikesSample10Options();
-            
-            
-            
-            c.backfillMinutes = this.backfillMinutes;
-            
-            
-            
-            
-            c.startTime = this.startTime;
-            
-            
-            
-            
-            c.endTime = this.endTime;
-            
-            
-            
-            
-            c.likeWithTweetAuthorFields = this.likeWithTweetAuthorFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.mediaFields = this.mediaFields;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.tweetFields = this.tweetFields;
-            
-            
-            
-            
-            c.streamConfig = this.streamConfig;
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
      * Optional parameters for {@link #postsCompliance}.
      */
     public static final class PostsComplianceOptions {
@@ -3365,581 +3111,259 @@ public final class StreamClient {
 
 
 
+    /**
+     * Optional parameters for {@link #postsFirehoseJa}.
+     */
+    public static final class PostsFirehoseJaOptions {
+        
+        
+        private Integer backfillMinutes;
+        
+        
+        
+        private List<String> tweetFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> mediaFields;
+        
+        
+        
+        private List<String> pollFields;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        private List<String> placeFields;
+        
+        
+        
+        private String startTime;
+        
+        
+        
+        private String endTime;
+        
+        
+        
+        
+        private StreamConfig streamConfig;
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
 
+        public PostsFirehoseJaOptions() {}
 
-
-
-
-
-
-
-    
-    public EventStream<Schemas.StreamPostsSample10Response> postsSample10(Integer partition) {
-        return postsSample10(partition, new PostsSample10Options());
-    }
-    
-
-    public EventStream<Schemas.StreamPostsSample10Response> postsSample10(Integer partition, PostsSample10Options options) {
-        
-        PostsSample10Options opts = options != null ? options : new PostsSample10Options();
-        
-        String path = "/2/tweets/sample10/stream";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "tweet.fields", opts.getTweetFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "partition", partition);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
+        public static PostsFirehoseJaOptions builder() {
+            return new PostsFirehoseJaOptions();
+        }
 
         
-        return client.openStream(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                securitySchemes,
-                Schemas.StreamPostsSample10Response.class,
-                opts.getStreamConfig());
         
-    }
+        
+        
+        public PostsFirehoseJaOptions backfillMinutes(Integer backfillMinutes) {
+            this.backfillMinutes = backfillMinutes;
+            return this;
+        }
 
-    
-    
+        public Integer getBackfillMinutes() {
+            return this.backfillMinutes;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseJaOptions tweetFields(List<String> tweetFields) {
+            this.tweetFields = tweetFields;
+            return this;
+        }
 
+        public List<String> getTweetFields() {
+            return this.tweetFields;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseJaOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
 
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseJaOptions mediaFields(List<String> mediaFields) {
+            this.mediaFields = mediaFields;
+            return this;
+        }
 
+        public List<String> getMediaFields() {
+            return this.mediaFields;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseJaOptions pollFields(List<String> pollFields) {
+            this.pollFields = pollFields;
+            return this;
+        }
 
+        public List<String> getPollFields() {
+            return this.pollFields;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseJaOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
 
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseJaOptions placeFields(List<String> placeFields) {
+            this.placeFields = placeFields;
+            return this;
+        }
 
+        public List<String> getPlaceFields() {
+            return this.placeFields;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseJaOptions startTime(String startTime) {
+            this.startTime = startTime;
+            return this;
+        }
 
+        public String getStartTime() {
+            return this.startTime;
+        }
+        
+        
+        
+        
+        
+        public PostsFirehoseJaOptions endTime(String endTime) {
+            this.endTime = endTime;
+            return this;
+        }
 
+        public String getEndTime() {
+            return this.endTime;
+        }
+        
+        
+        
+        
+        public PostsFirehoseJaOptions streamConfig(StreamConfig streamConfig) {
+            this.streamConfig = streamConfig;
+            return this;
+        }
 
-    
-    public EventStream<Schemas.ActivityStreamResponse> activity() {
-        return activity(new ActivityOptions());
-    }
-    
-
-    public EventStream<Schemas.ActivityStreamResponse> activity(ActivityOptions options) {
-        
-        ActivityOptions opts = options != null ? options : new ActivityOptions();
-        
-        String path = "/2/activity/stream";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.openStream(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                securitySchemes,
-                Schemas.ActivityStreamResponse.class,
-                opts.getStreamConfig());
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public EventStream<Schemas.StreamPostsFirehoseResponse> postsFirehose(Integer partition) {
-        return postsFirehose(partition, new PostsFirehoseOptions());
-    }
-    
-
-    public EventStream<Schemas.StreamPostsFirehoseResponse> postsFirehose(Integer partition, PostsFirehoseOptions options) {
-        
-        PostsFirehoseOptions opts = options != null ? options : new PostsFirehoseOptions();
-        
-        String path = "/2/tweets/firehose/stream";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "tweet.fields", opts.getTweetFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "partition", partition);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
-        
-        
+        public StreamConfig getStreamConfig() {
+            return this.streamConfig;
+        }
         
 
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
+        public PostsFirehoseJaOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
 
-        List<String> securitySchemes = Arrays.asList("BearerToken");
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
 
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.openStream(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                securitySchemes,
-                Schemas.StreamPostsFirehoseResponse.class,
-                opts.getStreamConfig());
-        
+        public PostsFirehoseJaOptions copy() {
+            PostsFirehoseJaOptions c = new PostsFirehoseJaOptions();
+            
+            
+            
+            c.backfillMinutes = this.backfillMinutes;
+            
+            
+            
+            
+            c.tweetFields = this.tweetFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.mediaFields = this.mediaFields;
+            
+            
+            
+            
+            c.pollFields = this.pollFields;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.placeFields = this.placeFields;
+            
+            
+            
+            
+            c.startTime = this.startTime;
+            
+            
+            
+            
+            c.endTime = this.endTime;
+            
+            
+            
+            
+            c.streamConfig = this.streamConfig;
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
     }
 
-    
-    
 
 
 
 
-
-
-
-
-
-    
-    public EventStream<Schemas.StreamLikesFirehoseResponse> likesFirehose(Integer partition) {
-        return likesFirehose(partition, new LikesFirehoseOptions());
-    }
-    
-
-    public EventStream<Schemas.StreamLikesFirehoseResponse> likesFirehose(Integer partition, LikesFirehoseOptions options) {
-        
-        LikesFirehoseOptions opts = options != null ? options : new LikesFirehoseOptions();
-        
-        String path = "/2/likes/firehose/stream";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "partition", partition);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "like_with_tweet_author.fields", opts.getLikeWithTweetAuthorFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "tweet.fields", opts.getTweetFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.openStream(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                securitySchemes,
-                Schemas.StreamLikesFirehoseResponse.class,
-                opts.getStreamConfig());
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public EventStream<Schemas.StreamPostsSampleResponse> postsSample() {
-        return postsSample(new PostsSampleOptions());
-    }
-    
-
-    public EventStream<Schemas.StreamPostsSampleResponse> postsSample(PostsSampleOptions options) {
-        
-        PostsSampleOptions opts = options != null ? options : new PostsSampleOptions();
-        
-        String path = "/2/tweets/sample/stream";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "tweet.fields", opts.getTweetFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.openStream(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                securitySchemes,
-                Schemas.StreamPostsSampleResponse.class,
-                opts.getStreamConfig());
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public EventStream<Schemas.StreamPostsResponse> posts() {
-        return posts(new PostsOptions());
-    }
-    
-
-    public EventStream<Schemas.StreamPostsResponse> posts(PostsOptions options) {
-        
-        PostsOptions opts = options != null ? options : new PostsOptions();
-        
-        String path = "/2/tweets/search/stream";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "tweet.fields", opts.getTweetFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.openStream(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                securitySchemes,
-                Schemas.StreamPostsResponse.class,
-                opts.getStreamConfig());
-        
-    }
-
-    
-    
 
 
 
@@ -4058,16 +3482,16 @@ public final class StreamClient {
 
 
     
-    public EventStream<Schemas.StreamPostsFirehoseEnResponse> postsFirehoseEn(Integer partition) {
-        return postsFirehoseEn(partition, new PostsFirehoseEnOptions());
+    public EventStream<JsonNode> likesCompliance() {
+        return likesCompliance(new LikesComplianceOptions());
     }
     
 
-    public EventStream<Schemas.StreamPostsFirehoseEnResponse> postsFirehoseEn(Integer partition, PostsFirehoseEnOptions options) {
+    public EventStream<JsonNode> likesCompliance(LikesComplianceOptions options) {
         
-        PostsFirehoseEnOptions opts = options != null ? options : new PostsFirehoseEnOptions();
+        LikesComplianceOptions opts = options != null ? options : new LikesComplianceOptions();
         
-        String path = "/2/tweets/firehose/stream/lang/en";
+        String path = "/2/likes/compliance/stream";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -4075,6 +3499,150 @@ public final class StreamClient {
         
         
         XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.openStream(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                securitySchemes,
+                JsonNode.class,
+                opts.getStreamConfig());
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<JsonNode> labelsCompliance() {
+        return labelsCompliance(new LabelsComplianceOptions());
+    }
+    
+
+    public EventStream<JsonNode> labelsCompliance(LabelsComplianceOptions options) {
+        
+        LabelsComplianceOptions opts = options != null ? options : new LabelsComplianceOptions();
+        
+        String path = "/2/tweets/label/stream";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.openStream(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                securitySchemes,
+                JsonNode.class,
+                opts.getStreamConfig());
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<Schemas.StreamPostsResponse> posts() {
+        return posts(new PostsOptions());
+    }
+    
+
+    public EventStream<Schemas.StreamPostsResponse> posts(PostsOptions options) {
+        
+        PostsOptions opts = options != null ? options : new PostsOptions();
+        
+        String path = "/2/tweets/search/stream";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
         
         
         
@@ -4114,24 +3682,6 @@ public final class StreamClient {
         
         
         
-        
-        
-        XClient.addQueryParam(queryParams, "partition", partition);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
-        
-        
-        
 
         Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
         
@@ -4149,62 +3699,8 @@ public final class StreamClient {
                 extraHeaders,
                 requestBody,
                 securitySchemes,
-                Schemas.StreamPostsFirehoseEnResponse.class,
+                Schemas.StreamPostsResponse.class,
                 opts.getStreamConfig());
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetRuleCountsResponse getRuleCounts() {
-        return getRuleCounts(new GetRuleCountsOptions());
-    }
-    
-
-    public Schemas.GetRuleCountsResponse getRuleCounts(GetRuleCountsOptions options) {
-        
-        GetRuleCountsOptions opts = options != null ? options : new GetRuleCountsOptions();
-        
-        String path = "/2/tweets/search/stream/rules/counts";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "rules_count.fields", opts.getRulesCountFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetRuleCountsResponse.class);
         
     }
 
@@ -4366,16 +3862,178 @@ public final class StreamClient {
 
 
     
-    public EventStream<Schemas.StreamPostsFirehoseJaResponse> postsFirehoseJa(Integer partition) {
-        return postsFirehoseJa(partition, new PostsFirehoseJaOptions());
+    public EventStream<JsonNode> usersCompliance(Integer partition) {
+        return usersCompliance(partition, new UsersComplianceOptions());
     }
     
 
-    public EventStream<Schemas.StreamPostsFirehoseJaResponse> postsFirehoseJa(Integer partition, PostsFirehoseJaOptions options) {
+    public EventStream<JsonNode> usersCompliance(Integer partition, UsersComplianceOptions options) {
         
-        PostsFirehoseJaOptions opts = options != null ? options : new PostsFirehoseJaOptions();
+        UsersComplianceOptions opts = options != null ? options : new UsersComplianceOptions();
         
-        String path = "/2/tweets/firehose/stream/lang/ja";
+        String path = "/2/users/compliance/stream";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "partition", partition);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.openStream(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                securitySchemes,
+                JsonNode.class,
+                opts.getStreamConfig());
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<Schemas.StreamPostsSampleResponse> postsSample() {
+        return postsSample(new PostsSampleOptions());
+    }
+    
+
+    public EventStream<Schemas.StreamPostsSampleResponse> postsSample(PostsSampleOptions options) {
+        
+        PostsSampleOptions opts = options != null ? options : new PostsSampleOptions();
+        
+        String path = "/2/tweets/sample/stream";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "tweet.fields", opts.getTweetFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.openStream(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                securitySchemes,
+                Schemas.StreamPostsSampleResponse.class,
+                opts.getStreamConfig());
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<Schemas.StreamPostsFirehoseEnResponse> postsFirehoseEn(Integer partition) {
+        return postsFirehoseEn(partition, new PostsFirehoseEnOptions());
+    }
+    
+
+    public EventStream<Schemas.StreamPostsFirehoseEnResponse> postsFirehoseEn(Integer partition, PostsFirehoseEnOptions options) {
+        
+        PostsFirehoseEnOptions opts = options != null ? options : new PostsFirehoseEnOptions();
+        
+        String path = "/2/tweets/firehose/stream/lang/en";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -4457,7 +4115,547 @@ public final class StreamClient {
                 extraHeaders,
                 requestBody,
                 securitySchemes,
-                Schemas.StreamPostsFirehoseJaResponse.class,
+                Schemas.StreamPostsFirehoseEnResponse.class,
+                opts.getStreamConfig());
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<Schemas.ActivityStreamResponse> activity() {
+        return activity(new ActivityOptions());
+    }
+    
+
+    public EventStream<Schemas.ActivityStreamResponse> activity(ActivityOptions options) {
+        
+        ActivityOptions opts = options != null ? options : new ActivityOptions();
+        
+        String path = "/2/activity/stream";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.openStream(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                securitySchemes,
+                Schemas.ActivityStreamResponse.class,
+                opts.getStreamConfig());
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetRuleCountsResponse getRuleCounts() {
+        return getRuleCounts(new GetRuleCountsOptions());
+    }
+    
+
+    public Schemas.GetRuleCountsResponse getRuleCounts(GetRuleCountsOptions options) {
+        
+        GetRuleCountsOptions opts = options != null ? options : new GetRuleCountsOptions();
+        
+        String path = "/2/tweets/search/stream/rules/counts";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "rules_count.fields", opts.getRulesCountFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetRuleCountsResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<Schemas.StreamPostsSample10Response> postsSample10(Integer partition) {
+        return postsSample10(partition, new PostsSample10Options());
+    }
+    
+
+    public EventStream<Schemas.StreamPostsSample10Response> postsSample10(Integer partition, PostsSample10Options options) {
+        
+        PostsSample10Options opts = options != null ? options : new PostsSample10Options();
+        
+        String path = "/2/tweets/sample10/stream";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "tweet.fields", opts.getTweetFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "partition", partition);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.openStream(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                securitySchemes,
+                Schemas.StreamPostsSample10Response.class,
+                opts.getStreamConfig());
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<Schemas.StreamLikesSample10Response> likesSample10(Integer partition) {
+        return likesSample10(partition, new LikesSample10Options());
+    }
+    
+
+    public EventStream<Schemas.StreamLikesSample10Response> likesSample10(Integer partition, LikesSample10Options options) {
+        
+        LikesSample10Options opts = options != null ? options : new LikesSample10Options();
+        
+        String path = "/2/likes/sample10/stream";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "partition", partition);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "like_with_tweet_author.fields", opts.getLikeWithTweetAuthorFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "tweet.fields", opts.getTweetFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.openStream(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                securitySchemes,
+                Schemas.StreamLikesSample10Response.class,
+                opts.getStreamConfig());
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<Schemas.StreamLikesFirehoseResponse> likesFirehose(Integer partition) {
+        return likesFirehose(partition, new LikesFirehoseOptions());
+    }
+    
+
+    public EventStream<Schemas.StreamLikesFirehoseResponse> likesFirehose(Integer partition, LikesFirehoseOptions options) {
+        
+        LikesFirehoseOptions opts = options != null ? options : new LikesFirehoseOptions();
+        
+        String path = "/2/likes/firehose/stream";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "partition", partition);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "like_with_tweet_author.fields", opts.getLikeWithTweetAuthorFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "tweet.fields", opts.getTweetFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.openStream(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                securitySchemes,
+                Schemas.StreamLikesFirehoseResponse.class,
+                opts.getStreamConfig());
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<Schemas.StreamPostsFirehoseResponse> postsFirehose(Integer partition) {
+        return postsFirehose(partition, new PostsFirehoseOptions());
+    }
+    
+
+    public EventStream<Schemas.StreamPostsFirehoseResponse> postsFirehose(Integer partition, PostsFirehoseOptions options) {
+        
+        PostsFirehoseOptions opts = options != null ? options : new PostsFirehoseOptions();
+        
+        String path = "/2/tweets/firehose/stream";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "tweet.fields", opts.getTweetFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "partition", partition);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.openStream(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                securitySchemes,
+                Schemas.StreamPostsFirehoseResponse.class,
                 opts.getStreamConfig());
         
     }
@@ -4582,312 +4780,6 @@ public final class StreamClient {
 
 
     
-    public EventStream<JsonNode> usersCompliance(Integer partition) {
-        return usersCompliance(partition, new UsersComplianceOptions());
-    }
-    
-
-    public EventStream<JsonNode> usersCompliance(Integer partition, UsersComplianceOptions options) {
-        
-        UsersComplianceOptions opts = options != null ? options : new UsersComplianceOptions();
-        
-        String path = "/2/users/compliance/stream";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "partition", partition);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.openStream(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                securitySchemes,
-                JsonNode.class,
-                opts.getStreamConfig());
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public EventStream<JsonNode> labelsCompliance() {
-        return labelsCompliance(new LabelsComplianceOptions());
-    }
-    
-
-    public EventStream<JsonNode> labelsCompliance(LabelsComplianceOptions options) {
-        
-        LabelsComplianceOptions opts = options != null ? options : new LabelsComplianceOptions();
-        
-        String path = "/2/tweets/label/stream";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.openStream(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                securitySchemes,
-                JsonNode.class,
-                opts.getStreamConfig());
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public EventStream<JsonNode> likesCompliance() {
-        return likesCompliance(new LikesComplianceOptions());
-    }
-    
-
-    public EventStream<JsonNode> likesCompliance(LikesComplianceOptions options) {
-        
-        LikesComplianceOptions opts = options != null ? options : new LikesComplianceOptions();
-        
-        String path = "/2/likes/compliance/stream";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.openStream(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                securitySchemes,
-                JsonNode.class,
-                opts.getStreamConfig());
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public EventStream<Schemas.StreamLikesSample10Response> likesSample10(Integer partition) {
-        return likesSample10(partition, new LikesSample10Options());
-    }
-    
-
-    public EventStream<Schemas.StreamLikesSample10Response> likesSample10(Integer partition, LikesSample10Options options) {
-        
-        LikesSample10Options opts = options != null ? options : new LikesSample10Options();
-        
-        String path = "/2/likes/sample10/stream";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "partition", partition);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "like_with_tweet_author.fields", opts.getLikeWithTweetAuthorFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "tweet.fields", opts.getTweetFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.openStream(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                securitySchemes,
-                Schemas.StreamLikesSample10Response.class,
-                opts.getStreamConfig());
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
     public EventStream<JsonNode> postsCompliance(Integer partition) {
         return postsCompliance(partition, new PostsComplianceOptions());
     }
@@ -4944,6 +4836,114 @@ public final class StreamClient {
                 requestBody,
                 securitySchemes,
                 JsonNode.class,
+                opts.getStreamConfig());
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<Schemas.StreamPostsFirehoseJaResponse> postsFirehoseJa(Integer partition) {
+        return postsFirehoseJa(partition, new PostsFirehoseJaOptions());
+    }
+    
+
+    public EventStream<Schemas.StreamPostsFirehoseJaResponse> postsFirehoseJa(Integer partition, PostsFirehoseJaOptions options) {
+        
+        PostsFirehoseJaOptions opts = options != null ? options : new PostsFirehoseJaOptions();
+        
+        String path = "/2/tweets/firehose/stream/lang/ja";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "backfill_minutes", opts.getBackfillMinutes());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "tweet.fields", opts.getTweetFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "poll.fields", opts.getPollFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "place.fields", opts.getPlaceFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "partition", partition);
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "start_time", opts.getStartTime());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "end_time", opts.getEndTime());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.openStream(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                securitySchemes,
+                Schemas.StreamPostsFirehoseJaResponse.class,
                 opts.getStreamConfig());
         
     }
