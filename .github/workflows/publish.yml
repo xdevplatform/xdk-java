@@ -97,7 +97,7 @@ jobs:
             echo "::warning::SONATYPE_USERNAME / SONATYPE_TOKEN / MAVEN_GPG_PRIVATE_KEY secrets are not configured yet; skipping Maven Central deploy."
             exit 0
           fi
-          mvn deploy -Prelease -DskipTests -B
+          mvn clean deploy -Prelease -DskipTests -B
 
       - name: Create tag
         if: needs.check-version.outputs.version != ''
