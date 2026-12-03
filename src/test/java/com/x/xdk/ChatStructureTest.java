@@ -29,43 +29,32 @@ public class ChatStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
-                declared.contains("updateGroupAdminSettings"),
-                "Expected method updateGroupAdminSettings on ChatClient");
+                declared.contains("removeGroupAdmins"),
+                "Expected method removeGroupAdmins on ChatClient");
         
         
         assertTrue(
-                declared.contains("rejectGroupAdminRequest"),
-                "Expected method rejectGroupAdminRequest on ChatClient");
+                declared.contains("getConversationPinnedMessages"),
+                "Expected method getConversationPinnedMessages on ChatClient");
         
         
         assertTrue(
-                declared.contains("removeGroupMembers"),
-                "Expected method removeGroupMembers on ChatClient");
+                declared.contains("acceptMessageRequest"),
+                "Expected method acceptMessageRequest on ChatClient");
         
         
         assertTrue(
-                declared.contains("createGroupJoinRequest"),
-                "Expected method createGroupJoinRequest on ChatClient");
+                declared.contains("getConversationEvents"),
+                "Expected method getConversationEvents on ChatClient");
+        
+        assertTrue(
+                declared.contains("getConversationEventsPages"),
+                "Expected pagination helper getConversationEventsPages on ChatClient");
         
         
         assertTrue(
-                declared.contains("deleteMessages"),
-                "Expected method deleteMessages on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("mediaDownload"),
-                "Expected method mediaDownload on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("updateConversationMessageTtl"),
-                "Expected method updateConversationMessageTtl on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("deleteConversation"),
-                "Expected method deleteConversation on ChatClient");
+                declared.contains("muteConversation"),
+                "Expected method muteConversation on ChatClient");
         
         
         assertTrue(
@@ -74,13 +63,53 @@ public class ChatStructureTest {
         
         
         assertTrue(
-                declared.contains("sendMessage"),
-                "Expected method sendMessage on ChatClient");
+                declared.contains("deleteConversationMessageTtl"),
+                "Expected method deleteConversationMessageTtl on ChatClient");
         
         
         assertTrue(
-                declared.contains("enableGroupInvite"),
-                "Expected method enableGroupInvite on ChatClient");
+                declared.contains("getGroupInvite"),
+                "Expected method getGroupInvite on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("mediaUploadFinalize"),
+                "Expected method mediaUploadFinalize on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("deleteConversation"),
+                "Expected method deleteConversation on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("addUserPublicKey"),
+                "Expected method addUserPublicKey on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("unmuteConversation"),
+                "Expected method unmuteConversation on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("updateConversationScreenCapture"),
+                "Expected method updateConversationScreenCapture on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("approveGroupAdminRequest"),
+                "Expected method approveGroupAdminRequest on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("addGroupAdmins"),
+                "Expected method addGroupAdmins on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("deleteMessages"),
+                "Expected method deleteMessages on ChatClient");
         
         
         assertTrue(
@@ -99,38 +128,13 @@ public class ChatStructureTest {
         
         
         assertTrue(
-                declared.contains("removeGroupAdmins"),
-                "Expected method removeGroupAdmins on ChatClient");
+                declared.contains("getMessageRequest"),
+                "Expected method getMessageRequest on ChatClient");
         
         
         assertTrue(
-                declared.contains("getConversationPinnedMessages"),
-                "Expected method getConversationPinnedMessages on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("approveGroupAdminRequest"),
-                "Expected method approveGroupAdminRequest on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("updateConversationScreenCapture"),
-                "Expected method updateConversationScreenCapture on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("mediaUploadAppend"),
-                "Expected method mediaUploadAppend on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("markConversationUnread"),
-                "Expected method markConversationUnread on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("getGroupInvite"),
-                "Expected method getGroupInvite on ChatClient");
+                declared.contains("enableGroupInvite"),
+                "Expected method enableGroupInvite on ChatClient");
         
         
         assertTrue(
@@ -139,37 +143,13 @@ public class ChatStructureTest {
         
         
         assertTrue(
-                declared.contains("getMessageRequests"),
-                "Expected method getMessageRequests on ChatClient");
-        
-        assertTrue(
-                declared.contains("getMessageRequestsPages"),
-                "Expected pagination helper getMessageRequestsPages on ChatClient");
+                declared.contains("updateConversationMessageTtl"),
+                "Expected method updateConversationMessageTtl on ChatClient");
         
         
         assertTrue(
-                declared.contains("disableGroupInvite"),
-                "Expected method disableGroupInvite on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("mediaUploadInitialize"),
-                "Expected method mediaUploadInitialize on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("rejectGroupJoinRequests"),
-                "Expected method rejectGroupJoinRequests on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("addConversationKeys"),
-                "Expected method addConversationKeys on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("deleteConversationMessageTtl"),
-                "Expected method deleteConversationMessageTtl on ChatClient");
+                declared.contains("unarchiveConversation"),
+                "Expected method unarchiveConversation on ChatClient");
         
         
         assertTrue(
@@ -183,22 +163,8 @@ public class ChatStructureTest {
         
         
         assertTrue(
-                declared.contains("muteConversation"),
-                "Expected method muteConversation on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("getMessageRequest"),
-                "Expected method getMessageRequest on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("getConversationEvents"),
-                "Expected method getConversationEvents on ChatClient");
-        
-        assertTrue(
-                declared.contains("getConversationEventsPages"),
-                "Expected pagination helper getConversationEventsPages on ChatClient");
+                declared.contains("removeGroupMembers"),
+                "Expected method removeGroupMembers on ChatClient");
         
         
         assertTrue(
@@ -208,6 +174,11 @@ public class ChatStructureTest {
         assertTrue(
                 declared.contains("getConversationsPages"),
                 "Expected pagination helper getConversationsPages on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("markConversationRead"),
+                "Expected method markConversationRead on ChatClient");
         
         
         assertTrue(
@@ -221,13 +192,62 @@ public class ChatStructureTest {
         
         
         assertTrue(
-                declared.contains("unarchiveConversation"),
-                "Expected method unarchiveConversation on ChatClient");
+                declared.contains("addConversationKeys"),
+                "Expected method addConversationKeys on ChatClient");
         
         
         assertTrue(
-                declared.contains("addGroupAdmins"),
-                "Expected method addGroupAdmins on ChatClient");
+                declared.contains("sendMessage"),
+                "Expected method sendMessage on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("rejectGroupJoinRequests"),
+                "Expected method rejectGroupJoinRequests on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("getMessageRequests"),
+                "Expected method getMessageRequests on ChatClient");
+        
+        assertTrue(
+                declared.contains("getMessageRequestsPages"),
+                "Expected pagination helper getMessageRequestsPages on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("addGroupMembers"),
+                "Expected method addGroupMembers on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("markConversationUnread"),
+                "Expected method markConversationUnread on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("updateGroupAdminSettings"),
+                "Expected method updateGroupAdminSettings on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("mediaUploadAppend"),
+                "Expected method mediaUploadAppend on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("rejectGroupAdminRequest"),
+                "Expected method rejectGroupAdminRequest on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("createGroupJoinRequest"),
+                "Expected method createGroupJoinRequest on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("mediaDownload"),
+                "Expected method mediaDownload on ChatClient");
         
         
         assertTrue(
@@ -241,38 +261,18 @@ public class ChatStructureTest {
         
         
         assertTrue(
-                declared.contains("unmuteConversation"),
-                "Expected method unmuteConversation on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("addUserPublicKey"),
-                "Expected method addUserPublicKey on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("addGroupMembers"),
-                "Expected method addGroupMembers on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("acceptMessageRequest"),
-                "Expected method acceptMessageRequest on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("mediaUploadFinalize"),
-                "Expected method mediaUploadFinalize on ChatClient");
-        
-        
-        assertTrue(
-                declared.contains("markConversationRead"),
-                "Expected method markConversationRead on ChatClient");
+                declared.contains("mediaUploadInitialize"),
+                "Expected method mediaUploadInitialize on ChatClient");
         
         
         assertTrue(
                 declared.contains("createConversation"),
                 "Expected method createConversation on ChatClient");
+        
+        
+        assertTrue(
+                declared.contains("disableGroupInvite"),
+                "Expected method disableGroupInvite on ChatClient");
         
         
     }

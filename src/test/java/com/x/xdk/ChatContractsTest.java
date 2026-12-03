@@ -60,925 +60,6 @@ public class ChatContractsTest {
 
     
     @Test
-    void contract_updateGroupAdminSettings() throws Exception {
-        String mockJson = "{\"data\":{\"updated\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"add_member\":true,\"block_screen_capture\":true,\"edit_group_info\":true,\"edit_message_ttl\":true,\"send_message\":true,\"start_call\":true}";
-        Schemas.UpdateChatGroupAdminSettingsRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.UpdateChatGroupAdminSettingsRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .updateGroupAdminSettings("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("PUT", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_rejectGroupAdminRequest() throws Exception {
-        String mockJson = "{\"data\":{\"rejected\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
-        Schemas.RejectChatGroupAdminRequestRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.RejectChatGroupAdminRequestRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .rejectGroupAdminRequest("test_id", "test_userId", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_removeGroupMembers() throws Exception {
-        String mockJson = "{\"data\":{\"removed\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"group_key_rotation_data\":{\"base64_encoded_key_rotation\":\"test_value\",\"conversation_key_version\":\"test_value\",\"conversation_participant_keys\":[{\"encrypted_conversation_key\":\"test_value\",\"public_key_version\":\"test_value\",\"user_id\":\"1234567890\"}],\"encrypted_avatar\":\"test_value\",\"encrypted_description\":\"test_value\",\"encrypted_title\":\"test_value\",\"rotated_pmk_bundle\":[{\"base64_encoded_encrypted_pmk\":\"test_value\",\"message_sequence_id\":\"test_value\"}]},\"user_ids\":[\"test_value\"]}";
-        Schemas.RemoveChatGroupMembersRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.RemoveChatGroupMembersRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .removeGroupMembers("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_createGroupJoinRequest() throws Exception {
-        String mockJson = "{\"data\":{\"requested\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"token\":\"test_value\"}";
-        Schemas.CreateChatGroupJoinRequestRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.CreateChatGroupJoinRequestRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .createGroupJoinRequest("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_deleteMessages() throws Exception {
-        String mockJson = "{\"data\":{\"deleted\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"delete_message_action\":\"delete_for_all\",\"media_hash_keys\":[\"test_value\"],\"sequence_ids\":[\"test_value\"]}";
-        Schemas.DeleteChatMessagesRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.DeleteChatMessagesRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .deleteMessages("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_mediaDownload() throws Exception {
-        String mockJson = "{}";
-        
-        byte[] expectedBinary = new byte[] {0x00, 0x01, 0x58, 0x44, 0x4B, (byte) 0xFF};
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.bytes(
-                                200,
-                                "application/octet-stream",
-                                expectedBinary));
-        
-
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .mediaDownload("test_id", "test_mediaHashKey");
-        assertNotNull(result);
-
-        
-        assertArrayEquals(expectedBinary, (byte[]) result);
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("GET", captured.getMethod());
-        String baseSegment = "/2/chat/media/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-    }
-    
-    @Test
-    void contract_updateConversationMessageTtl() throws Exception {
-        String mockJson = "{\"data\":{\"updated\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"message_ttl_ms\":\"test_value\"}";
-        Schemas.UpdateChatConversationMessageTtlRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.UpdateChatConversationMessageTtlRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .updateConversationMessageTtl("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("PUT", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_deleteConversation() throws Exception {
-        String mockJson = "{\"data\":{\"deleted\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
-        Schemas.DeleteChatConversationRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.DeleteChatConversationRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .deleteConversation("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_sendTypingIndicator() throws Exception {
-        String mockJson = "{\"data\":{\"success\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .sendTypingIndicator("test_id");
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-    }
-    
-    @Test
-    void contract_sendMessage() throws Exception {
-        String mockJson = "{\"data\":{\"encoded_message_event\":\"test_value\"}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                201, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"content\":{\"message\":{\"text\":\"Hello from XDK!\"},\"reaction_add\":{\"emoji\":\"test_value\",\"event_id\":\"test_value\"},\"reaction_remove\":{\"emoji\":\"test_value\",\"event_id\":\"test_value\"}},\"conversation_token\":\"test_value\",\"encoded_message_create_event\":\"test_value\",\"encoded_message_event_signature\":\"test_value\",\"message_id\":\"test_value\",\"xdk_version\":\"test_value\"}";
-        Schemas.SendChatMessageRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.SendChatMessageRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .sendMessage("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_enableGroupInvite() throws Exception {
-        String mockJson = "{\"data\":{\"conversation_id\":\"test_value\",\"expires_at\":\"test_value\",\"group_avatar_url\":\"test_value\",\"group_name\":\"test_value\",\"invite_url\":\"test_value\",\"token\":\"test_value\",\"welcome_message\":\"test_value\"}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"affiliate_user_id\":\"test_value\",\"decrypted_avatar_url\":\"test_value\",\"decrypted_title\":\"test_value\",\"invite_url\":\"test_value\",\"validity_duration_msec\":\"test_value\",\"validity_expiry_timestamp_msec\":\"test_value\",\"welcome_message\":\"test_value\"}";
-        Schemas.EnableChatGroupInviteRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.EnableChatGroupInviteRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .enableGroupInvite("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_getConversation() throws Exception {
-        String mockJson = "{\"data\":{\"admin_ids\":[\"test_value\"],\"admin_settings\":{\"add_member\":true,\"block_screen_capture\":true,\"edit_group_info\":true,\"edit_message_ttl\":true,\"send_message\":true,\"start_call\":true},\"created_at\":\"2025-01-15T12:00:00.000Z\",\"group_avatar_url\":\"test_value\",\"group_description\":\"test_value\",\"group_description_key_version\":\"test_value\",\"group_name\":\"test_value\",\"id\":\"1234567890\",\"invite\":{\"admin_user_id\":\"test_value\",\"expires_at\":\"test_value\",\"invite_url\":\"test_value\",\"token\":\"test_value\",\"welcome_message\":\"test_value\"},\"is_archived\":true,\"is_muted\":true,\"last_read_event_id\":\"test_value\",\"member_ids\":[\"test_value\"],\"message_ttl_ms\":5000000000,\"newest_event_id\":\"test_value\",\"participant_ids\":[\"test_value\"],\"pending_member_ids\":[\"test_value\"],\"screen_capture_blocking_enabled\":true,\"screen_capture_detection_enabled\":true,\"type\":\"test_value\",\"unread\":true,\"updated_at\":\"2025-01-15T12:00:00.000Z\"},\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-
-        
-        ChatClient.GetConversationOptions options =
-                ChatClient.GetConversationOptions.builder()
-                        .header("X-Contract-Operation", "getConversation");
-        
-        
-        
-        options.chatConversationFields(Arrays.asList("id", "created_at"));
-        
-        
-        
-        
-        options.expansions(Arrays.asList("id", "created_at"));
-        
-        
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .getConversation("test_id", options);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("GET", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        assertEquals("getConversation", captured.firstHeader("x-contract-operation"));
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-    }
-    
-    @Test
-    void contract_updateGroup() throws Exception {
-        String mockJson = "{\"data\":{\"conversation_key_change_sequence_id\":\"test_value\",\"updated\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"base64_encoded_key_rotation\":\"test_value\",\"conversation_key_version\":\"test_value\",\"conversation_participant_keys\":[{\"encrypted_conversation_key\":\"test_value\",\"public_key_version\":\"test_value\",\"user_id\":\"1234567890\"}],\"group_avatar_url\":\"test_value\",\"group_description\":\"test_value\",\"group_name\":\"test_value\",\"modified_fields\":[\"group_name\"],\"rotated_pmk_bundle\":[{\"base64_encoded_encrypted_pmk\":\"test_value\",\"message_sequence_id\":\"test_value\",\"pme_sequence_id\":\"test_value\"}]}";
-        Schemas.UpdateChatGroupRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.UpdateChatGroupRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .updateGroup("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("PUT", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_deleteConversationLegacy() throws Exception {
-        String mockJson = "{\"data\":{\"deleted\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
-        Schemas.DeleteChatConversationLegacyRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.DeleteChatConversationLegacyRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .deleteConversationLegacy("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("DELETE", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
     void contract_removeGroupAdmins() throws Exception {
         String mockJson = "{\"data\":{\"removed\":true}}";
         
@@ -1117,8 +198,130 @@ public class ChatContractsTest {
     }
     
     @Test
-    void contract_approveGroupAdminRequest() throws Exception {
-        String mockJson = "{\"data\":{\"approved\":true}}";
+    void contract_acceptMessageRequest() throws Exception {
+        String mockJson = "{\"data\":{\"accepted\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .acceptMessageRequest("test_id");
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/message_requests/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+    }
+    
+    @Test
+    void contract_getConversationEvents() throws Exception {
+        String mockJson = "{\"data\":[{\"conversation_id\":\"test_value\",\"conversation_key_version\":\"test_value\",\"conversation_token\":\"test_value\",\"created_at\":\"2025-01-15T12:00:00.000Z\",\"encoded_event\":\"test_value\",\"id\":\"1234567890\",\"is_trusted\":true,\"message_event_signature\":{},\"previous_id\":\"test_value\",\"sender_id\":\"test_value\"}],\"meta\":{\"conversation_key_events\":[\"test_value\"],\"has_more\":true,\"result_count\":1}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+
+        
+        ChatClient.GetConversationEventsOptions options =
+                ChatClient.GetConversationEventsOptions.builder()
+                        .header("X-Contract-Operation", "getConversationEvents");
+        
+        
+        
+        options.maxResults(10);
+        
+        
+        
+        
+        options.paginationToken("opt_paginationToken");
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .getConversationEvents("test_id", options);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("GET", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        assertEquals("getConversationEvents", captured.firstHeader("x-contract-operation"));
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+    }
+    
+    @Test
+    void contract_muteConversation() throws Exception {
+        String mockJson = "{\"data\":{\"muted\":true}}";
         
         server.setResponder(
                 req ->
@@ -1129,14 +332,199 @@ public class ChatContractsTest {
         
         
         String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
-        Schemas.ApproveChatGroupAdminRequestRequest reqBody =
+        Schemas.MuteChatConversationRequest reqBody =
                 client.getObjectMapper()
                         .readValue(
                                 reqMockJson,
-                                new TypeReference<Schemas.ApproveChatGroupAdminRequestRequest>() {});
+                                new TypeReference<Schemas.MuteChatConversationRequest>() {});
         
         
 
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .muteConversation("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_sendTypingIndicator() throws Exception {
+        String mockJson = "{\"data\":{\"success\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .sendTypingIndicator("test_id");
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+    }
+    
+    @Test
+    void contract_deleteConversationMessageTtl() throws Exception {
+        String mockJson = "{\"data\":{\"deleted\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
+        Schemas.DeleteChatConversationMessageTtlRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.DeleteChatConversationMessageTtlRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .deleteConversationMessageTtl("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_getGroupInvite() throws Exception {
+        String mockJson = "{\"data\":{\"conversation_id\":\"test_value\",\"expires_at\":\"test_value\",\"group_avatar_url\":\"test_value\",\"group_name\":\"test_value\",\"invite_url\":\"test_value\",\"join_state\":\"test_value\",\"member_count\":1,\"token\":\"test_value\",\"welcome_message\":\"test_value\"}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+
+        
+        ChatClient.GetGroupInviteOptions options =
+                ChatClient.GetGroupInviteOptions.builder()
+                        .header("X-Contract-Operation", "getGroupInvite");
+        
+        
+        
+        options.chatGroupInviteFields(Arrays.asList("id", "created_at"));
+        
+        
+        
         
 
         
@@ -1160,7 +548,272 @@ public class ChatContractsTest {
 
         Object result =
                 client.chat()
-                        .approveGroupAdminRequest("test_id", "test_userId", reqBody);
+                        .getGroupInvite("test_id", "test_token", options);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("GET", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        assertEquals("getGroupInvite", captured.firstHeader("x-contract-operation"));
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+    }
+    
+    @Test
+    void contract_mediaUploadFinalize() throws Exception {
+        String mockJson = "{\"data\":{\"success\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"conversation_id\":\"test_value\",\"media_hash_key\":\"test_value\",\"message_id\":\"test_value\",\"num_parts\":\"test_value\",\"ttl_msec\":\"test_value\"}";
+        Schemas.ChatMediaUploadFinalizeRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.ChatMediaUploadFinalizeRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .mediaUploadFinalize("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/media/upload/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_deleteConversation() throws Exception {
+        String mockJson = "{\"data\":{\"deleted\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
+        Schemas.DeleteChatConversationRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.DeleteChatConversationRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .deleteConversation("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_addUserPublicKey() throws Exception {
+        String mockJson = "{\"data\":{\"juicebox_config\":{},\"public_key_version\":\"test_value\"}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"public_key\":{\"identity_public_key_signature\":\"test_value\",\"public_key\":\"test_value\",\"public_key_fingerprint\":\"test_value\",\"registration_method\":\"test_value\",\"signing_public_key\":\"test_value\",\"signing_public_key_signature\":\"test_value\"}}";
+        Schemas.AddUserPublicKeyRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.AddUserPublicKeyRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .addUserPublicKey("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/users/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_unmuteConversation() throws Exception {
+        String mockJson = "{\"data\":{\"muted\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
+        Schemas.UnmuteChatConversationRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.UnmuteChatConversationRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .unmuteConversation("test_id", reqBody);
         assertNotNull(result);
 
         
@@ -1256,8 +909,8 @@ public class ChatContractsTest {
     }
     
     @Test
-    void contract_mediaUploadAppend() throws Exception {
-        String mockJson = "{\"data\":{\"expires_at\":1}}";
+    void contract_approveGroupAdminRequest() throws Exception {
+        String mockJson = "{\"data\":{\"approved\":true}}";
         
         server.setResponder(
                 req ->
@@ -1267,17 +920,22 @@ public class ChatContractsTest {
 
         
         
-        String reqMockJson = "{\"conversation_id\":\"test_value\",\"media\":\"test_value\",\"media_hash_key\":\"test_value\",\"segment_index\":1}";
-        Schemas.ChatMediaUploadAppendRequest reqBody =
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
+        Schemas.ApproveChatGroupAdminRequestRequest reqBody =
                 client.getObjectMapper()
                         .readValue(
                                 reqMockJson,
-                                new TypeReference<Schemas.ChatMediaUploadAppendRequest>() {});
+                                new TypeReference<Schemas.ApproveChatGroupAdminRequestRequest>() {});
         
         
 
         
 
+        
+        
+        
+        
+        
         
         
         
@@ -1294,7 +952,7 @@ public class ChatContractsTest {
 
         Object result =
                 client.chat()
-                        .mediaUploadAppend("test_id", reqBody);
+                        .approveGroupAdminRequest("test_id", "test_userId", reqBody);
         assertNotNull(result);
 
         
@@ -1306,7 +964,7 @@ public class ChatContractsTest {
         MockXApiServer.RecordedRequest captured = server.lastRequest();
         assertNotNull(captured, "Loopback HTTP server should receive request");
         assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/media/upload/";
+        String baseSegment = "/2/chat/conversations/";
         assertTrue(
                 captured.getPath().contains(baseSegment),
                 "Expected path to contain " + baseSegment + " but got " + captured.getPath());
@@ -1323,8 +981,8 @@ public class ChatContractsTest {
     }
     
     @Test
-    void contract_markConversationUnread() throws Exception {
-        String mockJson = "{\"data\":{\"success\":true}}";
+    void contract_addGroupAdmins() throws Exception {
+        String mockJson = "{\"data\":{\"added\":true}}";
         
         server.setResponder(
                 req ->
@@ -1333,9 +991,22 @@ public class ChatContractsTest {
         
 
         
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"user_ids\":[\"test_value\"]}";
+        Schemas.AddChatGroupAdminsRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.AddChatGroupAdminsRequest>() {});
+        
+        
 
         
 
+        
+        
+        
+        
         
         
         
@@ -1348,7 +1019,7 @@ public class ChatContractsTest {
 
         Object result =
                 client.chat()
-                        .markConversationUnread("test_id");
+                        .addGroupAdmins("test_id", reqBody);
         assertNotNull(result);
 
         
@@ -1369,11 +1040,16 @@ public class ChatContractsTest {
         assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
         
         
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
     }
     
     @Test
-    void contract_getGroupInvite() throws Exception {
-        String mockJson = "{\"data\":{\"conversation_id\":\"test_value\",\"expires_at\":\"test_value\",\"group_avatar_url\":\"test_value\",\"group_name\":\"test_value\",\"invite_url\":\"test_value\",\"join_state\":\"test_value\",\"member_count\":1,\"token\":\"test_value\",\"welcome_message\":\"test_value\"}}";
+    void contract_deleteMessages() throws Exception {
+        String mockJson = "{\"data\":{\"deleted\":true}}";
         
         server.setResponder(
                 req ->
@@ -1382,25 +1058,18 @@ public class ChatContractsTest {
         
 
         
-
         
-        ChatClient.GetGroupInviteOptions options =
-                ChatClient.GetGroupInviteOptions.builder()
-                        .header("X-Contract-Operation", "getGroupInvite");
-        
-        
-        
-        options.chatGroupInviteFields(Arrays.asList("id", "created_at"));
-        
-        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"delete_message_action\":\"delete_for_all\",\"media_hash_keys\":[\"test_value\"],\"sequence_ids\":[\"test_value\"]}";
+        Schemas.DeleteChatMessagesRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.DeleteChatMessagesRequest>() {});
         
         
 
         
-        
-        
-        
-        
+
         
         
         
@@ -1417,7 +1086,83 @@ public class ChatContractsTest {
 
         Object result =
                 client.chat()
-                        .getGroupInvite("test_id", "test_token", options);
+                        .deleteMessages("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_getConversation() throws Exception {
+        String mockJson = "{\"data\":{\"admin_ids\":[\"test_value\"],\"admin_settings\":{\"add_member\":true,\"block_screen_capture\":true,\"edit_group_info\":true,\"edit_message_ttl\":true,\"send_message\":true,\"start_call\":true},\"created_at\":\"2025-01-15T12:00:00.000Z\",\"group_avatar_url\":\"test_value\",\"group_description\":\"test_value\",\"group_description_key_version\":\"test_value\",\"group_name\":\"test_value\",\"id\":\"1234567890\",\"invite\":{\"admin_user_id\":\"test_value\",\"expires_at\":\"test_value\",\"invite_url\":\"test_value\",\"token\":\"test_value\",\"welcome_message\":\"test_value\"},\"is_archived\":true,\"is_muted\":true,\"last_read_event_id\":\"test_value\",\"member_ids\":[\"test_value\"],\"message_ttl_ms\":5000000000,\"newest_event_id\":\"test_value\",\"participant_ids\":[\"test_value\"],\"pending_member_ids\":[\"test_value\"],\"screen_capture_blocking_enabled\":true,\"screen_capture_detection_enabled\":true,\"type\":\"test_value\",\"unread\":true,\"updated_at\":\"2025-01-15T12:00:00.000Z\"},\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+
+        
+        ChatClient.GetConversationOptions options =
+                ChatClient.GetConversationOptions.builder()
+                        .header("X-Contract-Operation", "getConversation");
+        
+        
+        
+        options.chatConversationFields(Arrays.asList("id", "created_at"));
+        
+        
+        
+        
+        options.expansions(Arrays.asList("id", "created_at"));
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .getConversation("test_id", options);
         assertNotNull(result);
 
         
@@ -1434,10 +1179,277 @@ public class ChatContractsTest {
                 captured.getPath().contains(baseSegment),
                 "Expected path to contain " + baseSegment + " but got " + captured.getPath());
         
-        assertEquals("getGroupInvite", captured.firstHeader("x-contract-operation"));
+        assertEquals("getConversation", captured.firstHeader("x-contract-operation"));
         
         
         assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+    }
+    
+    @Test
+    void contract_updateGroup() throws Exception {
+        String mockJson = "{\"data\":{\"conversation_key_change_sequence_id\":\"test_value\",\"updated\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"base64_encoded_key_rotation\":\"test_value\",\"conversation_key_version\":\"test_value\",\"conversation_participant_keys\":[{\"encrypted_conversation_key\":\"test_value\",\"public_key_version\":\"test_value\",\"user_id\":\"1234567890\"}],\"group_avatar_url\":\"test_value\",\"group_description\":\"test_value\",\"group_name\":\"test_value\",\"modified_fields\":[\"group_name\"],\"rotated_pmk_bundle\":[{\"base64_encoded_encrypted_edit_message_key\":\"test_value\",\"base64_encoded_encrypted_message_key\":\"test_value\",\"base64_encoded_encrypted_pmk\":\"test_value\",\"message_sequence_id\":\"test_value\",\"pme_sequence_id\":\"test_value\"}]}";
+        Schemas.UpdateChatGroupRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.UpdateChatGroupRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .updateGroup("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("PUT", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_deleteConversationLegacy() throws Exception {
+        String mockJson = "{\"data\":{\"deleted\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
+        Schemas.DeleteChatConversationLegacyRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.DeleteChatConversationLegacyRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .deleteConversationLegacy("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("DELETE", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_getMessageRequest() throws Exception {
+        String mockJson = "{\"data\":{\"conversation_id\":\"test_value\",\"conversation_key_events\":[\"test_value\"],\"has_more_events\":true,\"message_events\":[\"test_value\"],\"message_request_state\":\"test_value\",\"participant_id\":\"test_value\"}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+
+        
+        ChatClient.GetMessageRequestOptions options =
+                ChatClient.GetMessageRequestOptions.builder()
+                        .header("X-Contract-Operation", "getMessageRequest");
+        
+        
+        
+        options.chatMessageRequestDetailFields(Arrays.asList("id", "created_at"));
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .getMessageRequest("test_id", options);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("GET", captured.getMethod());
+        String baseSegment = "/2/chat/message_requests/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        assertEquals("getMessageRequest", captured.firstHeader("x-contract-operation"));
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+    }
+    
+    @Test
+    void contract_enableGroupInvite() throws Exception {
+        String mockJson = "{\"data\":{\"conversation_id\":\"test_value\",\"expires_at\":\"test_value\",\"group_avatar_url\":\"test_value\",\"group_name\":\"test_value\",\"invite_url\":\"test_value\",\"token\":\"test_value\",\"welcome_message\":\"test_value\"}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"affiliate_user_id\":\"test_value\",\"decrypted_avatar_url\":\"test_value\",\"decrypted_title\":\"test_value\",\"invite_url\":\"test_value\",\"validity_duration_msec\":\"test_value\",\"validity_expiry_timestamp_msec\":\"test_value\",\"welcome_message\":\"test_value\"}";
+        Schemas.EnableChatGroupInviteRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.EnableChatGroupInviteRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .enableGroupInvite("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
         
         
     }
@@ -1487,8 +1499,8 @@ public class ChatContractsTest {
     }
     
     @Test
-    void contract_getMessageRequests() throws Exception {
-        String mockJson = "{\"data\":[{\"conversation_id\":\"test_value\",\"conversation_key_events\":[\"test_value\"],\"encoded_message_create_event\":\"test_value\",\"has_more_events\":true,\"message_events\":[\"test_value\"],\"sender_id\":\"test_value\",\"sender_recently_modified_profile\":true,\"social_proof_user_ids\":[\"test_value\"]}],\"meta\":{\"result_count\":1,\"total_count\":1}}";
+    void contract_updateConversationMessageTtl() throws Exception {
+        String mockJson = "{\"data\":{\"updated\":true}}";
         
         server.setResponder(
                 req ->
@@ -1497,29 +1509,23 @@ public class ChatContractsTest {
         
 
         
-
         
-        ChatClient.GetMessageRequestsOptions options =
-                ChatClient.GetMessageRequestsOptions.builder()
-                        .header("X-Contract-Operation", "getMessageRequests");
-        
-        
-        
-        options.inboxType("opt_inboxType");
-        
-        
-        
-        
-        options.maxResults(10);
-        
-        
-        
-        
-        
-        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"message_ttl_ms\":\"test_value\"}";
+        Schemas.UpdateChatConversationMessageTtlRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.UpdateChatConversationMessageTtlRequest>() {});
         
         
 
+        
+
+        
+        
+        
+        
+        
         
         
         
@@ -1531,7 +1537,7 @@ public class ChatContractsTest {
 
         Object result =
                 client.chat()
-                        .getMessageRequests(options);
+                        .updateConversationMessageTtl("test_id", reqBody);
         assertNotNull(result);
 
         
@@ -1542,23 +1548,26 @@ public class ChatContractsTest {
 
         MockXApiServer.RecordedRequest captured = server.lastRequest();
         assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("GET", captured.getMethod());
-        String baseSegment = "/2/chat/message_requests";
+        assertEquals("PUT", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
         assertTrue(
                 captured.getPath().contains(baseSegment),
                 "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        assertEquals("getMessageRequests", captured.firstHeader("x-contract-operation"));
         
         
         assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
         
         
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
     }
     
     @Test
-    void contract_disableGroupInvite() throws Exception {
-        String mockJson = "{\"data\":{\"disabled\":true}}";
+    void contract_unarchiveConversation() throws Exception {
+        String mockJson = "{\"data\":{\"archived\":true}}";
         
         server.setResponder(
                 req ->
@@ -1569,11 +1578,11 @@ public class ChatContractsTest {
         
         
         String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
-        Schemas.DisableChatGroupInviteRequest reqBody =
+        Schemas.UnarchiveChatConversationRequest reqBody =
                 client.getObjectMapper()
                         .readValue(
                                 reqMockJson,
-                                new TypeReference<Schemas.DisableChatGroupInviteRequest>() {});
+                                new TypeReference<Schemas.UnarchiveChatConversationRequest>() {});
         
         
 
@@ -1595,270 +1604,7 @@ public class ChatContractsTest {
 
         Object result =
                 client.chat()
-                        .disableGroupInvite("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_mediaUploadInitialize() throws Exception {
-        String mockJson = "{\"data\":{\"conversation_id\":\"test_value\",\"media_hash_key\":\"test_value\",\"session_id\":\"test_value\"}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"conversation_id\":\"test_value\",\"total_bytes\":5000000000}";
-        Schemas.ChatMediaUploadInitializeRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.ChatMediaUploadInitializeRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .mediaUploadInitialize(reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/media/upload/initialize";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_rejectGroupJoinRequests() throws Exception {
-        String mockJson = "{\"data\":{\"rejected\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"user_ids\":[\"test_value\"]}";
-        Schemas.RejectChatGroupJoinRequestsRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.RejectChatGroupJoinRequestsRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .rejectGroupJoinRequests("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_addConversationKeys() throws Exception {
-        String mockJson = "{\"data\":{\"conversation_id\":\"test_value\",\"sequence_id\":\"test_value\"}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"base64_encoded_key_rotation\":\"test_value\",\"conversation_key_version\":\"test_value\",\"conversation_participant_keys\":[{\"encrypted_conversation_key\":\"test_value\",\"public_key_version\":\"test_value\",\"user_id\":\"1234567890\"}]}";
-        Schemas.AddConversationKeysRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.AddConversationKeysRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .addConversationKeys("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_deleteConversationMessageTtl() throws Exception {
-        String mockJson = "{\"data\":{\"deleted\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
-        Schemas.DeleteChatConversationMessageTtlRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.DeleteChatConversationMessageTtlRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .deleteConversationMessageTtl("test_id", reqBody);
+                        .unarchiveConversation("test_id", reqBody);
         assertNotNull(result);
 
         
@@ -2010,8 +1756,8 @@ public class ChatContractsTest {
     }
     
     @Test
-    void contract_muteConversation() throws Exception {
-        String mockJson = "{\"data\":{\"muted\":true}}";
+    void contract_removeGroupMembers() throws Exception {
+        String mockJson = "{\"data\":{\"removed\":true}}";
         
         server.setResponder(
                 req ->
@@ -2021,12 +1767,12 @@ public class ChatContractsTest {
 
         
         
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
-        Schemas.MuteChatConversationRequest reqBody =
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"group_key_rotation_data\":{\"base64_encoded_key_rotation\":\"test_value\",\"conversation_key_version\":\"test_value\",\"conversation_participant_keys\":[{\"encrypted_conversation_key\":\"test_value\",\"public_key_version\":\"test_value\",\"user_id\":\"1234567890\"}],\"encrypted_avatar\":\"test_value\",\"encrypted_description\":\"test_value\",\"encrypted_title\":\"test_value\",\"rotated_pmk_bundle\":[{\"message_sequence_id\":\"test_value\"}]},\"user_ids\":[\"test_value\"]}";
+        Schemas.RemoveChatGroupMembersRequest reqBody =
                 client.getObjectMapper()
                         .readValue(
                                 reqMockJson,
-                                new TypeReference<Schemas.MuteChatConversationRequest>() {});
+                                new TypeReference<Schemas.RemoveChatGroupMembersRequest>() {});
         
         
 
@@ -2048,7 +1794,7 @@ public class ChatContractsTest {
 
         Object result =
                 client.chat()
-                        .muteConversation("test_id", reqBody);
+                        .removeGroupMembers("test_id", reqBody);
         assertNotNull(result);
 
         
@@ -2072,145 +1818,6 @@ public class ChatContractsTest {
         assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
         
         assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_getMessageRequest() throws Exception {
-        String mockJson = "{\"data\":{\"conversation_id\":\"test_value\",\"conversation_key_events\":[\"test_value\"],\"has_more_events\":true,\"message_events\":[\"test_value\"],\"message_request_state\":\"test_value\",\"participant_id\":\"test_value\"}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-
-        
-        ChatClient.GetMessageRequestOptions options =
-                ChatClient.GetMessageRequestOptions.builder()
-                        .header("X-Contract-Operation", "getMessageRequest");
-        
-        
-        
-        options.chatMessageRequestDetailFields(Arrays.asList("id", "created_at"));
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .getMessageRequest("test_id", options);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("GET", captured.getMethod());
-        String baseSegment = "/2/chat/message_requests/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        assertEquals("getMessageRequest", captured.firstHeader("x-contract-operation"));
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-    }
-    
-    @Test
-    void contract_getConversationEvents() throws Exception {
-        String mockJson = "{\"data\":[{\"conversation_id\":\"test_value\",\"conversation_key_version\":\"test_value\",\"conversation_token\":\"test_value\",\"created_at\":\"2025-01-15T12:00:00.000Z\",\"encoded_event\":\"test_value\",\"id\":\"1234567890\",\"is_trusted\":true,\"message_event_signature\":{},\"previous_id\":\"test_value\",\"sender_id\":\"test_value\"}],\"meta\":{\"conversation_key_events\":[\"test_value\"],\"has_more\":true,\"result_count\":1}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-
-        
-        ChatClient.GetConversationEventsOptions options =
-                ChatClient.GetConversationEventsOptions.builder()
-                        .header("X-Contract-Operation", "getConversationEvents");
-        
-        
-        
-        options.maxResults(10);
-        
-        
-        
-        
-        options.paginationToken("opt_paginationToken");
-        
-        
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .getConversationEvents("test_id", options);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("GET", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        assertEquals("getConversationEvents", captured.firstHeader("x-contract-operation"));
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
         
         
     }
@@ -2299,6 +1906,73 @@ public class ChatContractsTest {
         
         
         assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+    }
+    
+    @Test
+    void contract_markConversationRead() throws Exception {
+        String mockJson = "{\"data\":{\"success\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
+        Schemas.MarkChatConversationReadRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.MarkChatConversationReadRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .markConversationRead("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
         
         
     }
@@ -2446,8 +2120,8 @@ public class ChatContractsTest {
     }
     
     @Test
-    void contract_unarchiveConversation() throws Exception {
-        String mockJson = "{\"data\":{\"archived\":true}}";
+    void contract_addConversationKeys() throws Exception {
+        String mockJson = "{\"data\":{\"conversation_id\":\"test_value\",\"sequence_id\":\"test_value\"}}";
         
         server.setResponder(
                 req ->
@@ -2457,12 +2131,12 @@ public class ChatContractsTest {
 
         
         
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
-        Schemas.UnarchiveChatConversationRequest reqBody =
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"base64_encoded_key_rotation\":\"test_value\",\"conversation_key_version\":\"test_value\",\"conversation_participant_keys\":[{\"encrypted_conversation_key\":\"test_value\",\"public_key_version\":\"test_value\",\"user_id\":\"1234567890\"}]}";
+        Schemas.AddConversationKeysRequest reqBody =
                 client.getObjectMapper()
                         .readValue(
                                 reqMockJson,
-                                new TypeReference<Schemas.UnarchiveChatConversationRequest>() {});
+                                new TypeReference<Schemas.AddConversationKeysRequest>() {});
         
         
 
@@ -2484,7 +2158,7 @@ public class ChatContractsTest {
 
         Object result =
                 client.chat()
-                        .unarchiveConversation("test_id", reqBody);
+                        .addConversationKeys("test_id", reqBody);
         assertNotNull(result);
 
         
@@ -2513,23 +2187,23 @@ public class ChatContractsTest {
     }
     
     @Test
-    void contract_addGroupAdmins() throws Exception {
-        String mockJson = "{\"data\":{\"added\":true}}";
+    void contract_sendMessage() throws Exception {
+        String mockJson = "{\"data\":{\"encoded_message_event\":\"test_value\"}}";
         
         server.setResponder(
                 req ->
                         MockXApiServer.MockResponse.json(
-                                200, mockJson));
+                                201, mockJson));
         
 
         
         
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"user_ids\":[\"test_value\"]}";
-        Schemas.AddChatGroupAdminsRequest reqBody =
+        String reqMockJson = "{\"content\":{\"message\":{\"text\":\"Hello from XDK!\"},\"reaction_add\":{\"emoji\":\"test_value\",\"event_id\":\"test_value\"},\"reaction_remove\":{\"emoji\":\"test_value\",\"event_id\":\"test_value\"}},\"conversation_token\":\"test_value\",\"encoded_message_create_event\":\"test_value\",\"encoded_message_event_signature\":\"test_value\",\"message_id\":\"test_value\",\"xdk_version\":\"test_value\"}";
+        Schemas.SendChatMessageRequest reqBody =
                 client.getObjectMapper()
                         .readValue(
                                 reqMockJson,
-                                new TypeReference<Schemas.AddChatGroupAdminsRequest>() {});
+                                new TypeReference<Schemas.SendChatMessageRequest>() {});
         
         
 
@@ -2551,7 +2225,7 @@ public class ChatContractsTest {
 
         Object result =
                 client.chat()
-                        .addGroupAdmins("test_id", reqBody);
+                        .sendMessage("test_id", reqBody);
         assertNotNull(result);
 
         
@@ -2575,6 +2249,587 @@ public class ChatContractsTest {
         assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
         
         assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_rejectGroupJoinRequests() throws Exception {
+        String mockJson = "{\"data\":{\"rejected\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"user_ids\":[\"test_value\"]}";
+        Schemas.RejectChatGroupJoinRequestsRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.RejectChatGroupJoinRequestsRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .rejectGroupJoinRequests("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_getMessageRequests() throws Exception {
+        String mockJson = "{\"data\":[{\"conversation_id\":\"test_value\",\"conversation_key_events\":[\"test_value\"],\"encoded_message_create_event\":\"test_value\",\"has_more_events\":true,\"message_events\":[\"test_value\"],\"sender_id\":\"test_value\",\"sender_recently_modified_profile\":true,\"social_proof_user_ids\":[\"test_value\"]}],\"meta\":{\"result_count\":1,\"total_count\":1}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+
+        
+        ChatClient.GetMessageRequestsOptions options =
+                ChatClient.GetMessageRequestsOptions.builder()
+                        .header("X-Contract-Operation", "getMessageRequests");
+        
+        
+        
+        options.inboxType("opt_inboxType");
+        
+        
+        
+        
+        options.maxResults(10);
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .getMessageRequests(options);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("GET", captured.getMethod());
+        String baseSegment = "/2/chat/message_requests";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        assertEquals("getMessageRequests", captured.firstHeader("x-contract-operation"));
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+    }
+    
+    @Test
+    void contract_addGroupMembers() throws Exception {
+        String mockJson = "{\"data\":{\"article\":{},\"article_title\":{},\"attachments\":{\"media_keys\":[\"test_value\"],\"media_source_tweet_id\":[\"test_value\"],\"poll_ids\":[\"test_value\"]},\"author_id\":\"test_value\",\"card_uri\":\"test_value\",\"community_id\":\"test_value\",\"context_annotations\":[{\"domain\":{\"id\":\"1234567890\",\"name\":\"test_value\"},\"entity\":{\"id\":\"1234567890\",\"name\":\"test_value\"}}],\"conversation_id\":\"test_value\",\"created_at\":\"2025-01-15T12:00:00.000Z\",\"display_text_range\":[1],\"edit_controls\":{\"editable_until\":\"test_value\",\"edits_remaining\":1,\"is_edit_eligible\":true},\"edit_history_post_ids\":[\"test_value\"],\"entities\":{\"cashtags\":[{\"end\":1,\"start\":1,\"tag\":\"test_value\"}],\"hashtags\":[{\"end\":1,\"start\":1,\"tag\":\"test_value\"}],\"mentions\":[{\"end\":1,\"id\":\"1234567890\",\"start\":1,\"username\":\"XDevelopers\"}],\"urls\":[{\"end\":1,\"start\":1}]},\"geo\":{\"coordinates\":{\"coordinates\":[1.5],\"type\":\"Point\"},\"place_id\":\"test_value\"},\"id\":\"1234567890\",\"in_reply_to_user_id\":\"test_value\",\"lang\":\"test_value\",\"matched_media_notes\":[{}],\"media_metadata\":[{}],\"non_public_metrics\":{},\"note_post\":{\"entities\":{},\"text\":\"Hello from XDK!\"},\"note_request_suggestions\":[{}],\"organic_metrics\":{},\"paid_partnership\":true,\"possibly_sensitive\":true,\"promoted_metrics\":{},\"public_metrics\":{\"bookmark_count\":1,\"impression_count\":1,\"like_count\":1,\"quote_count\":1,\"reply_count\":1,\"repost_count\":1},\"referenced_posts\":[{\"id\":\"1234567890\",\"type\":\"retweeted\"}],\"reply_settings\":\"test_value\",\"scopes\":{\"followers\":true},\"source\":\"test_value\",\"suggested_source_links\":[\"test_value\"],\"suggested_source_links_with_counts\":[{}],\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\",\"withheld\":{\"copyright\":true,\"country_codes\":[\"test_value\"],\"scope\":\"post\"}}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"conversation_key_version\":\"test_value\",\"conversation_participant_keys\":[{\"encrypted_conversation_key\":\"test_value\",\"public_key_version\":\"test_value\",\"user_id\":\"1234567890\"}],\"encrypted_avatar_url\":\"test_value\",\"encrypted_title\":\"test_value\",\"user_ids\":[\"test_value\"]}";
+        Schemas.AddChatGroupMembersRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.AddChatGroupMembersRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .addGroupMembers("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_markConversationUnread() throws Exception {
+        String mockJson = "{\"data\":{\"success\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .markConversationUnread("test_id");
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+    }
+    
+    @Test
+    void contract_updateGroupAdminSettings() throws Exception {
+        String mockJson = "{\"data\":{\"updated\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"add_member\":true,\"block_screen_capture\":true,\"edit_group_info\":true,\"edit_message_ttl\":true,\"send_message\":true,\"start_call\":true}";
+        Schemas.UpdateChatGroupAdminSettingsRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.UpdateChatGroupAdminSettingsRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .updateGroupAdminSettings("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("PUT", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_mediaUploadAppend() throws Exception {
+        String mockJson = "{\"data\":{\"expires_at\":1}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"conversation_id\":\"test_value\",\"media\":\"test_value\",\"media_hash_key\":\"test_value\",\"segment_index\":1}";
+        Schemas.ChatMediaUploadAppendRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.ChatMediaUploadAppendRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .mediaUploadAppend("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/media/upload/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_rejectGroupAdminRequest() throws Exception {
+        String mockJson = "{\"data\":{\"rejected\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
+        Schemas.RejectChatGroupAdminRequestRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.RejectChatGroupAdminRequestRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .rejectGroupAdminRequest("test_id", "test_userId", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_createGroupJoinRequest() throws Exception {
+        String mockJson = "{\"data\":{\"requested\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"token\":\"test_value\"}";
+        Schemas.CreateChatGroupJoinRequestRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.CreateChatGroupJoinRequestRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .createGroupJoinRequest("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_mediaDownload() throws Exception {
+        String mockJson = "{}";
+        
+        byte[] expectedBinary = new byte[] {0x00, 0x01, 0x58, 0x44, 0x4B, (byte) 0xFF};
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.bytes(
+                                200,
+                                "application/octet-stream",
+                                expectedBinary));
+        
+
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .mediaDownload("test_id", "test_mediaHashKey");
+        assertNotNull(result);
+
+        
+        assertArrayEquals(expectedBinary, (byte[]) result);
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("GET", captured.getMethod());
+        String baseSegment = "/2/chat/media/";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
         
         
     }
@@ -2714,8 +2969,8 @@ public class ChatContractsTest {
     }
     
     @Test
-    void contract_unmuteConversation() throws Exception {
-        String mockJson = "{\"data\":{\"muted\":true}}";
+    void contract_mediaUploadInitialize() throws Exception {
+        String mockJson = "{\"data\":{\"conversation_id\":\"test_value\",\"media_hash_key\":\"test_value\",\"session_id\":\"test_value\"}}";
         
         server.setResponder(
                 req ->
@@ -2725,22 +2980,17 @@ public class ChatContractsTest {
 
         
         
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
-        Schemas.UnmuteChatConversationRequest reqBody =
+        String reqMockJson = "{\"conversation_id\":\"test_value\",\"total_bytes\":5000000000}";
+        Schemas.ChatMediaUploadInitializeRequest reqBody =
                 client.getObjectMapper()
                         .readValue(
                                 reqMockJson,
-                                new TypeReference<Schemas.UnmuteChatConversationRequest>() {});
+                                new TypeReference<Schemas.ChatMediaUploadInitializeRequest>() {});
         
         
 
         
 
-        
-        
-        
-        
-        
         
         
         
@@ -2752,7 +3002,7 @@ public class ChatContractsTest {
 
         Object result =
                 client.chat()
-                        .unmuteConversation("test_id", reqBody);
+                        .mediaUploadInitialize(reqBody);
         assertNotNull(result);
 
         
@@ -2764,324 +3014,7 @@ public class ChatContractsTest {
         MockXApiServer.RecordedRequest captured = server.lastRequest();
         assertNotNull(captured, "Loopback HTTP server should receive request");
         assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_addUserPublicKey() throws Exception {
-        String mockJson = "{\"data\":{\"juicebox_config\":{},\"public_key_version\":\"test_value\"}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"public_key\":{\"identity_public_key_signature\":\"test_value\",\"public_key\":\"test_value\",\"public_key_fingerprint\":\"test_value\",\"registration_method\":\"test_value\",\"signing_public_key\":\"test_value\",\"signing_public_key_signature\":\"test_value\"}}";
-        Schemas.AddUserPublicKeyRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.AddUserPublicKeyRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .addUserPublicKey("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/users/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_addGroupMembers() throws Exception {
-        String mockJson = "{\"data\":{\"article\":{},\"article_title\":{},\"attachments\":{\"media_keys\":[\"test_value\"],\"media_source_tweet_id\":[\"test_value\"],\"poll_ids\":[\"test_value\"]},\"author_id\":\"test_value\",\"card_uri\":\"test_value\",\"community_id\":\"test_value\",\"context_annotations\":[{\"domain\":{\"id\":\"1234567890\",\"name\":\"test_value\"},\"entity\":{\"id\":\"1234567890\",\"name\":\"test_value\"}}],\"conversation_id\":\"test_value\",\"created_at\":\"2025-01-15T12:00:00.000Z\",\"display_text_range\":[1],\"edit_controls\":{\"editable_until\":\"test_value\",\"edits_remaining\":1,\"is_edit_eligible\":true},\"edit_history_post_ids\":[\"test_value\"],\"entities\":{\"cashtags\":[{\"end\":1,\"start\":1,\"tag\":\"test_value\"}],\"hashtags\":[{\"end\":1,\"start\":1,\"tag\":\"test_value\"}],\"mentions\":[{\"end\":1,\"id\":\"1234567890\",\"start\":1,\"username\":\"XDevelopers\"}],\"urls\":[{\"end\":1,\"start\":1}]},\"geo\":{\"coordinates\":{\"coordinates\":[1.5],\"type\":\"Point\"},\"place_id\":\"test_value\"},\"id\":\"1234567890\",\"in_reply_to_user_id\":\"test_value\",\"lang\":\"test_value\",\"matched_media_notes\":[{}],\"media_metadata\":[{}],\"non_public_metrics\":{},\"note_post\":{\"entities\":{},\"text\":\"Hello from XDK!\"},\"note_request_suggestions\":[{}],\"organic_metrics\":{},\"paid_partnership\":true,\"possibly_sensitive\":true,\"promoted_metrics\":{},\"public_metrics\":{\"bookmark_count\":1,\"impression_count\":1,\"like_count\":1,\"quote_count\":1,\"reply_count\":1,\"repost_count\":1},\"referenced_posts\":[{\"id\":\"1234567890\",\"type\":\"retweeted\"}],\"reply_settings\":\"test_value\",\"scopes\":{\"followers\":true},\"source\":\"test_value\",\"suggested_source_links\":[\"test_value\"],\"suggested_source_links_with_counts\":[{}],\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\",\"withheld\":{\"copyright\":true,\"country_codes\":[\"test_value\"],\"scope\":\"post\"}}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}],\"conversation_key_version\":\"test_value\",\"conversation_participant_keys\":[{\"encrypted_conversation_key\":\"test_value\",\"public_key_version\":\"test_value\",\"user_id\":\"1234567890\"}],\"encrypted_avatar_url\":\"test_value\",\"encrypted_title\":\"test_value\",\"user_ids\":[\"test_value\"]}";
-        Schemas.AddChatGroupMembersRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.AddChatGroupMembersRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .addGroupMembers("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_acceptMessageRequest() throws Exception {
-        String mockJson = "{\"data\":{\"accepted\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .acceptMessageRequest("test_id");
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/message_requests/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-    }
-    
-    @Test
-    void contract_mediaUploadFinalize() throws Exception {
-        String mockJson = "{\"data\":{\"success\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"conversation_id\":\"test_value\",\"media_hash_key\":\"test_value\",\"message_id\":\"test_value\",\"num_parts\":\"test_value\",\"ttl_msec\":\"test_value\"}";
-        Schemas.ChatMediaUploadFinalizeRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.ChatMediaUploadFinalizeRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .mediaUploadFinalize("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/media/upload/";
-        assertTrue(
-                captured.getPath().contains(baseSegment),
-                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
-        
-        
-        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
-        
-        
-        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
-        
-        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
-        
-        
-    }
-    
-    @Test
-    void contract_markConversationRead() throws Exception {
-        String mockJson = "{\"data\":{\"success\":true}}";
-        
-        server.setResponder(
-                req ->
-                        MockXApiServer.MockResponse.json(
-                                200, mockJson));
-        
-
-        
-        
-        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
-        Schemas.MarkChatConversationReadRequest reqBody =
-                client.getObjectMapper()
-                        .readValue(
-                                reqMockJson,
-                                new TypeReference<Schemas.MarkChatConversationReadRequest>() {});
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        Object result =
-                client.chat()
-                        .markConversationRead("test_id", reqBody);
-        assertNotNull(result);
-
-        
-        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
-        assertNotNull(roundTripJson);
-        assertFalse(roundTripJson.isEmpty());
-        
-
-        MockXApiServer.RecordedRequest captured = server.lastRequest();
-        assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("POST", captured.getMethod());
-        String baseSegment = "/2/chat/conversations/";
+        String baseSegment = "/2/chat/media/upload/initialize";
         assertTrue(
                 captured.getPath().contains(baseSegment),
                 "Expected path to contain " + baseSegment + " but got " + captured.getPath());
@@ -3144,6 +3077,73 @@ public class ChatContractsTest {
         assertNotNull(captured, "Loopback HTTP server should receive request");
         assertEquals("POST", captured.getMethod());
         String baseSegment = "/2/chat/conversations/group";
+        assertTrue(
+                captured.getPath().contains(baseSegment),
+                "Expected path to contain " + baseSegment + " but got " + captured.getPath());
+        
+        
+        assertNotNull(captured.firstHeader("authorization"), "Expected Authorization header");
+        
+        
+        assertTrue(captured.getBodyBytes().length > 0, "Expected non-empty request body");
+        
+        assertNotNull(client.getObjectMapper().readTree(captured.getBodyBytes()));
+        
+        
+    }
+    
+    @Test
+    void contract_disableGroupInvite() throws Exception {
+        String mockJson = "{\"data\":{\"disabled\":true}}";
+        
+        server.setResponder(
+                req ->
+                        MockXApiServer.MockResponse.json(
+                                200, mockJson));
+        
+
+        
+        
+        String reqMockJson = "{\"action_signatures\":[{\"encoded_message_event_detail\":\"test_value\",\"message_event_signature\":{\"public_key_version\":\"test_value\",\"signature\":\"test_value\",\"signature_version\":\"test_value\"},\"message_id\":\"test_value\",\"signature_payload\":\"test_value\"}]}";
+        Schemas.DisableChatGroupInviteRequest reqBody =
+                client.getObjectMapper()
+                        .readValue(
+                                reqMockJson,
+                                new TypeReference<Schemas.DisableChatGroupInviteRequest>() {});
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        Object result =
+                client.chat()
+                        .disableGroupInvite("test_id", reqBody);
+        assertNotNull(result);
+
+        
+        String roundTripJson = client.getObjectMapper().writeValueAsString(result);
+        assertNotNull(roundTripJson);
+        assertFalse(roundTripJson.isEmpty());
+        
+
+        MockXApiServer.RecordedRequest captured = server.lastRequest();
+        assertNotNull(captured, "Loopback HTTP server should receive request");
+        assertEquals("POST", captured.getMethod());
+        String baseSegment = "/2/chat/conversations/";
         assertTrue(
                 captured.getPath().contains(baseSegment),
                 "Expected path to contain " + baseSegment + " but got " + captured.getPath());

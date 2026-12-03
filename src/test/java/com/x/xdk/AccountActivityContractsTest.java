@@ -60,8 +60,8 @@ public class AccountActivityContractsTest {
 
     
     @Test
-    void contract_getSubscriptionCount() throws Exception {
-        String mockJson = "{\"data\":{\"account_name\":\"test_value\",\"provisioned_count\":\"test_value\",\"subscriptions_count_all\":\"test_value\",\"subscriptions_count_direct_messages\":\"test_value\"}}";
+    void contract_deleteSubscription() throws Exception {
+        String mockJson = "{\"data\":{\"subscribed\":true}}";
         
         server.setResponder(
                 req ->
@@ -77,10 +77,20 @@ public class AccountActivityContractsTest {
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
 
         Object result =
                 client.accountActivity()
-                        .getSubscriptionCount();
+                        .deleteSubscription("test_webhookId", "test_userId");
         assertNotNull(result);
 
         
@@ -91,8 +101,8 @@ public class AccountActivityContractsTest {
 
         MockXApiServer.RecordedRequest captured = server.lastRequest();
         assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("GET", captured.getMethod());
-        String baseSegment = "/2/account_activity/subscriptions/count";
+        assertEquals("DELETE", captured.getMethod());
+        String baseSegment = "/2/account_activity/webhooks/";
         assertTrue(
                 captured.getPath().contains(baseSegment),
                 "Expected path to contain " + baseSegment + " but got " + captured.getPath());
@@ -220,8 +230,8 @@ public class AccountActivityContractsTest {
     }
     
     @Test
-    void contract_deleteSubscription() throws Exception {
-        String mockJson = "{\"data\":{\"subscribed\":true}}";
+    void contract_getSubscriptionCount() throws Exception {
+        String mockJson = "{\"data\":{\"account_name\":\"test_value\",\"provisioned_count\":\"test_value\",\"subscriptions_count_all\":\"test_value\",\"subscriptions_count_direct_messages\":\"test_value\"}}";
         
         server.setResponder(
                 req ->
@@ -237,20 +247,10 @@ public class AccountActivityContractsTest {
         
         
         
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
 
         Object result =
                 client.accountActivity()
-                        .deleteSubscription("test_webhookId", "test_userId");
+                        .getSubscriptionCount();
         assertNotNull(result);
 
         
@@ -261,8 +261,8 @@ public class AccountActivityContractsTest {
 
         MockXApiServer.RecordedRequest captured = server.lastRequest();
         assertNotNull(captured, "Loopback HTTP server should receive request");
-        assertEquals("DELETE", captured.getMethod());
-        String baseSegment = "/2/account_activity/webhooks/";
+        assertEquals("GET", captured.getMethod());
+        String baseSegment = "/2/account_activity/subscriptions/count";
         assertTrue(
                 captured.getPath().contains(baseSegment),
                 "Expected path to contain " + baseSegment + " but got " + captured.getPath());

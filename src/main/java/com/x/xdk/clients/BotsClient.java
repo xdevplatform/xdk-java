@@ -42,22 +42,6 @@ public final class BotsClient {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     /**
      * Optional parameters for {@link #get}.
      */
@@ -179,38 +163,74 @@ public final class BotsClient {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetBotsResponse get() {
+        return get(new GetOptions());
+    }
     
 
-    public Schemas.UpdateBotResponse updateBot(String id, Schemas.UpdateBotRequest body) {
+    public Schemas.GetBotsResponse get(GetOptions options) {
         
-        String path = "/2/bots/{id}";
+        GetOptions opts = options != null ? options : new GetOptions();
         
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
+        String path = "/2/bots";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
         
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
+        
+        
+        
 
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
         
 
         List<String> securitySchemes = Arrays.asList("BearerToken");
 
-        Object requestBody = body;
+        Object requestBody = null;
         String contentType = "application/json";
 
         
         return client.sendJson(
-                "PUT",
+                "GET",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.UpdateBotResponse.class);
+                Schemas.GetBotsResponse.class);
         
     }
 
@@ -227,13 +247,9 @@ public final class BotsClient {
 
     
 
-    public Schemas.DeleteBotResponse deleteBot(String id) {
+    public Schemas.CreateBotResponse createBot(Schemas.CreateBotRequest body) {
         
-        String path = "/2/bots/{id}";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
+        String path = "/2/bots";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -244,19 +260,19 @@ public final class BotsClient {
 
         List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "BearerToken");
 
-        Object requestBody = null;
+        Object requestBody = body;
         String contentType = "application/json";
 
         
         return client.sendJson(
-                "DELETE",
+                "POST",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.DeleteBotResponse.class);
+                Schemas.CreateBotResponse.class);
         
     }
 
@@ -364,57 +380,37 @@ public final class BotsClient {
 
 
     
-    public Schemas.GetBotsResponse get() {
-        return get(new GetOptions());
-    }
-    
 
-    public Schemas.GetBotsResponse get(GetOptions options) {
+    public Schemas.UpdateBotResponse updateBot(String id, Schemas.UpdateBotRequest body) {
         
-        GetOptions opts = options != null ? options : new GetOptions();
+        String path = "/2/bots/{id}";
         
-        String path = "/2/bots";
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
         
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
-        
-        
-        
 
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
         
 
         List<String> securitySchemes = Arrays.asList("BearerToken");
 
-        Object requestBody = null;
+        Object requestBody = body;
         String contentType = "application/json";
 
         
         return client.sendJson(
-                "GET",
+                "PUT",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetBotsResponse.class);
+                Schemas.UpdateBotResponse.class);
         
     }
 
@@ -431,9 +427,13 @@ public final class BotsClient {
 
     
 
-    public Schemas.CreateBotResponse createBot(Schemas.CreateBotRequest body) {
+    public Schemas.DeleteBotResponse deleteBot(String id) {
         
-        String path = "/2/bots";
+        String path = "/2/bots/{id}";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -444,19 +444,19 @@ public final class BotsClient {
 
         List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "BearerToken");
 
-        Object requestBody = body;
+        Object requestBody = null;
         String contentType = "application/json";
 
         
         return client.sendJson(
-                "POST",
+                "DELETE",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.CreateBotResponse.class);
+                Schemas.DeleteBotResponse.class);
         
     }
 

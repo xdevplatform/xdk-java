@@ -29,13 +29,13 @@ public class BotsStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
-                declared.contains("updateBot"),
-                "Expected method updateBot on BotsClient");
+                declared.contains("get"),
+                "Expected method get on BotsClient");
         
         
         assertTrue(
-                declared.contains("deleteBot"),
-                "Expected method deleteBot on BotsClient");
+                declared.contains("createBot"),
+                "Expected method createBot on BotsClient");
         
         
         assertTrue(
@@ -49,13 +49,13 @@ public class BotsStructureTest {
         
         
         assertTrue(
-                declared.contains("get"),
-                "Expected method get on BotsClient");
+                declared.contains("updateBot"),
+                "Expected method updateBot on BotsClient");
         
         
         assertTrue(
-                declared.contains("createBot"),
-                "Expected method createBot on BotsClient");
+                declared.contains("deleteBot"),
+                "Expected method deleteBot on BotsClient");
         
         
     }

@@ -46,587 +46,20 @@ public final class BroadcastsClient {
 
 
 
-    /**
-     * Optional parameters for {@link #getChatMutedUsers}.
-     */
-    public static final class GetChatMutedUsersOptions {
-        
-        
-        private Integer maxResults;
-        
-        
-        
-        private String paginationToken;
-        
-        
-        
-        private List<String> broadcastChatMuteFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
 
-        public GetChatMutedUsersOptions() {}
 
-        public static GetChatMutedUsersOptions builder() {
-            return new GetChatMutedUsersOptions();
-        }
 
-        
-        
-        
-        
-        public GetChatMutedUsersOptions maxResults(Integer maxResults) {
-            this.maxResults = maxResults;
-            return this;
-        }
 
-        public Integer getMaxResults() {
-            return this.maxResults;
-        }
-        
-        
-        
-        
-        
-        public GetChatMutedUsersOptions paginationToken(String paginationToken) {
-            this.paginationToken = paginationToken;
-            return this;
-        }
 
-        public String getPaginationToken() {
-            return this.paginationToken;
-        }
-        
-        
-        
-        
-        
-        public GetChatMutedUsersOptions broadcastChatMuteFields(List<String> broadcastChatMuteFields) {
-            this.broadcastChatMuteFields = broadcastChatMuteFields;
-            return this;
-        }
 
-        public List<String> getBroadcastChatMuteFields() {
-            return this.broadcastChatMuteFields;
-        }
-        
-        
-        
-        
-        
-        public GetChatMutedUsersOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
 
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public GetChatMutedUsersOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
 
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
 
-        public GetChatMutedUsersOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
 
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
 
-        public GetChatMutedUsersOptions copy() {
-            GetChatMutedUsersOptions c = new GetChatMutedUsersOptions();
-            
-            
-            
-            c.maxResults = this.maxResults;
-            
-            
-            
-            
-            c.paginationToken = this.paginationToken;
-            
-            
-            
-            
-            c.broadcastChatMuteFields = this.broadcastChatMuteFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #getBroadcast}.
-     */
-    public static final class GetBroadcastOptions {
-        
-        
-        private List<String> broadcastFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetBroadcastOptions() {}
-
-        public static GetBroadcastOptions builder() {
-            return new GetBroadcastOptions();
-        }
-
-        
-        
-        
-        
-        public GetBroadcastOptions broadcastFields(List<String> broadcastFields) {
-            this.broadcastFields = broadcastFields;
-            return this;
-        }
-
-        public List<String> getBroadcastFields() {
-            return this.broadcastFields;
-        }
-        
-        
-        
-        
-
-        public GetBroadcastOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetBroadcastOptions copy() {
-            GetBroadcastOptions c = new GetBroadcastOptions();
-            
-            
-            
-            c.broadcastFields = this.broadcastFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #getChatModerators}.
-     */
-    public static final class GetChatModeratorsOptions {
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> postFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetChatModeratorsOptions() {}
-
-        public static GetChatModeratorsOptions builder() {
-            return new GetChatModeratorsOptions();
-        }
-
-        
-        
-        
-        
-        public GetChatModeratorsOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
-
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-        
-        public GetChatModeratorsOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
-
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public GetChatModeratorsOptions postFields(List<String> postFields) {
-            this.postFields = postFields;
-            return this;
-        }
-
-        public List<String> getPostFields() {
-            return this.postFields;
-        }
-        
-        
-        
-        
-
-        public GetChatModeratorsOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetChatModeratorsOptions copy() {
-            GetChatModeratorsOptions c = new GetChatModeratorsOptions();
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.postFields = this.postFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #unmuteChatUser}.
-     */
-    public static final class UnmuteChatUserOptions {
-        
-        
-        private String broadcastId;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public UnmuteChatUserOptions() {}
-
-        public static UnmuteChatUserOptions builder() {
-            return new UnmuteChatUserOptions();
-        }
-
-        
-        
-        
-        
-        public UnmuteChatUserOptions broadcastId(String broadcastId) {
-            this.broadcastId = broadcastId;
-            return this;
-        }
-
-        public String getBroadcastId() {
-            return this.broadcastId;
-        }
-        
-        
-        
-        
-
-        public UnmuteChatUserOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public UnmuteChatUserOptions copy() {
-            UnmuteChatUserOptions c = new UnmuteChatUserOptions();
-            
-            
-            
-            c.broadcastId = this.broadcastId;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #list}.
-     */
-    public static final class ListOptions {
-        
-        
-        private List<String> ids;
-        
-        
-        
-        private Integer maxResults;
-        
-        
-        
-        private String paginationToken;
-        
-        
-        
-        private List<String> broadcastFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public ListOptions() {}
-
-        public static ListOptions builder() {
-            return new ListOptions();
-        }
-
-        
-        
-        
-        
-        public ListOptions ids(List<String> ids) {
-            this.ids = ids;
-            return this;
-        }
-
-        public List<String> getIds() {
-            return this.ids;
-        }
-        
-        
-        
-        
-        
-        public ListOptions maxResults(Integer maxResults) {
-            this.maxResults = maxResults;
-            return this;
-        }
-
-        public Integer getMaxResults() {
-            return this.maxResults;
-        }
-        
-        
-        
-        
-        
-        public ListOptions paginationToken(String paginationToken) {
-            this.paginationToken = paginationToken;
-            return this;
-        }
-
-        public String getPaginationToken() {
-            return this.paginationToken;
-        }
-        
-        
-        
-        
-        
-        public ListOptions broadcastFields(List<String> broadcastFields) {
-            this.broadcastFields = broadcastFields;
-            return this;
-        }
-
-        public List<String> getBroadcastFields() {
-            return this.broadcastFields;
-        }
-        
-        
-        
-        
-
-        public ListOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public ListOptions copy() {
-            ListOptions c = new ListOptions();
-            
-            
-            
-            c.ids = this.ids;
-            
-            
-            
-            
-            c.maxResults = this.maxResults;
-            
-            
-            
-            
-            c.paginationToken = this.paginationToken;
-            
-            
-            
-            
-            c.broadcastFields = this.broadcastFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
 
 
 
@@ -798,6 +231,18 @@ public final class BroadcastsClient {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
     /**
      * Optional parameters for {@link #listScheduled}.
      */
@@ -933,6 +378,222 @@ public final class BroadcastsClient {
 
 
 
+    /**
+     * Optional parameters for {@link #getChatMutedUsers}.
+     */
+    public static final class GetChatMutedUsersOptions {
+        
+        
+        private Integer maxResults;
+        
+        
+        
+        private String paginationToken;
+        
+        
+        
+        private List<String> broadcastChatMuteFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetChatMutedUsersOptions() {}
+
+        public static GetChatMutedUsersOptions builder() {
+            return new GetChatMutedUsersOptions();
+        }
+
+        
+        
+        
+        
+        public GetChatMutedUsersOptions maxResults(Integer maxResults) {
+            this.maxResults = maxResults;
+            return this;
+        }
+
+        public Integer getMaxResults() {
+            return this.maxResults;
+        }
+        
+        
+        
+        
+        
+        public GetChatMutedUsersOptions paginationToken(String paginationToken) {
+            this.paginationToken = paginationToken;
+            return this;
+        }
+
+        public String getPaginationToken() {
+            return this.paginationToken;
+        }
+        
+        
+        
+        
+        
+        public GetChatMutedUsersOptions broadcastChatMuteFields(List<String> broadcastChatMuteFields) {
+            this.broadcastChatMuteFields = broadcastChatMuteFields;
+            return this;
+        }
+
+        public List<String> getBroadcastChatMuteFields() {
+            return this.broadcastChatMuteFields;
+        }
+        
+        
+        
+        
+        
+        public GetChatMutedUsersOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public GetChatMutedUsersOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+
+        public GetChatMutedUsersOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetChatMutedUsersOptions copy() {
+            GetChatMutedUsersOptions c = new GetChatMutedUsersOptions();
+            
+            
+            
+            c.maxResults = this.maxResults;
+            
+            
+            
+            
+            c.paginationToken = this.paginationToken;
+            
+            
+            
+            
+            c.broadcastChatMuteFields = this.broadcastChatMuteFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #unmuteChatUser}.
+     */
+    public static final class UnmuteChatUserOptions {
+        
+        
+        private String broadcastId;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public UnmuteChatUserOptions() {}
+
+        public static UnmuteChatUserOptions builder() {
+            return new UnmuteChatUserOptions();
+        }
+
+        
+        
+        
+        
+        public UnmuteChatUserOptions broadcastId(String broadcastId) {
+            this.broadcastId = broadcastId;
+            return this;
+        }
+
+        public String getBroadcastId() {
+            return this.broadcastId;
+        }
+        
+        
+        
+        
+
+        public UnmuteChatUserOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public UnmuteChatUserOptions copy() {
+            UnmuteChatUserOptions c = new UnmuteChatUserOptions();
+            
+            
+            
+            c.broadcastId = this.broadcastId;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
 
 
 
@@ -955,6 +616,337 @@ public final class BroadcastsClient {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #getChatModerators}.
+     */
+    public static final class GetChatModeratorsOptions {
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> postFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetChatModeratorsOptions() {}
+
+        public static GetChatModeratorsOptions builder() {
+            return new GetChatModeratorsOptions();
+        }
+
+        
+        
+        
+        
+        public GetChatModeratorsOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+        
+        public GetChatModeratorsOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public GetChatModeratorsOptions postFields(List<String> postFields) {
+            this.postFields = postFields;
+            return this;
+        }
+
+        public List<String> getPostFields() {
+            return this.postFields;
+        }
+        
+        
+        
+        
+
+        public GetChatModeratorsOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetChatModeratorsOptions copy() {
+            GetChatModeratorsOptions c = new GetChatModeratorsOptions();
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.postFields = this.postFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #list}.
+     */
+    public static final class ListOptions {
+        
+        
+        private List<String> ids;
+        
+        
+        
+        private Integer maxResults;
+        
+        
+        
+        private String paginationToken;
+        
+        
+        
+        private List<String> broadcastFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public ListOptions() {}
+
+        public static ListOptions builder() {
+            return new ListOptions();
+        }
+
+        
+        
+        
+        
+        public ListOptions ids(List<String> ids) {
+            this.ids = ids;
+            return this;
+        }
+
+        public List<String> getIds() {
+            return this.ids;
+        }
+        
+        
+        
+        
+        
+        public ListOptions maxResults(Integer maxResults) {
+            this.maxResults = maxResults;
+            return this;
+        }
+
+        public Integer getMaxResults() {
+            return this.maxResults;
+        }
+        
+        
+        
+        
+        
+        public ListOptions paginationToken(String paginationToken) {
+            this.paginationToken = paginationToken;
+            return this;
+        }
+
+        public String getPaginationToken() {
+            return this.paginationToken;
+        }
+        
+        
+        
+        
+        
+        public ListOptions broadcastFields(List<String> broadcastFields) {
+            this.broadcastFields = broadcastFields;
+            return this;
+        }
+
+        public List<String> getBroadcastFields() {
+            return this.broadcastFields;
+        }
+        
+        
+        
+        
+
+        public ListOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public ListOptions copy() {
+            ListOptions c = new ListOptions();
+            
+            
+            
+            c.ids = this.ids;
+            
+            
+            
+            
+            c.maxResults = this.maxResults;
+            
+            
+            
+            
+            c.paginationToken = this.paginationToken;
+            
+            
+            
+            
+            c.broadcastFields = this.broadcastFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #listUser}.
+     */
+    public static final class ListUserOptions {
+        
+        
+        private String paginationToken;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public ListUserOptions() {}
+
+        public static ListUserOptions builder() {
+            return new ListUserOptions();
+        }
+
+        
+        
+        
+        
+        public ListUserOptions paginationToken(String paginationToken) {
+            this.paginationToken = paginationToken;
+            return this;
+        }
+
+        public String getPaginationToken() {
+            return this.paginationToken;
+        }
+        
+        
+        
+        
+
+        public ListUserOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public ListUserOptions copy() {
+            ListUserOptions c = new ListUserOptions();
+            
+            
+            
+            c.paginationToken = this.paginationToken;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
 
 
 
@@ -1039,42 +1031,42 @@ public final class BroadcastsClient {
 
 
     /**
-     * Optional parameters for {@link #listUser}.
+     * Optional parameters for {@link #getBroadcast}.
      */
-    public static final class ListUserOptions {
+    public static final class GetBroadcastOptions {
         
         
-        private String paginationToken;
+        private List<String> broadcastFields;
         
         
         
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public ListUserOptions() {}
+        public GetBroadcastOptions() {}
 
-        public static ListUserOptions builder() {
-            return new ListUserOptions();
+        public static GetBroadcastOptions builder() {
+            return new GetBroadcastOptions();
         }
 
         
         
         
         
-        public ListUserOptions paginationToken(String paginationToken) {
-            this.paginationToken = paginationToken;
+        public GetBroadcastOptions broadcastFields(List<String> broadcastFields) {
+            this.broadcastFields = broadcastFields;
             return this;
         }
 
-        public String getPaginationToken() {
-            return this.paginationToken;
+        public List<String> getBroadcastFields() {
+            return this.broadcastFields;
         }
         
         
         
         
 
-        public ListUserOptions header(String name, String value) {
+        public GetBroadcastOptions header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -1083,12 +1075,12 @@ public final class BroadcastsClient {
             return this.headers;
         }
 
-        public ListUserOptions copy() {
-            ListUserOptions c = new ListUserOptions();
+        public GetBroadcastOptions copy() {
+            GetBroadcastOptions c = new GetBroadcastOptions();
             
             
             
-            c.paginationToken = this.paginationToken;
+            c.broadcastFields = this.broadcastFields;
             
             
             
@@ -1114,184 +1106,6 @@ public final class BroadcastsClient {
 
 
 
-
-    
-
-    public Schemas.GetSourceStreamKeyResponse getSourceStreamKey(String id) {
-        
-        String path = "/2/sources/{id}/stream_key";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetSourceStreamKeyResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetChatMutedUsersResponse getChatMutedUsers() {
-        return getChatMutedUsers(new GetChatMutedUsersOptions());
-    }
-    
-
-    public Schemas.GetChatMutedUsersResponse getChatMutedUsers(GetChatMutedUsersOptions options) {
-        
-        GetChatMutedUsersOptions opts = options != null ? options : new GetChatMutedUsersOptions();
-        
-        String path = "/2/broadcasts/chat/mutes";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "broadcast_chat_mute.fields", opts.getBroadcastChatMuteFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetChatMutedUsersResponse.class);
-        
-    }
-
-    
-    
-    
-    
-    
-
-    public Paginator<Schemas.GetChatMutedUsersResponse> getChatMutedUsersPages() {
-        return getChatMutedUsersPages(new GetChatMutedUsersOptions());
-    }
-
-    public Paginator<Schemas.GetChatMutedUsersResponse> getChatMutedUsersPages(GetChatMutedUsersOptions options) {
-        GetChatMutedUsersOptions baseOpts = options != null ? options.copy() : new GetChatMutedUsersOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    GetChatMutedUsersOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return getChatMutedUsers(pageOpts);
-                },
-                initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.MuteChatUserResponse muteChatUser(Schemas.MuteChatUserRequest body) {
-        
-        String path = "/2/broadcasts/chat/mutes";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.MuteChatUserResponse.class);
-        
-    }
-
-    
-    
 
 
 
@@ -1352,206 +1166,14 @@ public final class BroadcastsClient {
 
 
     
-    public Schemas.GetBroadcastResponse getBroadcast(String id) {
-        return getBroadcast(id, new GetBroadcastOptions());
-    }
-    
 
-    public Schemas.GetBroadcastResponse getBroadcast(String id, GetBroadcastOptions options) {
+    public Schemas.GetSourceStreamKeyResponse getSourceStreamKey(String id) {
         
-        GetBroadcastOptions opts = options != null ? options : new GetBroadcastOptions();
-        
-        String path = "/2/broadcasts/{id}";
+        String path = "/2/sources/{id}/stream_key";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
         
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "broadcast.fields", opts.getBroadcastFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetBroadcastResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.UpdateBroadcastResponse updateBroadcast(String id, Schemas.UpdateBroadcastRequest body) {
-        
-        String path = "/2/broadcasts/{id}";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "PUT",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.UpdateBroadcastResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.DeleteBroadcastResponse deleteBroadcast(String id) {
-        
-        String path = "/2/broadcasts/{id}";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "DELETE",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.DeleteBroadcastResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.RemoveChatModeratorResponse removeChatModerator(String userId) {
-        
-        String path = "/2/broadcasts/chat/moderators/{user_id}";
-        
-        
-        path = path.replace("{user_id}", XClient.encodePathSegment(userId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "DELETE",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.RemoveChatModeratorResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.ListSourcesResponse listSources() {
-        
-        String path = "/2/sources";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -1574,249 +1196,7 @@ public final class BroadcastsClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.ListSourcesResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.CreateSourceResponse createSource(Schemas.CreateSourceRequest body) {
-        
-        String path = "/2/sources";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.CreateSourceResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.ListLiveCategoriesResponse listLiveCategories() {
-        
-        String path = "/2/broadcasts/categories";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.ListLiveCategoriesResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.UnmuteBroadcastChatUserResponse unmuteBroadcastChatUser(String id, String userId) {
-        
-        String path = "/2/broadcasts/{id}/chat/mutes/{user_id}";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-        
-        path = path.replace("{user_id}", XClient.encodePathSegment(userId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "DELETE",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.UnmuteBroadcastChatUserResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetChatModeratorsResponse getChatModerators() {
-        return getChatModerators(new GetChatModeratorsOptions());
-    }
-    
-
-    public Schemas.GetChatModeratorsResponse getChatModerators(GetChatModeratorsOptions options) {
-        
-        GetChatModeratorsOptions opts = options != null ? options : new GetChatModeratorsOptions();
-        
-        String path = "/2/broadcasts/chat/moderators";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetChatModeratorsResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.AddChatModeratorResponse addChatModerator(Schemas.AddChatModeratorRequest body) {
-        
-        String path = "/2/broadcasts/chat/moderators";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.AddChatModeratorResponse.class);
+                Schemas.GetSourceStreamKeyResponse.class);
         
     }
 
@@ -1925,170 +1305,16 @@ public final class BroadcastsClient {
 
     
 
-    public Schemas.DeleteBroadcastChatMessageResponse deleteBroadcastChatMessage(String id, String messageId) {
+    public Schemas.GetUserSourceResponse getUserSource(String id, String sourceId) {
         
-        String path = "/2/broadcasts/{id}/chat/{message_id}";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-        
-        path = path.replace("{message_id}", XClient.encodePathSegment(messageId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "DELETE",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.DeleteBroadcastChatMessageResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.GoLiveScheduledBroadcastResponse goLiveScheduledBroadcast(String id) {
-        
-        String path = "/2/broadcasts/scheduled/{id}/live";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GoLiveScheduledBroadcastResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.UnmuteChatUserResponse unmuteChatUser(String userId) {
-        return unmuteChatUser(userId, new UnmuteChatUserOptions());
-    }
-    
-
-    public Schemas.UnmuteChatUserResponse unmuteChatUser(String userId, UnmuteChatUserOptions options) {
-        
-        UnmuteChatUserOptions opts = options != null ? options : new UnmuteChatUserOptions();
-        
-        String path = "/2/broadcasts/chat/mutes/{user_id}";
-        
-        
-        path = path.replace("{user_id}", XClient.encodePathSegment(userId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "broadcast_id", opts.getBroadcastId());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "DELETE",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.UnmuteChatUserResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.GetUserBroadcastResponse getUserBroadcast(String id, String broadcastId) {
-        
-        String path = "/2/users/{id}/broadcasts/{broadcast_id}";
+        String path = "/2/users/{id}/sources/{source_id}";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
         
         
         
-        path = path.replace("{broadcast_id}", XClient.encodePathSegment(broadcastId));
+        path = path.replace("{source_id}", XClient.encodePathSegment(sourceId));
         
         
 
@@ -2112,7 +1338,7 @@ public final class BroadcastsClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetUserBroadcastResponse.class);
+                Schemas.GetUserSourceResponse.class);
         
     }
 
@@ -2129,151 +1355,17 @@ public final class BroadcastsClient {
 
     
 
-    public Schemas.DeleteUserBroadcastResponse deleteUserBroadcast(String id, String broadcastId) {
+    public Schemas.UpdateUserSourceResponse updateUserSource(String id, String sourceId, Schemas.UpdateUserSourceRequest body) {
         
-        String path = "/2/users/{id}/broadcasts/{broadcast_id}";
+        String path = "/2/users/{id}/sources/{source_id}";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
         
         
         
-        path = path.replace("{broadcast_id}", XClient.encodePathSegment(broadcastId));
+        path = path.replace("{source_id}", XClient.encodePathSegment(sourceId));
         
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "DELETE",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.DeleteUserBroadcastResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.ListBroadcastsResponse list() {
-        return list(new ListOptions());
-    }
-    
-
-    public Schemas.ListBroadcastsResponse list(ListOptions options) {
-        
-        ListOptions opts = options != null ? options : new ListOptions();
-        
-        String path = "/2/broadcasts";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "ids", opts.getIds());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "broadcast.fields", opts.getBroadcastFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.ListBroadcastsResponse.class);
-        
-    }
-
-    
-    
-    
-    
-    
-
-    public Paginator<Schemas.ListBroadcastsResponse> listPages() {
-        return listPages(new ListOptions());
-    }
-
-    public Paginator<Schemas.ListBroadcastsResponse> listPages(ListOptions options) {
-        ListOptions baseOpts = options != null ? options.copy() : new ListOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    ListOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return list(pageOpts);
-                },
-                initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.CreateBroadcastResponse createBroadcast(Schemas.CreateBroadcastRequest body) {
-        
-        String path = "/2/broadcasts";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -2289,14 +1381,14 @@ public final class BroadcastsClient {
 
         
         return client.sendJson(
-                "POST",
+                "PUT",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.CreateBroadcastResponse.class);
+                Schemas.UpdateUserSourceResponse.class);
         
     }
 
@@ -2313,9 +1405,17 @@ public final class BroadcastsClient {
 
     
 
-    public Schemas.GetRegionResponse getRegion() {
+    public Schemas.DeleteUserSourceResponse deleteUserSource(String id, String sourceId) {
         
-        String path = "/2/region";
+        String path = "/2/users/{id}/sources/{source_id}";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+        
+        path = path.replace("{source_id}", XClient.encodePathSegment(sourceId));
+        
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -2331,6 +1431,48 @@ public final class BroadcastsClient {
 
         
         return client.sendJson(
+                "DELETE",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.DeleteUserSourceResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.ListLiveCategoriesResponse listLiveCategories() {
+        
+        String path = "/2/broadcasts/categories";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
                 "GET",
                 path,
                 queryParams,
@@ -2338,7 +1480,7 @@ public final class BroadcastsClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetRegionResponse.class);
+                Schemas.ListLiveCategoriesResponse.class);
         
     }
 
@@ -2502,6 +1644,152 @@ public final class BroadcastsClient {
 
 
     
+
+    public Schemas.RemoveChatModeratorResponse removeChatModerator(String userId) {
+        
+        String path = "/2/broadcasts/chat/moderators/{user_id}";
+        
+        
+        path = path.replace("{user_id}", XClient.encodePathSegment(userId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "DELETE",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.RemoveChatModeratorResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.GetUserBroadcastResponse getUserBroadcast(String id, String broadcastId) {
+        
+        String path = "/2/users/{id}/broadcasts/{broadcast_id}";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+        
+        path = path.replace("{broadcast_id}", XClient.encodePathSegment(broadcastId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetUserBroadcastResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.DeleteUserBroadcastResponse deleteUserBroadcast(String id, String broadcastId) {
+        
+        String path = "/2/users/{id}/broadcasts/{broadcast_id}";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+        
+        path = path.replace("{broadcast_id}", XClient.encodePathSegment(broadcastId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "DELETE",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.DeleteUserBroadcastResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
     public Schemas.ListScheduledBroadcastsResponse listScheduled() {
         return listScheduled(new ListScheduledOptions());
     }
@@ -2636,14 +1924,108 @@ public final class BroadcastsClient {
 
 
     
+    public Schemas.GetChatMutedUsersResponse getChatMutedUsers() {
+        return getChatMutedUsers(new GetChatMutedUsersOptions());
+    }
+    
 
-    public Schemas.MuteBroadcastChatUserResponse muteBroadcastChatUser(String id, Schemas.MuteBroadcastChatUserRequest body) {
+    public Schemas.GetChatMutedUsersResponse getChatMutedUsers(GetChatMutedUsersOptions options) {
         
-        String path = "/2/broadcasts/{id}/chat/mutes";
+        GetChatMutedUsersOptions opts = options != null ? options : new GetChatMutedUsersOptions();
+        
+        String path = "/2/broadcasts/chat/mutes";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
         
         
-        path = path.replace("{id}", XClient.encodePathSegment(id));
         
+        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "broadcast_chat_mute.fields", opts.getBroadcastChatMuteFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetChatMutedUsersResponse.class);
+        
+    }
+
+    
+    
+    
+    
+    
+
+    public Paginator<Schemas.GetChatMutedUsersResponse> getChatMutedUsersPages() {
+        return getChatMutedUsersPages(new GetChatMutedUsersOptions());
+    }
+
+    public Paginator<Schemas.GetChatMutedUsersResponse> getChatMutedUsersPages(GetChatMutedUsersOptions options) {
+        GetChatMutedUsersOptions baseOpts = options != null ? options.copy() : new GetChatMutedUsersOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    GetChatMutedUsersOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return getChatMutedUsers(pageOpts);
+                },
+                initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.MuteChatUserResponse muteChatUser(Schemas.MuteChatUserRequest body) {
+        
+        String path = "/2/broadcasts/chat/mutes";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -2666,7 +2048,153 @@ public final class BroadcastsClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.MuteBroadcastChatUserResponse.class);
+                Schemas.MuteChatUserResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.UnmuteChatUserResponse unmuteChatUser(String userId) {
+        return unmuteChatUser(userId, new UnmuteChatUserOptions());
+    }
+    
+
+    public Schemas.UnmuteChatUserResponse unmuteChatUser(String userId, UnmuteChatUserOptions options) {
+        
+        UnmuteChatUserOptions opts = options != null ? options : new UnmuteChatUserOptions();
+        
+        String path = "/2/broadcasts/chat/mutes/{user_id}";
+        
+        
+        path = path.replace("{user_id}", XClient.encodePathSegment(userId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "broadcast_id", opts.getBroadcastId());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "DELETE",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.UnmuteChatUserResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.GoLiveScheduledBroadcastResponse goLiveScheduledBroadcast(String id) {
+        
+        String path = "/2/broadcasts/scheduled/{id}/live";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GoLiveScheduledBroadcastResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.GetRegionResponse getRegion() {
+        
+        String path = "/2/region";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetRegionResponse.class);
         
     }
 
@@ -2867,17 +2395,297 @@ public final class BroadcastsClient {
 
     
 
-    public Schemas.GetUserSourceResponse getUserSource(String id, String sourceId) {
+    public Schemas.MuteBroadcastChatUserResponse muteBroadcastChatUser(String id, Schemas.MuteBroadcastChatUserRequest body) {
         
-        String path = "/2/users/{id}/sources/{source_id}";
+        String path = "/2/broadcasts/{id}/chat/mutes";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
         
         
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
         
-        path = path.replace("{source_id}", XClient.encodePathSegment(sourceId));
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
         
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.MuteBroadcastChatUserResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetChatModeratorsResponse getChatModerators() {
+        return getChatModerators(new GetChatModeratorsOptions());
+    }
+    
+
+    public Schemas.GetChatModeratorsResponse getChatModerators(GetChatModeratorsOptions options) {
+        
+        GetChatModeratorsOptions opts = options != null ? options : new GetChatModeratorsOptions();
+        
+        String path = "/2/broadcasts/chat/moderators";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "post.fields", opts.getPostFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetChatModeratorsResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.AddChatModeratorResponse addChatModerator(Schemas.AddChatModeratorRequest body) {
+        
+        String path = "/2/broadcasts/chat/moderators";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.AddChatModeratorResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.ListBroadcastsResponse list() {
+        return list(new ListOptions());
+    }
+    
+
+    public Schemas.ListBroadcastsResponse list(ListOptions options) {
+        
+        ListOptions opts = options != null ? options : new ListOptions();
+        
+        String path = "/2/broadcasts";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "ids", opts.getIds());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "broadcast.fields", opts.getBroadcastFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.ListBroadcastsResponse.class);
+        
+    }
+
+    
+    
+    
+    
+    
+
+    public Paginator<Schemas.ListBroadcastsResponse> listPages() {
+        return listPages(new ListOptions());
+    }
+
+    public Paginator<Schemas.ListBroadcastsResponse> listPages(ListOptions options) {
+        ListOptions baseOpts = options != null ? options.copy() : new ListOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    ListOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return list(pageOpts);
+                },
+                initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.CreateBroadcastResponse createBroadcast(Schemas.CreateBroadcastRequest body) {
+        
+        String path = "/2/broadcasts";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.CreateBroadcastResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.ListSourcesResponse listSources() {
+        
+        String path = "/2/sources";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -2900,7 +2708,7 @@ public final class BroadcastsClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetUserSourceResponse.class);
+                Schemas.ListSourcesResponse.class);
         
     }
 
@@ -2917,17 +2725,9 @@ public final class BroadcastsClient {
 
     
 
-    public Schemas.UpdateUserSourceResponse updateUserSource(String id, String sourceId, Schemas.UpdateUserSourceRequest body) {
+    public Schemas.CreateSourceResponse createSource(Schemas.CreateSourceRequest body) {
         
-        String path = "/2/users/{id}/sources/{source_id}";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-        
-        path = path.replace("{source_id}", XClient.encodePathSegment(sourceId));
-        
+        String path = "/2/sources";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -2943,14 +2743,14 @@ public final class BroadcastsClient {
 
         
         return client.sendJson(
-                "PUT",
+                "POST",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.UpdateUserSourceResponse.class);
+                Schemas.CreateSourceResponse.class);
         
     }
 
@@ -2967,16 +2767,16 @@ public final class BroadcastsClient {
 
     
 
-    public Schemas.DeleteUserSourceResponse deleteUserSource(String id, String sourceId) {
+    public Schemas.DeleteBroadcastChatMessageResponse deleteBroadcastChatMessage(String id, String messageId) {
         
-        String path = "/2/users/{id}/sources/{source_id}";
+        String path = "/2/broadcasts/{id}/chat/{message_id}";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
         
         
         
-        path = path.replace("{source_id}", XClient.encodePathSegment(sourceId));
+        path = path.replace("{message_id}", XClient.encodePathSegment(messageId));
         
         
 
@@ -3000,7 +2800,131 @@ public final class BroadcastsClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.DeleteUserSourceResponse.class);
+                Schemas.DeleteBroadcastChatMessageResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.ListUserBroadcastsResponse listUser(String id) {
+        return listUser(id, new ListUserOptions());
+    }
+    
+
+    public Schemas.ListUserBroadcastsResponse listUser(String id, ListUserOptions options) {
+        
+        ListUserOptions opts = options != null ? options : new ListUserOptions();
+        
+        String path = "/2/users/{id}/broadcasts";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.ListUserBroadcastsResponse.class);
+        
+    }
+
+    
+    
+    
+    
+    
+
+    public Paginator<Schemas.ListUserBroadcastsResponse> listUserPages(String id) {
+        return listUserPages(id, new ListUserOptions());
+    }
+
+    public Paginator<Schemas.ListUserBroadcastsResponse> listUserPages(String id, ListUserOptions options) {
+        ListUserOptions baseOpts = options != null ? options.copy() : new ListUserOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    ListUserOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return listUser(id, pageOpts);
+                },
+                initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.CreateUserBroadcastResponse createUserBroadcast(String id, Schemas.CreateUserBroadcastRequest body) {
+        
+        String path = "/2/users/{id}/broadcasts";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.CreateUserBroadcastResponse.class);
         
     }
 
@@ -3166,16 +3090,16 @@ public final class BroadcastsClient {
 
 
     
-    public Schemas.ListUserBroadcastsResponse listUser(String id) {
-        return listUser(id, new ListUserOptions());
+    public Schemas.GetBroadcastResponse getBroadcast(String id) {
+        return getBroadcast(id, new GetBroadcastOptions());
     }
     
 
-    public Schemas.ListUserBroadcastsResponse listUser(String id, ListUserOptions options) {
+    public Schemas.GetBroadcastResponse getBroadcast(String id, GetBroadcastOptions options) {
         
-        ListUserOptions opts = options != null ? options : new ListUserOptions();
+        GetBroadcastOptions opts = options != null ? options : new GetBroadcastOptions();
         
-        String path = "/2/users/{id}/broadcasts";
+        String path = "/2/broadcasts/{id}";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -3186,7 +3110,7 @@ public final class BroadcastsClient {
         
         
         
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        XClient.addQueryParam(queryParams, "broadcast.fields", opts.getBroadcastFields());
         
         
         
@@ -3208,32 +3132,12 @@ public final class BroadcastsClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.ListUserBroadcastsResponse.class);
+                Schemas.GetBroadcastResponse.class);
         
     }
 
     
     
-    
-    
-    
-
-    public Paginator<Schemas.ListUserBroadcastsResponse> listUserPages(String id) {
-        return listUserPages(id, new ListUserOptions());
-    }
-
-    public Paginator<Schemas.ListUserBroadcastsResponse> listUserPages(String id, ListUserOptions options) {
-        ListUserOptions baseOpts = options != null ? options.copy() : new ListUserOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    ListUserOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return listUser(id, pageOpts);
-                },
-                initialToken);
-    }
-    
 
 
 
@@ -3245,9 +3149,9 @@ public final class BroadcastsClient {
 
     
 
-    public Schemas.CreateUserBroadcastResponse createUserBroadcast(String id, Schemas.CreateUserBroadcastRequest body) {
+    public Schemas.UpdateBroadcastResponse updateBroadcast(String id, Schemas.UpdateBroadcastRequest body) {
         
-        String path = "/2/users/{id}/broadcasts";
+        String path = "/2/broadcasts/{id}";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -3267,14 +3171,110 @@ public final class BroadcastsClient {
 
         
         return client.sendJson(
-                "POST",
+                "PUT",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.CreateUserBroadcastResponse.class);
+                Schemas.UpdateBroadcastResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.DeleteBroadcastResponse deleteBroadcast(String id) {
+        
+        String path = "/2/broadcasts/{id}";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "DELETE",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.DeleteBroadcastResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.UnmuteBroadcastChatUserResponse unmuteBroadcastChatUser(String id, String userId) {
+        
+        String path = "/2/broadcasts/{id}/chat/mutes/{user_id}";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+        
+        path = path.replace("{user_id}", XClient.encodePathSegment(userId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "DELETE",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.UnmuteBroadcastChatUserResponse.class);
         
     }
 

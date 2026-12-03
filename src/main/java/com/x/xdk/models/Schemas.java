@@ -28519,7 +28519,7 @@ public final class Schemas {
         /** Re-encrypted group title with new conversation key. */
         @JsonProperty("encrypted_title")
         private String encryptedTitle;
-        /** Message keys re-encrypted with the rotated conversation key. */
+        /** Pin keys re-wrapped with the rotated conversation key. */
         @JsonProperty("rotated_pmk_bundle")
         private List<RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle> rotatedPmkBundle;
 
@@ -28609,7 +28609,13 @@ public final class Schemas {
     public static class RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle {
         private final Map<String, Object> additionalProperties = new LinkedHashMap<>();
 
-        /** Base64-encoded message key, encrypted with the new conversation key. */
+        /** Base64-encoded per-message key of the pinned message's latest edit, wrapped with the rotated conversation key. */
+        @JsonProperty("base64_encoded_encrypted_edit_message_key")
+        private String base64EncodedEncryptedEditMessageKey;
+        /** Base64-encoded per-message key of the pinned message, wrapped with the rotated conversation key. */
+        @JsonProperty("base64_encoded_encrypted_message_key")
+        private String base64EncodedEncryptedMessageKey;
+        /** Base64-encoded legacy pinned-message key, wrapped with the rotated conversation key. */
         @JsonProperty("base64_encoded_encrypted_pmk")
         private String base64EncodedEncryptedPmk;
         /** Sequence ID of the message the key belongs to. */
@@ -28620,6 +28626,14 @@ public final class Schemas {
         private String pmeSequenceId;
 
         public RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle() {}
+
+        public String getBase64EncodedEncryptedEditMessageKey() { return this.base64EncodedEncryptedEditMessageKey; }
+        public void setBase64EncodedEncryptedEditMessageKey(String base64EncodedEncryptedEditMessageKey) { this.base64EncodedEncryptedEditMessageKey = base64EncodedEncryptedEditMessageKey; }
+        public RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle base64EncodedEncryptedEditMessageKey(String base64EncodedEncryptedEditMessageKey) { this.base64EncodedEncryptedEditMessageKey = base64EncodedEncryptedEditMessageKey; return this; }
+
+        public String getBase64EncodedEncryptedMessageKey() { return this.base64EncodedEncryptedMessageKey; }
+        public void setBase64EncodedEncryptedMessageKey(String base64EncodedEncryptedMessageKey) { this.base64EncodedEncryptedMessageKey = base64EncodedEncryptedMessageKey; }
+        public RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle base64EncodedEncryptedMessageKey(String base64EncodedEncryptedMessageKey) { this.base64EncodedEncryptedMessageKey = base64EncodedEncryptedMessageKey; return this; }
 
         public String getBase64EncodedEncryptedPmk() { return this.base64EncodedEncryptedPmk; }
         public void setBase64EncodedEncryptedPmk(String base64EncodedEncryptedPmk) { this.base64EncodedEncryptedPmk = base64EncodedEncryptedPmk; }
@@ -34351,7 +34365,7 @@ public final class Schemas {
         /** The group values this request changes. */
         @JsonProperty("modified_fields")
         private List<String> modifiedFields;
-        /** Message keys re-encrypted with the rotated conversation key. */
+        /** Pin keys re-wrapped with the rotated conversation key. */
         @JsonProperty("rotated_pmk_bundle")
         private List<UpdateChatGroupRotatedPmkBundle> rotatedPmkBundle;
 
@@ -34473,7 +34487,13 @@ public final class Schemas {
     public static class UpdateChatGroupRotatedPmkBundle {
         private final Map<String, Object> additionalProperties = new LinkedHashMap<>();
 
-        /** Base64-encoded message key, encrypted with the new conversation key. */
+        /** Base64-encoded per-message key of the pinned message's latest edit, wrapped with the rotated conversation key. */
+        @JsonProperty("base64_encoded_encrypted_edit_message_key")
+        private String base64EncodedEncryptedEditMessageKey;
+        /** Base64-encoded per-message key of the pinned message, wrapped with the rotated conversation key. */
+        @JsonProperty("base64_encoded_encrypted_message_key")
+        private String base64EncodedEncryptedMessageKey;
+        /** Base64-encoded legacy pinned-message key, wrapped with the rotated conversation key. */
         @JsonProperty("base64_encoded_encrypted_pmk")
         private String base64EncodedEncryptedPmk;
         /** Sequence ID of the message the key belongs to. */
@@ -34484,6 +34504,14 @@ public final class Schemas {
         private String pmeSequenceId;
 
         public UpdateChatGroupRotatedPmkBundle() {}
+
+        public String getBase64EncodedEncryptedEditMessageKey() { return this.base64EncodedEncryptedEditMessageKey; }
+        public void setBase64EncodedEncryptedEditMessageKey(String base64EncodedEncryptedEditMessageKey) { this.base64EncodedEncryptedEditMessageKey = base64EncodedEncryptedEditMessageKey; }
+        public UpdateChatGroupRotatedPmkBundle base64EncodedEncryptedEditMessageKey(String base64EncodedEncryptedEditMessageKey) { this.base64EncodedEncryptedEditMessageKey = base64EncodedEncryptedEditMessageKey; return this; }
+
+        public String getBase64EncodedEncryptedMessageKey() { return this.base64EncodedEncryptedMessageKey; }
+        public void setBase64EncodedEncryptedMessageKey(String base64EncodedEncryptedMessageKey) { this.base64EncodedEncryptedMessageKey = base64EncodedEncryptedMessageKey; }
+        public UpdateChatGroupRotatedPmkBundle base64EncodedEncryptedMessageKey(String base64EncodedEncryptedMessageKey) { this.base64EncodedEncryptedMessageKey = base64EncodedEncryptedMessageKey; return this; }
 
         public String getBase64EncodedEncryptedPmk() { return this.base64EncodedEncryptedPmk; }
         public void setBase64EncodedEncryptedPmk(String base64EncodedEncryptedPmk) { this.base64EncodedEncryptedPmk = base64EncodedEncryptedPmk; }

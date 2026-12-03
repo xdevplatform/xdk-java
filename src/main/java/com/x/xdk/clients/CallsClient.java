@@ -42,6 +42,111 @@ public final class CallsClient {
 
 
 
+    /**
+     * Optional parameters for {@link #getCall}.
+     */
+    public static final class GetCallOptions {
+        
+        
+        private List<String> callFields;
+        
+        
+        
+        private List<String> expansions;
+        
+        
+        
+        private List<String> userFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetCallOptions() {}
+
+        public static GetCallOptions builder() {
+            return new GetCallOptions();
+        }
+
+        
+        
+        
+        
+        public GetCallOptions callFields(List<String> callFields) {
+            this.callFields = callFields;
+            return this;
+        }
+
+        public List<String> getCallFields() {
+            return this.callFields;
+        }
+        
+        
+        
+        
+        
+        public GetCallOptions expansions(List<String> expansions) {
+            this.expansions = expansions;
+            return this;
+        }
+
+        public List<String> getExpansions() {
+            return this.expansions;
+        }
+        
+        
+        
+        
+        
+        public GetCallOptions userFields(List<String> userFields) {
+            this.userFields = userFields;
+            return this;
+        }
+
+        public List<String> getUserFields() {
+            return this.userFields;
+        }
+        
+        
+        
+        
+
+        public GetCallOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetCallOptions copy() {
+            GetCallOptions c = new GetCallOptions();
+            
+            
+            
+            c.callFields = this.callFields;
+            
+            
+            
+            
+            c.expansions = this.expansions;
+            
+            
+            
+            
+            c.userFields = this.userFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
 
 
 
@@ -294,119 +399,6 @@ public final class CallsClient {
 
 
 
-    /**
-     * Optional parameters for {@link #getCall}.
-     */
-    public static final class GetCallOptions {
-        
-        
-        private List<String> callFields;
-        
-        
-        
-        private List<String> expansions;
-        
-        
-        
-        private List<String> userFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetCallOptions() {}
-
-        public static GetCallOptions builder() {
-            return new GetCallOptions();
-        }
-
-        
-        
-        
-        
-        public GetCallOptions callFields(List<String> callFields) {
-            this.callFields = callFields;
-            return this;
-        }
-
-        public List<String> getCallFields() {
-            return this.callFields;
-        }
-        
-        
-        
-        
-        
-        public GetCallOptions expansions(List<String> expansions) {
-            this.expansions = expansions;
-            return this;
-        }
-
-        public List<String> getExpansions() {
-            return this.expansions;
-        }
-        
-        
-        
-        
-        
-        public GetCallOptions userFields(List<String> userFields) {
-            this.userFields = userFields;
-            return this;
-        }
-
-        public List<String> getUserFields() {
-            return this.userFields;
-        }
-        
-        
-        
-        
-
-        public GetCallOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetCallOptions copy() {
-            GetCallOptions c = new GetCallOptions();
-            
-            
-            
-            c.callFields = this.callFields;
-            
-            
-            
-            
-            c.expansions = this.expansions;
-            
-            
-            
-            
-            c.userFields = this.userFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -620,34 +612,70 @@ public final class CallsClient {
 
 
 
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetCallResponse getCall(String id) {
+        return getCall(id, new GetCallOptions());
+    }
     
 
-    public Schemas.CreateCallResponse createCall(Schemas.CreateCallRequest body) {
+    public Schemas.GetCallResponse getCall(String id, GetCallOptions options) {
         
-        String path = "/2/calls";
+        GetCallOptions opts = options != null ? options : new GetCallOptions();
+        
+        String path = "/2/calls/{id}";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
         
+        
+        
+        XClient.addQueryParam(queryParams, "call.fields", opts.getCallFields());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
+        
+        
+        
 
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
         
 
         List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
 
-        Object requestBody = body;
+        Object requestBody = null;
         String contentType = "application/json";
 
         
         return client.sendJson(
-                "POST",
+                "GET",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.CreateCallResponse.class);
+                Schemas.GetCallResponse.class);
         
     }
 
@@ -856,168 +884,6 @@ public final class CallsClient {
 
     
 
-    public Schemas.RespondToScheduledCallResponse respondToScheduledCall(String id, Schemas.RespondToScheduledCallRequest body) {
-        
-        String path = "/2/calls/scheduled/{id}/rsvp";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.RespondToScheduledCallResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetCallResponse getCall(String id) {
-        return getCall(id, new GetCallOptions());
-    }
-    
-
-    public Schemas.GetCallResponse getCall(String id, GetCallOptions options) {
-        
-        GetCallOptions opts = options != null ? options : new GetCallOptions();
-        
-        String path = "/2/calls/{id}";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "call.fields", opts.getCallFields());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "expansions", opts.getExpansions());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "user.fields", opts.getUserFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetCallResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.LeaveCallResponse leaveCall(String id) {
-        
-        String path = "/2/calls/{id}/leave";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.LeaveCallResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
     public Schemas.JoinCallResponse joinCall(String id, Schemas.JoinCallRequest body) {
         
         String path = "/2/calls/{id}/join";
@@ -1048,6 +914,48 @@ public final class CallsClient {
                 contentType,
                 securitySchemes,
                 Schemas.JoinCallResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.CreateCallResponse createCall(Schemas.CreateCallRequest body) {
+        
+        String path = "/2/calls";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.CreateCallResponse.class);
         
     }
 
@@ -1180,6 +1088,98 @@ public final class CallsClient {
                 contentType,
                 securitySchemes,
                 Schemas.ScheduleCallResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.RespondToScheduledCallResponse respondToScheduledCall(String id, Schemas.RespondToScheduledCallRequest body) {
+        
+        String path = "/2/calls/scheduled/{id}/rsvp";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.RespondToScheduledCallResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.LeaveCallResponse leaveCall(String id) {
+        
+        String path = "/2/calls/{id}/leave";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.LeaveCallResponse.class);
         
     }
 

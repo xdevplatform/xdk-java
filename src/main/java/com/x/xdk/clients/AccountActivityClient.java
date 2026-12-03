@@ -72,9 +72,17 @@ public final class AccountActivityClient {
 
     
 
-    public Schemas.GetAccountActivitySubscriptionCountResponse getSubscriptionCount() {
+    public Schemas.DeleteAccountActivitySubscriptionResponse deleteSubscription(String webhookId, String userId) {
         
-        String path = "/2/account_activity/subscriptions/count";
+        String path = "/2/account_activity/webhooks/{webhook_id}/subscriptions/{user_id}/all";
+        
+        
+        path = path.replace("{webhook_id}", XClient.encodePathSegment(webhookId));
+        
+        
+        
+        path = path.replace("{user_id}", XClient.encodePathSegment(userId));
+        
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -90,14 +98,14 @@ public final class AccountActivityClient {
 
         
         return client.sendJson(
-                "GET",
+                "DELETE",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetAccountActivitySubscriptionCountResponse.class);
+                Schemas.DeleteAccountActivitySubscriptionResponse.class);
         
     }
 
@@ -206,17 +214,9 @@ public final class AccountActivityClient {
 
     
 
-    public Schemas.DeleteAccountActivitySubscriptionResponse deleteSubscription(String webhookId, String userId) {
+    public Schemas.GetAccountActivitySubscriptionCountResponse getSubscriptionCount() {
         
-        String path = "/2/account_activity/webhooks/{webhook_id}/subscriptions/{user_id}/all";
-        
-        
-        path = path.replace("{webhook_id}", XClient.encodePathSegment(webhookId));
-        
-        
-        
-        path = path.replace("{user_id}", XClient.encodePathSegment(userId));
-        
+        String path = "/2/account_activity/subscriptions/count";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -232,14 +232,14 @@ public final class AccountActivityClient {
 
         
         return client.sendJson(
-                "DELETE",
+                "GET",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.DeleteAccountActivitySubscriptionResponse.class);
+                Schemas.GetAccountActivitySubscriptionCountResponse.class);
         
     }
 

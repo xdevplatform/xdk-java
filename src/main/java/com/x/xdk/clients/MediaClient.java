@@ -42,115 +42,10 @@ public final class MediaClient {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     /**
-     * Optional parameters for {@link #getLibraryCategories}.
+     * Optional parameters for {@link #getByKey}.
      */
-    public static final class GetLibraryCategoriesOptions {
-        
-        
-        private String lang;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetLibraryCategoriesOptions() {}
-
-        public static GetLibraryCategoriesOptions builder() {
-            return new GetLibraryCategoriesOptions();
-        }
-
-        
-        
-        
-        
-        public GetLibraryCategoriesOptions lang(String lang) {
-            this.lang = lang;
-            return this;
-        }
-
-        public String getLang() {
-            return this.lang;
-        }
-        
-        
-        
-        
-
-        public GetLibraryCategoriesOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetLibraryCategoriesOptions copy() {
-            GetLibraryCategoriesOptions c = new GetLibraryCategoriesOptions();
-            
-            
-            
-            c.lang = this.lang;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #getByKeys}.
-     */
-    public static final class GetByKeysOptions {
+    public static final class GetByKeyOptions {
         
         
         private List<String> mediaFields;
@@ -160,17 +55,17 @@ public final class MediaClient {
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public GetByKeysOptions() {}
+        public GetByKeyOptions() {}
 
-        public static GetByKeysOptions builder() {
-            return new GetByKeysOptions();
+        public static GetByKeyOptions builder() {
+            return new GetByKeyOptions();
         }
 
         
         
         
         
-        public GetByKeysOptions mediaFields(List<String> mediaFields) {
+        public GetByKeyOptions mediaFields(List<String> mediaFields) {
             this.mediaFields = mediaFields;
             return this;
         }
@@ -183,7 +78,7 @@ public final class MediaClient {
         
         
 
-        public GetByKeysOptions header(String name, String value) {
+        public GetByKeyOptions header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -192,8 +87,8 @@ public final class MediaClient {
             return this.headers;
         }
 
-        public GetByKeysOptions copy() {
-            GetByKeysOptions c = new GetByKeysOptions();
+        public GetByKeyOptions copy() {
+            GetByKeyOptions c = new GetByKeyOptions();
             
             
             
@@ -206,6 +101,38 @@ public final class MediaClient {
             return c;
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -271,14 +198,6 @@ public final class MediaClient {
             return c;
         }
     }
-
-
-
-
-
-
-
-
 
 
 
@@ -377,42 +296,42 @@ public final class MediaClient {
 
 
     /**
-     * Optional parameters for {@link #getByKey}.
+     * Optional parameters for {@link #getLibraryCategories}.
      */
-    public static final class GetByKeyOptions {
+    public static final class GetLibraryCategoriesOptions {
         
         
-        private List<String> mediaFields;
+        private String lang;
         
         
         
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public GetByKeyOptions() {}
+        public GetLibraryCategoriesOptions() {}
 
-        public static GetByKeyOptions builder() {
-            return new GetByKeyOptions();
+        public static GetLibraryCategoriesOptions builder() {
+            return new GetLibraryCategoriesOptions();
         }
 
         
         
         
         
-        public GetByKeyOptions mediaFields(List<String> mediaFields) {
-            this.mediaFields = mediaFields;
+        public GetLibraryCategoriesOptions lang(String lang) {
+            this.lang = lang;
             return this;
         }
 
-        public List<String> getMediaFields() {
-            return this.mediaFields;
+        public String getLang() {
+            return this.lang;
         }
         
         
         
         
 
-        public GetByKeyOptions header(String name, String value) {
+        public GetLibraryCategoriesOptions header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -421,12 +340,12 @@ public final class MediaClient {
             return this.headers;
         }
 
-        public GetByKeyOptions copy() {
-            GetByKeyOptions c = new GetByKeyOptions();
+        public GetLibraryCategoriesOptions copy() {
+            GetLibraryCategoriesOptions c = new GetLibraryCategoriesOptions();
             
             
             
-            c.mediaFields = this.mediaFields;
+            c.lang = this.lang;
             
             
             
@@ -453,112 +372,117 @@ public final class MediaClient {
 
 
 
-    
 
-    public Schemas.InitializeMediaUploadResponse initializeUpload(Schemas.InitializeMediaUploadRequest body) {
+
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #getByKeys}.
+     */
+    public static final class GetByKeysOptions {
         
-        String path = "/2/media/upload/initialize";
+        
+        private List<String> mediaFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetByKeysOptions() {}
+
+        public static GetByKeysOptions builder() {
+            return new GetByKeysOptions();
+        }
+
+        
+        
+        
+        
+        public GetByKeysOptions mediaFields(List<String> mediaFields) {
+            this.mediaFields = mediaFields;
+            return this;
+        }
+
+        public List<String> getMediaFields() {
+            return this.mediaFields;
+        }
+        
+        
+        
         
 
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
+        public GetByKeysOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
 
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
 
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.InitializeMediaUploadResponse.class);
-        
+        public GetByKeysOptions copy() {
+            GetByKeysOptions c = new GetByKeysOptions();
+            
+            
+            
+            c.mediaFields = this.mediaFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
     
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.AppendMediaUploadResponse appendUpload(String id, Schemas.AppendMediaUploadRequest body) {
-        
-        String path = "/2/media/upload/{id}/append";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.AppendMediaUploadResponse.class);
-        
+    public Schemas.GetMediaByMediaKeyResponse getByKey(String mediaKey) {
+        return getByKey(mediaKey, new GetByKeyOptions());
     }
-
-    
     
 
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.GetAmplifyProgramPostsResponse getAmplifyProgramPosts(String programId) {
+    public Schemas.GetMediaByMediaKeyResponse getByKey(String mediaKey, GetByKeyOptions options) {
         
-        String path = "/2/media/amplify/programs/{program_id}/posts";
+        GetByKeyOptions opts = options != null ? options : new GetByKeyOptions();
+        
+        String path = "/2/media/{media_key}";
         
         
-        path = path.replace("{program_id}", XClient.encodePathSegment(programId));
+        path = path.replace("{media_key}", XClient.encodePathSegment(mediaKey));
         
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
         
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+        
+        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
+        
+        
         
 
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
 
         Object requestBody = null;
         String contentType = "application/json";
@@ -572,7 +496,7 @@ public final class MediaClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetAmplifyProgramPostsResponse.class);
+                Schemas.GetMediaByMediaKeyResponse.class);
         
     }
 
@@ -673,104 +597,12 @@ public final class MediaClient {
 
     
 
-    public Schemas.UpdateMediaInLibraryResponse updateInLibrary(String mediaKey, Schemas.UpdateMediaInLibraryRequest body) {
+    public Schemas.FinalizeMediaUploadResponse finalizeUpload(String id) {
         
-        String path = "/2/media/library/{media_key}";
-        
-        
-        path = path.replace("{media_key}", XClient.encodePathSegment(mediaKey));
+        String path = "/2/media/upload/{id}/finalize";
         
         
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "PUT",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.UpdateMediaInLibraryResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.RemoveMediaFromLibraryResponse removeFromLibrary(String mediaKey, Schemas.RemoveMediaFromLibraryRequest body) {
-        
-        String path = "/2/media/library/{media_key}";
-        
-        
-        path = path.replace("{media_key}", XClient.encodePathSegment(mediaKey));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "DELETE",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.RemoveMediaFromLibraryResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.GetAmplifyProgramResponse getAmplifyProgram(String programId) {
-        
-        String path = "/2/media/amplify/programs/{program_id}";
-        
-        
-        path = path.replace("{program_id}", XClient.encodePathSegment(programId));
+        path = path.replace("{id}", XClient.encodePathSegment(id));
         
         
 
@@ -787,68 +619,14 @@ public final class MediaClient {
 
         
         return client.sendJson(
-                "GET",
+                "POST",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetAmplifyProgramResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetMediaLibraryCategoriesResponse getLibraryCategories() {
-        return getLibraryCategories(new GetLibraryCategoriesOptions());
-    }
-    
-
-    public Schemas.GetMediaLibraryCategoriesResponse getLibraryCategories(GetLibraryCategoriesOptions options) {
-        
-        GetLibraryCategoriesOptions opts = options != null ? options : new GetLibraryCategoriesOptions();
-        
-        String path = "/2/media/library/categories";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "lang", opts.getLang());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetMediaLibraryCategoriesResponse.class);
+                Schemas.FinalizeMediaUploadResponse.class);
         
     }
 
@@ -865,9 +643,9 @@ public final class MediaClient {
 
     
 
-    public Schemas.AddMediaToLibraryResponse addToLibrary(Schemas.AddMediaToLibraryRequest body) {
+    public Schemas.InitializeMediaUploadResponse initializeUpload(Schemas.InitializeMediaUploadRequest body) {
         
-        String path = "/2/media/library";
+        String path = "/2/media/upload/initialize";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -890,7 +668,49 @@ public final class MediaClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.AddMediaToLibraryResponse.class);
+                Schemas.InitializeMediaUploadResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.AddPostToAmplifyProgramsResponse addPostToAmplifyPrograms(Schemas.AddPostToAmplifyProgramsRequest body) {
+        
+        String path = "/2/media/amplify/posts";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.AddPostToAmplifyProgramsResponse.class);
         
     }
 
@@ -948,37 +768,19 @@ public final class MediaClient {
 
 
     
-    public Schemas.GetMediaByMediaKeysResponse getByKeys(List<String> mediaKeys) {
-        return getByKeys(mediaKeys, new GetByKeysOptions());
-    }
-    
 
-    public Schemas.GetMediaByMediaKeysResponse getByKeys(List<String> mediaKeys, GetByKeysOptions options) {
+    public Schemas.GetAmplifyProgramsResponse getAmplifyPrograms() {
         
-        GetByKeysOptions opts = options != null ? options : new GetByKeysOptions();
-        
-        String path = "/2/media";
+        String path = "/2/media/amplify/programs";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
         
-        
-        
-        XClient.addQueryParam(queryParams, "media_keys", mediaKeys);
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "media.fields", opts.getMediaFields());
-        
-        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
         
 
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
 
         Object requestBody = null;
         String contentType = "application/json";
@@ -992,7 +794,53 @@ public final class MediaClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetMediaByMediaKeysResponse.class);
+                Schemas.GetAmplifyProgramsResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.GetAmplifyProgramPostsResponse getAmplifyProgramPosts(String programId) {
+        
+        String path = "/2/media/amplify/programs/{program_id}/posts";
+        
+        
+        path = path.replace("{program_id}", XClient.encodePathSegment(programId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetAmplifyProgramPostsResponse.class);
         
     }
 
@@ -1110,90 +958,6 @@ public final class MediaClient {
 
 
     
-
-    public Schemas.AddPostToAmplifyProgramsResponse addPostToAmplifyPrograms(Schemas.AddPostToAmplifyProgramsRequest body) {
-        
-        String path = "/2/media/amplify/posts";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.AddPostToAmplifyProgramsResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.GetAmplifyProgramsResponse getAmplifyPrograms() {
-        
-        String path = "/2/media/amplify/programs";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetAmplifyProgramsResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
     public Schemas.GetMediaAnalyticsResponse getAnalytics(List<String> mediaKeys, String startTime, String endTime) {
         return getAnalytics(mediaKeys, startTime, endTime, new GetAnalyticsOptions());
     }
@@ -1272,16 +1036,156 @@ public final class MediaClient {
 
 
     
-    public Schemas.GetMediaByMediaKeyResponse getByKey(String mediaKey) {
-        return getByKey(mediaKey, new GetByKeyOptions());
+    public Schemas.GetMediaLibraryCategoriesResponse getLibraryCategories() {
+        return getLibraryCategories(new GetLibraryCategoriesOptions());
     }
     
 
-    public Schemas.GetMediaByMediaKeyResponse getByKey(String mediaKey, GetByKeyOptions options) {
+    public Schemas.GetMediaLibraryCategoriesResponse getLibraryCategories(GetLibraryCategoriesOptions options) {
         
-        GetByKeyOptions opts = options != null ? options : new GetByKeyOptions();
+        GetLibraryCategoriesOptions opts = options != null ? options : new GetLibraryCategoriesOptions();
         
-        String path = "/2/media/{media_key}";
+        String path = "/2/media/library/categories";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "lang", opts.getLang());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetMediaLibraryCategoriesResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.GetAmplifyProgramResponse getAmplifyProgram(String programId) {
+        
+        String path = "/2/media/amplify/programs/{program_id}";
+        
+        
+        path = path.replace("{program_id}", XClient.encodePathSegment(programId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetAmplifyProgramResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.AppendMediaUploadResponse appendUpload(String id, Schemas.AppendMediaUploadRequest body) {
+        
+        String path = "/2/media/upload/{id}/append";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.AppendMediaUploadResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.UpdateMediaInLibraryResponse updateInLibrary(String mediaKey, Schemas.UpdateMediaInLibraryRequest body) {
+        
+        String path = "/2/media/library/{media_key}";
         
         
         path = path.replace("{media_key}", XClient.encodePathSegment(mediaKey));
@@ -1289,6 +1193,148 @@ public final class MediaClient {
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "PUT",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.UpdateMediaInLibraryResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.RemoveMediaFromLibraryResponse removeFromLibrary(String mediaKey, Schemas.RemoveMediaFromLibraryRequest body) {
+        
+        String path = "/2/media/library/{media_key}";
+        
+        
+        path = path.replace("{media_key}", XClient.encodePathSegment(mediaKey));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "DELETE",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.RemoveMediaFromLibraryResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.AddMediaToLibraryResponse addToLibrary(Schemas.AddMediaToLibraryRequest body) {
+        
+        String path = "/2/media/library";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.AddMediaToLibraryResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetMediaByMediaKeysResponse getByKeys(List<String> mediaKeys) {
+        return getByKeys(mediaKeys, new GetByKeysOptions());
+    }
+    
+
+    public Schemas.GetMediaByMediaKeysResponse getByKeys(List<String> mediaKeys, GetByKeysOptions options) {
+        
+        GetByKeysOptions opts = options != null ? options : new GetByKeysOptions();
+        
+        String path = "/2/media";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "media_keys", mediaKeys);
+        
+        
         
         
         
@@ -1314,53 +1360,7 @@ public final class MediaClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetMediaByMediaKeyResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.FinalizeMediaUploadResponse finalizeUpload(String id) {
-        
-        String path = "/2/media/upload/{id}/finalize";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.FinalizeMediaUploadResponse.class);
+                Schemas.GetMediaByMediaKeysResponse.class);
         
     }
 

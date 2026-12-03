@@ -29,77 +29,13 @@ public class BroadcastsStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
-                declared.contains("getSourceStreamKey"),
-                "Expected method getSourceStreamKey on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("getChatMutedUsers"),
-                "Expected method getChatMutedUsers on BroadcastsClient");
-        
-        assertTrue(
-                declared.contains("getChatMutedUsersPages"),
-                "Expected pagination helper getChatMutedUsersPages on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("muteChatUser"),
-                "Expected method muteChatUser on BroadcastsClient");
-        
-        
-        assertTrue(
                 declared.contains("updateUserBroadcastState"),
                 "Expected method updateUserBroadcastState on BroadcastsClient");
         
         
         assertTrue(
-                declared.contains("getBroadcast"),
-                "Expected method getBroadcast on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("updateBroadcast"),
-                "Expected method updateBroadcast on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("deleteBroadcast"),
-                "Expected method deleteBroadcast on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("removeChatModerator"),
-                "Expected method removeChatModerator on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("listSources"),
-                "Expected method listSources on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("createSource"),
-                "Expected method createSource on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("listLiveCategories"),
-                "Expected method listLiveCategories on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("unmuteBroadcastChatUser"),
-                "Expected method unmuteBroadcastChatUser on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("getChatModerators"),
-                "Expected method getChatModerators on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("addChatModerator"),
-                "Expected method addChatModerator on BroadcastsClient");
+                declared.contains("getSourceStreamKey"),
+                "Expected method getSourceStreamKey on BroadcastsClient");
         
         
         assertTrue(
@@ -113,47 +49,23 @@ public class BroadcastsStructureTest {
         
         
         assertTrue(
-                declared.contains("deleteBroadcastChatMessage"),
-                "Expected method deleteBroadcastChatMessage on BroadcastsClient");
+                declared.contains("getUserSource"),
+                "Expected method getUserSource on BroadcastsClient");
         
         
         assertTrue(
-                declared.contains("goLiveScheduledBroadcast"),
-                "Expected method goLiveScheduledBroadcast on BroadcastsClient");
+                declared.contains("updateUserSource"),
+                "Expected method updateUserSource on BroadcastsClient");
         
         
         assertTrue(
-                declared.contains("unmuteChatUser"),
-                "Expected method unmuteChatUser on BroadcastsClient");
+                declared.contains("deleteUserSource"),
+                "Expected method deleteUserSource on BroadcastsClient");
         
         
         assertTrue(
-                declared.contains("getUserBroadcast"),
-                "Expected method getUserBroadcast on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("deleteUserBroadcast"),
-                "Expected method deleteUserBroadcast on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("list"),
-                "Expected method list on BroadcastsClient");
-        
-        assertTrue(
-                declared.contains("listPages"),
-                "Expected pagination helper listPages on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("createBroadcast"),
-                "Expected method createBroadcast on BroadcastsClient");
-        
-        
-        assertTrue(
-                declared.contains("getRegion"),
-                "Expected method getRegion on BroadcastsClient");
+                declared.contains("listLiveCategories"),
+                "Expected method listLiveCategories on BroadcastsClient");
         
         
         assertTrue(
@@ -171,6 +83,21 @@ public class BroadcastsStructureTest {
         
         
         assertTrue(
+                declared.contains("removeChatModerator"),
+                "Expected method removeChatModerator on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("getUserBroadcast"),
+                "Expected method getUserBroadcast on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("deleteUserBroadcast"),
+                "Expected method deleteUserBroadcast on BroadcastsClient");
+        
+        
+        assertTrue(
                 declared.contains("listScheduled"),
                 "Expected method listScheduled on BroadcastsClient");
         
@@ -185,8 +112,32 @@ public class BroadcastsStructureTest {
         
         
         assertTrue(
-                declared.contains("muteBroadcastChatUser"),
-                "Expected method muteBroadcastChatUser on BroadcastsClient");
+                declared.contains("getChatMutedUsers"),
+                "Expected method getChatMutedUsers on BroadcastsClient");
+        
+        assertTrue(
+                declared.contains("getChatMutedUsersPages"),
+                "Expected pagination helper getChatMutedUsersPages on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("muteChatUser"),
+                "Expected method muteChatUser on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("unmuteChatUser"),
+                "Expected method unmuteChatUser on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("goLiveScheduledBroadcast"),
+                "Expected method goLiveScheduledBroadcast on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("getRegion"),
+                "Expected method getRegion on BroadcastsClient");
         
         
         assertTrue(
@@ -210,18 +161,57 @@ public class BroadcastsStructureTest {
         
         
         assertTrue(
-                declared.contains("getUserSource"),
-                "Expected method getUserSource on BroadcastsClient");
+                declared.contains("muteBroadcastChatUser"),
+                "Expected method muteBroadcastChatUser on BroadcastsClient");
         
         
         assertTrue(
-                declared.contains("updateUserSource"),
-                "Expected method updateUserSource on BroadcastsClient");
+                declared.contains("getChatModerators"),
+                "Expected method getChatModerators on BroadcastsClient");
         
         
         assertTrue(
-                declared.contains("deleteUserSource"),
-                "Expected method deleteUserSource on BroadcastsClient");
+                declared.contains("addChatModerator"),
+                "Expected method addChatModerator on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("list"),
+                "Expected method list on BroadcastsClient");
+        
+        assertTrue(
+                declared.contains("listPages"),
+                "Expected pagination helper listPages on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("createBroadcast"),
+                "Expected method createBroadcast on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("listSources"),
+                "Expected method listSources on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("createSource"),
+                "Expected method createSource on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("deleteBroadcastChatMessage"),
+                "Expected method deleteBroadcastChatMessage on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("listUser"),
+                "Expected method listUser on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("createUserBroadcast"),
+                "Expected method createUserBroadcast on BroadcastsClient");
         
         
         assertTrue(
@@ -240,13 +230,23 @@ public class BroadcastsStructureTest {
         
         
         assertTrue(
-                declared.contains("listUser"),
-                "Expected method listUser on BroadcastsClient");
+                declared.contains("getBroadcast"),
+                "Expected method getBroadcast on BroadcastsClient");
         
         
         assertTrue(
-                declared.contains("createUserBroadcast"),
-                "Expected method createUserBroadcast on BroadcastsClient");
+                declared.contains("updateBroadcast"),
+                "Expected method updateBroadcast on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("deleteBroadcast"),
+                "Expected method deleteBroadcast on BroadcastsClient");
+        
+        
+        assertTrue(
+                declared.contains("unmuteBroadcastChatUser"),
+                "Expected method unmuteBroadcastChatUser on BroadcastsClient");
         
         
     }

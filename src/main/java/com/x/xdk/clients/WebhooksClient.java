@@ -46,6 +46,26 @@ public final class WebhooksClient {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     /**
      * Optional parameters for {@link #get}.
      */
@@ -123,26 +143,6 @@ public final class WebhooksClient {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     
 
     public Schemas.CreateWebhookReplayJobResponse createWebhookReplayJob(Schemas.CreateWebhookReplayJobRequest body) {
@@ -186,31 +186,111 @@ public final class WebhooksClient {
 
 
     
-    public Schemas.GetWebhooksResponse get() {
-        return get(new GetOptions());
-    }
-    
 
-    public Schemas.GetWebhooksResponse get(GetOptions options) {
+    public Schemas.ValidateWebhooksResponse validate(String webhookId) {
         
-        GetOptions opts = options != null ? options : new GetOptions();
+        String path = "/2/webhooks/{webhook_id}";
         
-        String path = "/2/webhooks";
+        
+        path = path.replace("{webhook_id}", XClient.encodePathSegment(webhookId));
+        
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
         
-        
-        
-        XClient.addQueryParam(queryParams, "webhook_config.fields", opts.getWebhookConfigFields());
-        
-        
-        
 
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
         
 
         List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "PUT",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.ValidateWebhooksResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.DeleteWebhooksResponse delete(String webhookId) {
+        
+        String path = "/2/webhooks/{webhook_id}";
+        
+        
+        path = path.replace("{webhook_id}", XClient.encodePathSegment(webhookId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "DELETE",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.DeleteWebhooksResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.GetWebhooksStreamLinksResponse getStreamLinks() {
+        
+        String path = "/2/tweets/search/webhooks";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("BearerToken");
 
         Object requestBody = null;
         String contentType = "application/json";
@@ -224,49 +304,7 @@ public final class WebhooksClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetWebhooksResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.CreateWebhooksResponse create(Schemas.CreateWebhooksRequest body) {
-        
-        String path = "/2/webhooks";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.CreateWebhooksResponse.class);
+                Schemas.GetWebhooksStreamLinksResponse.class);
         
     }
 
@@ -374,19 +412,31 @@ public final class WebhooksClient {
 
 
     
+    public Schemas.GetWebhooksResponse get() {
+        return get(new GetOptions());
+    }
+    
 
-    public Schemas.GetWebhooksStreamLinksResponse getStreamLinks() {
+    public Schemas.GetWebhooksResponse get(GetOptions options) {
         
-        String path = "/2/tweets/search/webhooks";
+        GetOptions opts = options != null ? options : new GetOptions();
+        
+        String path = "/2/webhooks";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
         
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+        
+        XClient.addQueryParam(queryParams, "webhook_config.fields", opts.getWebhookConfigFields());
+        
+        
         
 
-        List<String> securitySchemes = Arrays.asList("BearerToken");
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
 
         Object requestBody = null;
         String contentType = "application/json";
@@ -400,7 +450,7 @@ public final class WebhooksClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetWebhooksStreamLinksResponse.class);
+                Schemas.GetWebhooksResponse.class);
         
     }
 
@@ -417,13 +467,9 @@ public final class WebhooksClient {
 
     
 
-    public Schemas.ValidateWebhooksResponse validate(String webhookId) {
+    public Schemas.CreateWebhooksResponse create(Schemas.CreateWebhooksRequest body) {
         
-        String path = "/2/webhooks/{webhook_id}";
-        
-        
-        path = path.replace("{webhook_id}", XClient.encodePathSegment(webhookId));
-        
+        String path = "/2/webhooks";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -434,65 +480,19 @@ public final class WebhooksClient {
 
         List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
 
-        Object requestBody = null;
+        Object requestBody = body;
         String contentType = "application/json";
 
         
         return client.sendJson(
-                "PUT",
+                "POST",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.ValidateWebhooksResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.DeleteWebhooksResponse delete(String webhookId) {
-        
-        String path = "/2/webhooks/{webhook_id}";
-        
-        
-        path = path.replace("{webhook_id}", XClient.encodePathSegment(webhookId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken", "BearerToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "DELETE",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.DeleteWebhooksResponse.class);
+                Schemas.CreateWebhooksResponse.class);
         
     }
 

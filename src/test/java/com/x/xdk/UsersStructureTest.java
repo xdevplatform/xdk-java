@@ -29,128 +29,6 @@ public class UsersStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
-                declared.contains("getRepostsOfMe"),
-                "Expected method getRepostsOfMe on UsersClient");
-        
-        assertTrue(
-                declared.contains("getRepostsOfMePages"),
-                "Expected pagination helper getRepostsOfMePages on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("getBookmarkFolders"),
-                "Expected method getBookmarkFolders on UsersClient");
-        
-        assertTrue(
-                declared.contains("getBookmarkFoldersPages"),
-                "Expected pagination helper getBookmarkFoldersPages on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("createBookmarkFolder"),
-                "Expected method createBookmarkFolder on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("getBookmarksByFolderId"),
-                "Expected method getBookmarksByFolderId on UsersClient");
-        
-        assertTrue(
-                declared.contains("getBookmarksByFolderIdPages"),
-                "Expected pagination helper getBookmarksByFolderIdPages on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("idUnblock"),
-                "Expected method idUnblock on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("getPosts"),
-                "Expected method getPosts on UsersClient");
-        
-        assertTrue(
-                declared.contains("getPostsPages"),
-                "Expected pagination helper getPostsPages on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("getById"),
-                "Expected method getById on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("deleteBookmark"),
-                "Expected method deleteBookmark on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("likePost"),
-                "Expected method likePost on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("unrepostPost"),
-                "Expected method unrepostPost on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("getLikedPosts"),
-                "Expected method getLikedPosts on UsersClient");
-        
-        assertTrue(
-                declared.contains("getLikedPostsPages"),
-                "Expected pagination helper getLikedPostsPages on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("getFollowers"),
-                "Expected method getFollowers on UsersClient");
-        
-        assertTrue(
-                declared.contains("getFollowersPages"),
-                "Expected pagination helper getFollowersPages on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("getMeFollowing"),
-                "Expected method getMeFollowing on UsersClient");
-        
-        assertTrue(
-                declared.contains("getMeFollowingPages"),
-                "Expected pagination helper getMeFollowingPages on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("getListMemberships"),
-                "Expected method getListMemberships on UsersClient");
-        
-        assertTrue(
-                declared.contains("getListMembershipsPages"),
-                "Expected pagination helper getListMembershipsPages on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("unpinList"),
-                "Expected method unpinList on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("unfollowList"),
-                "Expected method unfollowList on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("getPinnedLists"),
-                "Expected method getPinnedLists on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("pinList"),
-                "Expected method pinList on UsersClient");
-        
-        
-        assertTrue(
                 declared.contains("getBlocking"),
                 "Expected method getBlocking on UsersClient");
         
@@ -165,12 +43,8 @@ public class UsersStructureTest {
         
         
         assertTrue(
-                declared.contains("getTimeline"),
-                "Expected method getTimeline on UsersClient");
-        
-        assertTrue(
-                declared.contains("getTimelinePages"),
-                "Expected pagination helper getTimelinePages on UsersClient");
+                declared.contains("unblockDms"),
+                "Expected method unblockDms on UsersClient");
         
         
         assertTrue(
@@ -180,39 +54,6 @@ public class UsersStructureTest {
         assertTrue(
                 declared.contains("getMentionsPages"),
                 "Expected pagination helper getMentionsPages on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("unblockDms"),
-                "Expected method unblockDms on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("getByIds"),
-                "Expected method getByIds on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("getByUsernames"),
-                "Expected method getByUsernames on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("search"),
-                "Expected method search on UsersClient");
-        
-        assertTrue(
-                declared.contains("searchPages"),
-                "Expected pagination helper searchPages on UsersClient");
-        
-        
-        assertTrue(
-                declared.contains("getAffiliates"),
-                "Expected method getAffiliates on UsersClient");
-        
-        assertTrue(
-                declared.contains("getAffiliatesPages"),
-                "Expected pagination helper getAffiliatesPages on UsersClient");
         
         
         assertTrue(
@@ -235,18 +76,22 @@ public class UsersStructureTest {
         
         
         assertTrue(
-                declared.contains("unfollowUser"),
-                "Expected method unfollowUser on UsersClient");
+                declared.contains("unrepostPost"),
+                "Expected method unrepostPost on UsersClient");
         
         
         assertTrue(
-                declared.contains("repostPost"),
-                "Expected method repostPost on UsersClient");
+                declared.contains("idUnblock"),
+                "Expected method idUnblock on UsersClient");
         
         
         assertTrue(
-                declared.contains("getPublicKeys"),
-                "Expected method getPublicKeys on UsersClient");
+                declared.contains("getRepostsOfMe"),
+                "Expected method getRepostsOfMe on UsersClient");
+        
+        assertTrue(
+                declared.contains("getRepostsOfMePages"),
+                "Expected pagination helper getRepostsOfMePages on UsersClient");
         
         
         assertTrue(
@@ -259,8 +104,55 @@ public class UsersStructureTest {
         
         
         assertTrue(
-                declared.contains("getByUsername"),
-                "Expected method getByUsername on UsersClient");
+                declared.contains("search"),
+                "Expected method search on UsersClient");
+        
+        assertTrue(
+                declared.contains("searchPages"),
+                "Expected pagination helper searchPages on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getListMemberships"),
+                "Expected method getListMemberships on UsersClient");
+        
+        assertTrue(
+                declared.contains("getListMembershipsPages"),
+                "Expected pagination helper getListMembershipsPages on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("blockDms"),
+                "Expected method blockDms on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getBookmarkFolders"),
+                "Expected method getBookmarkFolders on UsersClient");
+        
+        assertTrue(
+                declared.contains("getBookmarkFoldersPages"),
+                "Expected pagination helper getBookmarkFoldersPages on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("createBookmarkFolder"),
+                "Expected method createBookmarkFolder on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getPublicKeys"),
+                "Expected method getPublicKeys on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("likePost"),
+                "Expected method likePost on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getPublicKey"),
+                "Expected method getPublicKey on UsersClient");
         
         
         assertTrue(
@@ -278,13 +170,59 @@ public class UsersStructureTest {
         
         
         assertTrue(
-                declared.contains("getPublicKey"),
-                "Expected method getPublicKey on UsersClient");
+                declared.contains("getTimeline"),
+                "Expected method getTimeline on UsersClient");
+        
+        assertTrue(
+                declared.contains("getTimelinePages"),
+                "Expected pagination helper getTimelinePages on UsersClient");
         
         
         assertTrue(
-                declared.contains("unmuteUser"),
-                "Expected method unmuteUser on UsersClient");
+                declared.contains("getMeFollowing"),
+                "Expected method getMeFollowing on UsersClient");
+        
+        assertTrue(
+                declared.contains("getMeFollowingPages"),
+                "Expected pagination helper getMeFollowingPages on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getAffiliates"),
+                "Expected method getAffiliates on UsersClient");
+        
+        assertTrue(
+                declared.contains("getAffiliatesPages"),
+                "Expected pagination helper getAffiliatesPages on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getPinnedLists"),
+                "Expected method getPinnedLists on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("pinList"),
+                "Expected method pinList on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getByUsernames"),
+                "Expected method getByUsernames on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getFollowers"),
+                "Expected method getFollowers on UsersClient");
+        
+        assertTrue(
+                declared.contains("getFollowersPages"),
+                "Expected pagination helper getFollowersPages on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("unfollowUser"),
+                "Expected method unfollowUser on UsersClient");
         
         
         assertTrue(
@@ -302,8 +240,41 @@ public class UsersStructureTest {
         
         
         assertTrue(
-                declared.contains("getMe"),
-                "Expected method getMe on UsersClient");
+                declared.contains("getPosts"),
+                "Expected method getPosts on UsersClient");
+        
+        assertTrue(
+                declared.contains("getPostsPages"),
+                "Expected pagination helper getPostsPages on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getByIds"),
+                "Expected method getByIds on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getByUsername"),
+                "Expected method getByUsername on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getLikedPosts"),
+                "Expected method getLikedPosts on UsersClient");
+        
+        assertTrue(
+                declared.contains("getLikedPostsPages"),
+                "Expected pagination helper getLikedPostsPages on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("unpinList"),
+                "Expected method unpinList on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getById"),
+                "Expected method getById on UsersClient");
         
         
         assertTrue(
@@ -321,8 +292,8 @@ public class UsersStructureTest {
         
         
         assertTrue(
-                declared.contains("blockDms"),
-                "Expected method blockDms on UsersClient");
+                declared.contains("unmuteUser"),
+                "Expected method unmuteUser on UsersClient");
         
         
         assertTrue(
@@ -332,6 +303,35 @@ public class UsersStructureTest {
         assertTrue(
                 declared.contains("getOwnedListsPages"),
                 "Expected pagination helper getOwnedListsPages on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("repostPost"),
+                "Expected method repostPost on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getMe"),
+                "Expected method getMe on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("getBookmarksByFolderId"),
+                "Expected method getBookmarksByFolderId on UsersClient");
+        
+        assertTrue(
+                declared.contains("getBookmarksByFolderIdPages"),
+                "Expected pagination helper getBookmarksByFolderIdPages on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("deleteBookmark"),
+                "Expected method deleteBookmark on UsersClient");
+        
+        
+        assertTrue(
+                declared.contains("unfollowList"),
+                "Expected method unfollowList on UsersClient");
         
         
     }

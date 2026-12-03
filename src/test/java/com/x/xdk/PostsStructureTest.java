@@ -29,72 +29,6 @@ public class PostsStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
-                declared.contains("getQuoted"),
-                "Expected method getQuoted on PostsClient");
-        
-        assertTrue(
-                declared.contains("getQuotedPages"),
-                "Expected pagination helper getQuotedPages on PostsClient");
-        
-        
-        assertTrue(
-                declared.contains("hideReply"),
-                "Expected method hideReply on PostsClient");
-        
-        
-        assertTrue(
-                declared.contains("getById"),
-                "Expected method getById on PostsClient");
-        
-        
-        assertTrue(
-                declared.contains("delete"),
-                "Expected method delete on PostsClient");
-        
-        
-        assertTrue(
-                declared.contains("getCountsRecent"),
-                "Expected method getCountsRecent on PostsClient");
-        
-        
-        assertTrue(
-                declared.contains("getRepostedBy"),
-                "Expected method getRepostedBy on PostsClient");
-        
-        assertTrue(
-                declared.contains("getRepostedByPages"),
-                "Expected pagination helper getRepostedByPages on PostsClient");
-        
-        
-        assertTrue(
-                declared.contains("getLikingUsers"),
-                "Expected method getLikingUsers on PostsClient");
-        
-        assertTrue(
-                declared.contains("getLikingUsersPages"),
-                "Expected pagination helper getLikingUsersPages on PostsClient");
-        
-        
-        assertTrue(
-                declared.contains("getCountsAll"),
-                "Expected method getCountsAll on PostsClient");
-        
-        
-        assertTrue(
-                declared.contains("deletePostDraft"),
-                "Expected method deletePostDraft on PostsClient");
-        
-        
-        assertTrue(
-                declared.contains("searchAll"),
-                "Expected method searchAll on PostsClient");
-        
-        assertTrue(
-                declared.contains("searchAllPages"),
-                "Expected pagination helper searchAllPages on PostsClient");
-        
-        
-        assertTrue(
                 declared.contains("getByIds"),
                 "Expected method getByIds on PostsClient");
         
@@ -105,8 +39,22 @@ public class PostsStructureTest {
         
         
         assertTrue(
-                declared.contains("getAnalytics"),
-                "Expected method getAnalytics on PostsClient");
+                declared.contains("getCountsAll"),
+                "Expected method getCountsAll on PostsClient");
+        
+        
+        assertTrue(
+                declared.contains("hideReply"),
+                "Expected method hideReply on PostsClient");
+        
+        
+        assertTrue(
+                declared.contains("getQuoted"),
+                "Expected method getQuoted on PostsClient");
+        
+        assertTrue(
+                declared.contains("getQuotedPages"),
+                "Expected pagination helper getQuotedPages on PostsClient");
         
         
         assertTrue(
@@ -124,12 +72,13 @@ public class PostsStructureTest {
         
         
         assertTrue(
-                declared.contains("getReposts"),
-                "Expected method getReposts on PostsClient");
+                declared.contains("getById"),
+                "Expected method getById on PostsClient");
+        
         
         assertTrue(
-                declared.contains("getRepostsPages"),
-                "Expected pagination helper getRepostsPages on PostsClient");
+                declared.contains("delete"),
+                "Expected method delete on PostsClient");
         
         
         assertTrue(
@@ -139,6 +88,57 @@ public class PostsStructureTest {
         assertTrue(
                 declared.contains("searchRecentPages"),
                 "Expected pagination helper searchRecentPages on PostsClient");
+        
+        
+        assertTrue(
+                declared.contains("getLikingUsers"),
+                "Expected method getLikingUsers on PostsClient");
+        
+        assertTrue(
+                declared.contains("getLikingUsersPages"),
+                "Expected pagination helper getLikingUsersPages on PostsClient");
+        
+        
+        assertTrue(
+                declared.contains("getReposts"),
+                "Expected method getReposts on PostsClient");
+        
+        assertTrue(
+                declared.contains("getRepostsPages"),
+                "Expected pagination helper getRepostsPages on PostsClient");
+        
+        
+        assertTrue(
+                declared.contains("deletePostDraft"),
+                "Expected method deletePostDraft on PostsClient");
+        
+        
+        assertTrue(
+                declared.contains("getCountsRecent"),
+                "Expected method getCountsRecent on PostsClient");
+        
+        
+        assertTrue(
+                declared.contains("searchAll"),
+                "Expected method searchAll on PostsClient");
+        
+        assertTrue(
+                declared.contains("searchAllPages"),
+                "Expected pagination helper searchAllPages on PostsClient");
+        
+        
+        assertTrue(
+                declared.contains("getRepostedBy"),
+                "Expected method getRepostedBy on PostsClient");
+        
+        assertTrue(
+                declared.contains("getRepostedByPages"),
+                "Expected pagination helper getRepostedByPages on PostsClient");
+        
+        
+        assertTrue(
+                declared.contains("getAnalytics"),
+                "Expected method getAnalytics on PostsClient");
         
         
     }

@@ -46,8 +46,277 @@ public final class ChatClient {
 
 
 
+    /**
+     * Optional parameters for {@link #getConversationPinnedMessages}.
+     */
+    public static final class GetConversationPinnedMessagesOptions {
+        
+        
+        private String paginationToken;
+        
+        
+        
+        private List<String> chatPinnedMessageFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetConversationPinnedMessagesOptions() {}
+
+        public static GetConversationPinnedMessagesOptions builder() {
+            return new GetConversationPinnedMessagesOptions();
+        }
+
+        
+        
+        
+        
+        public GetConversationPinnedMessagesOptions paginationToken(String paginationToken) {
+            this.paginationToken = paginationToken;
+            return this;
+        }
+
+        public String getPaginationToken() {
+            return this.paginationToken;
+        }
+        
+        
+        
+        
+        
+        public GetConversationPinnedMessagesOptions chatPinnedMessageFields(List<String> chatPinnedMessageFields) {
+            this.chatPinnedMessageFields = chatPinnedMessageFields;
+            return this;
+        }
+
+        public List<String> getChatPinnedMessageFields() {
+            return this.chatPinnedMessageFields;
+        }
+        
+        
+        
+        
+
+        public GetConversationPinnedMessagesOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetConversationPinnedMessagesOptions copy() {
+            GetConversationPinnedMessagesOptions c = new GetConversationPinnedMessagesOptions();
+            
+            
+            
+            c.paginationToken = this.paginationToken;
+            
+            
+            
+            
+            c.chatPinnedMessageFields = this.chatPinnedMessageFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
 
 
+
+
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #getConversationEvents}.
+     */
+    public static final class GetConversationEventsOptions {
+        
+        
+        private Integer maxResults;
+        
+        
+        
+        private String paginationToken;
+        
+        
+        
+        private List<String> chatMessageEventFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetConversationEventsOptions() {}
+
+        public static GetConversationEventsOptions builder() {
+            return new GetConversationEventsOptions();
+        }
+
+        
+        
+        
+        
+        public GetConversationEventsOptions maxResults(Integer maxResults) {
+            this.maxResults = maxResults;
+            return this;
+        }
+
+        public Integer getMaxResults() {
+            return this.maxResults;
+        }
+        
+        
+        
+        
+        
+        public GetConversationEventsOptions paginationToken(String paginationToken) {
+            this.paginationToken = paginationToken;
+            return this;
+        }
+
+        public String getPaginationToken() {
+            return this.paginationToken;
+        }
+        
+        
+        
+        
+        
+        public GetConversationEventsOptions chatMessageEventFields(List<String> chatMessageEventFields) {
+            this.chatMessageEventFields = chatMessageEventFields;
+            return this;
+        }
+
+        public List<String> getChatMessageEventFields() {
+            return this.chatMessageEventFields;
+        }
+        
+        
+        
+        
+
+        public GetConversationEventsOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetConversationEventsOptions copy() {
+            GetConversationEventsOptions c = new GetConversationEventsOptions();
+            
+            
+            
+            c.maxResults = this.maxResults;
+            
+            
+            
+            
+            c.paginationToken = this.paginationToken;
+            
+            
+            
+            
+            c.chatMessageEventFields = this.chatMessageEventFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /**
+     * Optional parameters for {@link #getGroupInvite}.
+     */
+    public static final class GetGroupInviteOptions {
+        
+        
+        private List<String> chatGroupInviteFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetGroupInviteOptions() {}
+
+        public static GetGroupInviteOptions builder() {
+            return new GetGroupInviteOptions();
+        }
+
+        
+        
+        
+        
+        public GetGroupInviteOptions chatGroupInviteFields(List<String> chatGroupInviteFields) {
+            this.chatGroupInviteFields = chatGroupInviteFields;
+            return this;
+        }
+
+        public List<String> getChatGroupInviteFields() {
+            return this.chatGroupInviteFields;
+        }
+        
+        
+        
+        
+
+        public GetGroupInviteOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
+
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
+
+        public GetGroupInviteOptions copy() {
+            GetGroupInviteOptions c = new GetGroupInviteOptions();
+            
+            
+            
+            c.chatGroupInviteFields = this.chatGroupInviteFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
+    }
 
 
 
@@ -203,64 +472,43 @@ public final class ChatClient {
 
 
 
-
-
-
-
     /**
-     * Optional parameters for {@link #getConversationPinnedMessages}.
+     * Optional parameters for {@link #getMessageRequest}.
      */
-    public static final class GetConversationPinnedMessagesOptions {
+    public static final class GetMessageRequestOptions {
         
         
-        private String paginationToken;
-        
-        
-        
-        private List<String> chatPinnedMessageFields;
+        private List<String> chatMessageRequestDetailFields;
         
         
         
         
         private Map<String, String> headers = new LinkedHashMap<>();
 
-        public GetConversationPinnedMessagesOptions() {}
+        public GetMessageRequestOptions() {}
 
-        public static GetConversationPinnedMessagesOptions builder() {
-            return new GetConversationPinnedMessagesOptions();
+        public static GetMessageRequestOptions builder() {
+            return new GetMessageRequestOptions();
         }
 
         
         
         
         
-        public GetConversationPinnedMessagesOptions paginationToken(String paginationToken) {
-            this.paginationToken = paginationToken;
+        public GetMessageRequestOptions chatMessageRequestDetailFields(List<String> chatMessageRequestDetailFields) {
+            this.chatMessageRequestDetailFields = chatMessageRequestDetailFields;
             return this;
         }
 
-        public String getPaginationToken() {
-            return this.paginationToken;
-        }
-        
-        
-        
-        
-        
-        public GetConversationPinnedMessagesOptions chatPinnedMessageFields(List<String> chatPinnedMessageFields) {
-            this.chatPinnedMessageFields = chatPinnedMessageFields;
-            return this;
-        }
-
-        public List<String> getChatPinnedMessageFields() {
-            return this.chatPinnedMessageFields;
+        public List<String> getChatMessageRequestDetailFields() {
+            return this.chatMessageRequestDetailFields;
         }
         
         
         
         
 
-        public GetConversationPinnedMessagesOptions header(String name, String value) {
+        public GetMessageRequestOptions header(String name, String value) {
             this.headers.put(name, value);
             return this;
         }
@@ -269,17 +517,12 @@ public final class ChatClient {
             return this.headers;
         }
 
-        public GetConversationPinnedMessagesOptions copy() {
-            GetConversationPinnedMessagesOptions c = new GetConversationPinnedMessagesOptions();
+        public GetMessageRequestOptions copy() {
+            GetMessageRequestOptions c = new GetMessageRequestOptions();
             
             
             
-            c.paginationToken = this.paginationToken;
-            
-            
-            
-            
-            c.chatPinnedMessageFields = this.chatPinnedMessageFields;
+            c.chatMessageRequestDetailFields = this.chatMessageRequestDetailFields;
             
             
             
@@ -288,226 +531,6 @@ public final class ChatClient {
             return c;
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #getGroupInvite}.
-     */
-    public static final class GetGroupInviteOptions {
-        
-        
-        private List<String> chatGroupInviteFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetGroupInviteOptions() {}
-
-        public static GetGroupInviteOptions builder() {
-            return new GetGroupInviteOptions();
-        }
-
-        
-        
-        
-        
-        public GetGroupInviteOptions chatGroupInviteFields(List<String> chatGroupInviteFields) {
-            this.chatGroupInviteFields = chatGroupInviteFields;
-            return this;
-        }
-
-        public List<String> getChatGroupInviteFields() {
-            return this.chatGroupInviteFields;
-        }
-        
-        
-        
-        
-
-        public GetGroupInviteOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetGroupInviteOptions copy() {
-            GetGroupInviteOptions c = new GetGroupInviteOptions();
-            
-            
-            
-            c.chatGroupInviteFields = this.chatGroupInviteFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #getMessageRequests}.
-     */
-    public static final class GetMessageRequestsOptions {
-        
-        
-        private String inboxType;
-        
-        
-        
-        private Integer maxResults;
-        
-        
-        
-        private String paginationToken;
-        
-        
-        
-        private List<String> chatMessageRequestFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetMessageRequestsOptions() {}
-
-        public static GetMessageRequestsOptions builder() {
-            return new GetMessageRequestsOptions();
-        }
-
-        
-        
-        
-        
-        public GetMessageRequestsOptions inboxType(String inboxType) {
-            this.inboxType = inboxType;
-            return this;
-        }
-
-        public String getInboxType() {
-            return this.inboxType;
-        }
-        
-        
-        
-        
-        
-        public GetMessageRequestsOptions maxResults(Integer maxResults) {
-            this.maxResults = maxResults;
-            return this;
-        }
-
-        public Integer getMaxResults() {
-            return this.maxResults;
-        }
-        
-        
-        
-        
-        
-        public GetMessageRequestsOptions paginationToken(String paginationToken) {
-            this.paginationToken = paginationToken;
-            return this;
-        }
-
-        public String getPaginationToken() {
-            return this.paginationToken;
-        }
-        
-        
-        
-        
-        
-        public GetMessageRequestsOptions chatMessageRequestFields(List<String> chatMessageRequestFields) {
-            this.chatMessageRequestFields = chatMessageRequestFields;
-            return this;
-        }
-
-        public List<String> getChatMessageRequestFields() {
-            return this.chatMessageRequestFields;
-        }
-        
-        
-        
-        
-
-        public GetMessageRequestsOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetMessageRequestsOptions copy() {
-            GetMessageRequestsOptions c = new GetMessageRequestsOptions();
-            
-            
-            
-            c.inboxType = this.inboxType;
-            
-            
-            
-            
-            c.maxResults = this.maxResults;
-            
-            
-            
-            
-            c.paginationToken = this.paginationToken;
-            
-            
-            
-            
-            c.chatMessageRequestFields = this.chatMessageRequestFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
 
 
 
@@ -597,180 +620,6 @@ public final class ChatClient {
 
 
 
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #getMessageRequest}.
-     */
-    public static final class GetMessageRequestOptions {
-        
-        
-        private List<String> chatMessageRequestDetailFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetMessageRequestOptions() {}
-
-        public static GetMessageRequestOptions builder() {
-            return new GetMessageRequestOptions();
-        }
-
-        
-        
-        
-        
-        public GetMessageRequestOptions chatMessageRequestDetailFields(List<String> chatMessageRequestDetailFields) {
-            this.chatMessageRequestDetailFields = chatMessageRequestDetailFields;
-            return this;
-        }
-
-        public List<String> getChatMessageRequestDetailFields() {
-            return this.chatMessageRequestDetailFields;
-        }
-        
-        
-        
-        
-
-        public GetMessageRequestOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetMessageRequestOptions copy() {
-            GetMessageRequestOptions c = new GetMessageRequestOptions();
-            
-            
-            
-            c.chatMessageRequestDetailFields = this.chatMessageRequestDetailFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
-
-
-
-
-
-
-    /**
-     * Optional parameters for {@link #getConversationEvents}.
-     */
-    public static final class GetConversationEventsOptions {
-        
-        
-        private Integer maxResults;
-        
-        
-        
-        private String paginationToken;
-        
-        
-        
-        private List<String> chatMessageEventFields;
-        
-        
-        
-        
-        private Map<String, String> headers = new LinkedHashMap<>();
-
-        public GetConversationEventsOptions() {}
-
-        public static GetConversationEventsOptions builder() {
-            return new GetConversationEventsOptions();
-        }
-
-        
-        
-        
-        
-        public GetConversationEventsOptions maxResults(Integer maxResults) {
-            this.maxResults = maxResults;
-            return this;
-        }
-
-        public Integer getMaxResults() {
-            return this.maxResults;
-        }
-        
-        
-        
-        
-        
-        public GetConversationEventsOptions paginationToken(String paginationToken) {
-            this.paginationToken = paginationToken;
-            return this;
-        }
-
-        public String getPaginationToken() {
-            return this.paginationToken;
-        }
-        
-        
-        
-        
-        
-        public GetConversationEventsOptions chatMessageEventFields(List<String> chatMessageEventFields) {
-            this.chatMessageEventFields = chatMessageEventFields;
-            return this;
-        }
-
-        public List<String> getChatMessageEventFields() {
-            return this.chatMessageEventFields;
-        }
-        
-        
-        
-        
-
-        public GetConversationEventsOptions header(String name, String value) {
-            this.headers.put(name, value);
-            return this;
-        }
-
-        public Map<String, String> getHeaders() {
-            return this.headers;
-        }
-
-        public GetConversationEventsOptions copy() {
-            GetConversationEventsOptions c = new GetConversationEventsOptions();
-            
-            
-            
-            c.maxResults = this.maxResults;
-            
-            
-            
-            
-            c.paginationToken = this.paginationToken;
-            
-            
-            
-            
-            c.chatMessageEventFields = this.chatMessageEventFields;
-            
-            
-            
-            
-            c.headers.putAll(this.headers);
-            return c;
-        }
-    }
 
 
 
@@ -1106,6 +955,10 @@ public final class ChatClient {
 
 
 
+
+
+
+
     /**
      * Optional parameters for {@link #getGroupAdminRequests}.
      */
@@ -1253,83 +1106,132 @@ public final class ChatClient {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.UpdateChatGroupAdminSettingsResponse updateGroupAdminSettings(String id, Schemas.UpdateChatGroupAdminSettingsRequest body) {
-        
-        String path = "/2/chat/conversations/{id}/admin_settings";
+    /**
+     * Optional parameters for {@link #getMessageRequests}.
+     */
+    public static final class GetMessageRequestsOptions {
         
         
-        path = path.replace("{id}", XClient.encodePathSegment(id));
+        private String inboxType;
+        
+        
+        
+        private Integer maxResults;
+        
+        
+        
+        private String paginationToken;
+        
+        
+        
+        private List<String> chatMessageRequestFields;
+        
+        
+        
+        
+        private Map<String, String> headers = new LinkedHashMap<>();
+
+        public GetMessageRequestsOptions() {}
+
+        public static GetMessageRequestsOptions builder() {
+            return new GetMessageRequestsOptions();
+        }
+
+        
+        
+        
+        
+        public GetMessageRequestsOptions inboxType(String inboxType) {
+            this.inboxType = inboxType;
+            return this;
+        }
+
+        public String getInboxType() {
+            return this.inboxType;
+        }
+        
+        
+        
+        
+        
+        public GetMessageRequestsOptions maxResults(Integer maxResults) {
+            this.maxResults = maxResults;
+            return this;
+        }
+
+        public Integer getMaxResults() {
+            return this.maxResults;
+        }
+        
+        
+        
+        
+        
+        public GetMessageRequestsOptions paginationToken(String paginationToken) {
+            this.paginationToken = paginationToken;
+            return this;
+        }
+
+        public String getPaginationToken() {
+            return this.paginationToken;
+        }
+        
+        
+        
+        
+        
+        public GetMessageRequestsOptions chatMessageRequestFields(List<String> chatMessageRequestFields) {
+            this.chatMessageRequestFields = chatMessageRequestFields;
+            return this;
+        }
+
+        public List<String> getChatMessageRequestFields() {
+            return this.chatMessageRequestFields;
+        }
+        
+        
         
         
 
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
+        public GetMessageRequestsOptions header(String name, String value) {
+            this.headers.put(name, value);
+            return this;
+        }
 
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
+        public Map<String, String> getHeaders() {
+            return this.headers;
+        }
 
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "PUT",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.UpdateChatGroupAdminSettingsResponse.class);
-        
+        public GetMessageRequestsOptions copy() {
+            GetMessageRequestsOptions c = new GetMessageRequestsOptions();
+            
+            
+            
+            c.inboxType = this.inboxType;
+            
+            
+            
+            
+            c.maxResults = this.maxResults;
+            
+            
+            
+            
+            c.paginationToken = this.paginationToken;
+            
+            
+            
+            
+            c.chatMessageRequestFields = this.chatMessageRequestFields;
+            
+            
+            
+            
+            c.headers.putAll(this.headers);
+            return c;
+        }
     }
 
-    
-    
 
 
 
@@ -1339,47 +1241,6 @@ public final class ChatClient {
 
 
 
-    
-
-    public Schemas.RejectChatGroupAdminRequestResponse rejectGroupAdminRequest(String id, String userId, Schemas.RejectChatGroupAdminRequestRequest body) {
-        
-        String path = "/2/chat/conversations/{id}/admin_requests/{user_id}/reject";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-        
-        path = path.replace("{user_id}", XClient.encodePathSegment(userId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.RejectChatGroupAdminRequestResponse.class);
-        
-    }
-
-    
-    
 
 
 
@@ -1389,43 +1250,40 @@ public final class ChatClient {
 
 
 
-    
 
-    public Schemas.RemoveChatGroupMembersResponse removeGroupMembers(String id, Schemas.RemoveChatGroupMembersRequest body) {
-        
-        String path = "/2/chat/conversations/{id}/members/remove";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
 
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
 
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
 
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
 
-        Object requestBody = body;
-        String contentType = "application/json";
 
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.RemoveChatGroupMembersResponse.class);
-        
-    }
 
-    
-    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1437,55 +1295,9 @@ public final class ChatClient {
 
     
 
-    public Schemas.CreateChatGroupJoinRequestResponse createGroupJoinRequest(String id, Schemas.CreateChatGroupJoinRequestRequest body) {
+    public Schemas.RemoveChatGroupAdminsResponse removeGroupAdmins(String id, Schemas.RemoveChatGroupAdminsRequest body) {
         
-        String path = "/2/chat/conversations/{id}/join_requests";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.CreateChatGroupJoinRequestResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.DeleteChatMessagesResponse deleteMessages(String id, Schemas.DeleteChatMessagesRequest body) {
-        
-        String path = "/2/chat/conversations/{id}/messages/delete";
+        String path = "/2/chat/conversations/{id}/admins/remove";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -1512,7 +1324,7 @@ public final class ChatClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.DeleteChatMessagesResponse.class);
+                Schemas.RemoveChatGroupAdminsResponse.class);
         
     }
 
@@ -1528,17 +1340,97 @@ public final class ChatClient {
 
 
     
+    public Schemas.GetChatConversationPinnedMessagesResponse getConversationPinnedMessages(String id) {
+        return getConversationPinnedMessages(id, new GetConversationPinnedMessagesOptions());
+    }
+    
 
-    public byte[] mediaDownload(String id, String mediaHashKey) {
+    public Schemas.GetChatConversationPinnedMessagesResponse getConversationPinnedMessages(String id, GetConversationPinnedMessagesOptions options) {
         
-        String path = "/2/chat/media/{id}/{media_hash_key}";
+        GetConversationPinnedMessagesOptions opts = options != null ? options : new GetConversationPinnedMessagesOptions();
+        
+        String path = "/2/chat/conversations/{id}/pinned_messages";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
         
         
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
         
-        path = path.replace("{media_hash_key}", XClient.encodePathSegment(mediaHashKey));
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "chat_pinned_message.fields", opts.getChatPinnedMessageFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetChatConversationPinnedMessagesResponse.class);
+        
+    }
+
+    
+    
+    
+    
+    
+
+    public Paginator<Schemas.GetChatConversationPinnedMessagesResponse> getConversationPinnedMessagesPages(String id) {
+        return getConversationPinnedMessagesPages(id, new GetConversationPinnedMessagesOptions());
+    }
+
+    public Paginator<Schemas.GetChatConversationPinnedMessagesResponse> getConversationPinnedMessagesPages(String id, GetConversationPinnedMessagesOptions options) {
+        GetConversationPinnedMessagesOptions baseOpts = options != null ? options.copy() : new GetConversationPinnedMessagesOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    GetConversationPinnedMessagesOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return getConversationPinnedMessages(id, pageOpts);
+                },
+                initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.AcceptChatMessageRequestResponse acceptMessageRequest(String id) {
+        
+        String path = "/2/chat/message_requests/{id}/accept";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
         
         
 
@@ -1554,14 +1446,15 @@ public final class ChatClient {
         String contentType = "application/json";
 
         
-        return client.sendBytes(
-                "GET",
+        return client.sendJson(
+                "POST",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
-                securitySchemes);
+                securitySchemes,
+                Schemas.AcceptChatMessageRequestResponse.class);
         
     }
 
@@ -1577,10 +1470,16 @@ public final class ChatClient {
 
 
     
+    public Schemas.GetChatConversationEventsResponse getConversationEvents(String id) {
+        return getConversationEvents(id, new GetConversationEventsOptions());
+    }
+    
 
-    public Schemas.UpdateChatConversationMessageTtlResponse updateConversationMessageTtl(String id, Schemas.UpdateChatConversationMessageTtlRequest body) {
+    public Schemas.GetChatConversationEventsResponse getConversationEvents(String id, GetConversationEventsOptions options) {
         
-        String path = "/2/chat/conversations/{id}/message_ttl";
+        GetConversationEventsOptions opts = options != null ? options : new GetConversationEventsOptions();
+        
+        String path = "/2/chat/conversations/{id}/events";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -1589,30 +1488,68 @@ public final class ChatClient {
 
         Map<String, String> queryParams = new LinkedHashMap<>();
         
+        
+        
+        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "chat_message_event.fields", opts.getChatMessageEventFields());
+        
+        
+        
 
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
         
 
         List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
 
-        Object requestBody = body;
+        Object requestBody = null;
         String contentType = "application/json";
 
         
         return client.sendJson(
-                "PUT",
+                "GET",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.UpdateChatConversationMessageTtlResponse.class);
+                Schemas.GetChatConversationEventsResponse.class);
         
     }
 
     
     
+    
+    
+    
+
+    public Paginator<Schemas.GetChatConversationEventsResponse> getConversationEventsPages(String id) {
+        return getConversationEventsPages(id, new GetConversationEventsOptions());
+    }
+
+    public Paginator<Schemas.GetChatConversationEventsResponse> getConversationEventsPages(String id, GetConversationEventsOptions options) {
+        GetConversationEventsOptions baseOpts = options != null ? options.copy() : new GetConversationEventsOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    GetConversationEventsOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return getConversationEvents(id, pageOpts);
+                },
+                initialToken);
+    }
+    
 
 
 
@@ -1624,9 +1561,9 @@ public final class ChatClient {
 
     
 
-    public Schemas.DeleteChatConversationResponse deleteConversation(String id, Schemas.DeleteChatConversationRequest body) {
+    public Schemas.MuteChatConversationResponse muteConversation(String id, Schemas.MuteChatConversationRequest body) {
         
-        String path = "/2/chat/conversations/{id}/delete";
+        String path = "/2/chat/conversations/{id}/mute";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -1653,7 +1590,7 @@ public final class ChatClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.DeleteChatConversationResponse.class);
+                Schemas.MuteChatConversationResponse.class);
         
     }
 
@@ -1716,9 +1653,9 @@ public final class ChatClient {
 
     
 
-    public Schemas.SendChatMessageResponse sendMessage(String id, Schemas.SendChatMessageRequest body) {
+    public Schemas.DeleteChatConversationMessageTtlResponse deleteConversationMessageTtl(String id, Schemas.DeleteChatConversationMessageTtlRequest body) {
         
-        String path = "/2/chat/conversations/{id}/messages";
+        String path = "/2/chat/conversations/{id}/message_ttl/remove";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -1745,7 +1682,69 @@ public final class ChatClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.SendChatMessageResponse.class);
+                Schemas.DeleteChatConversationMessageTtlResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetChatGroupInviteResponse getGroupInvite(String id, String token) {
+        return getGroupInvite(id, token, new GetGroupInviteOptions());
+    }
+    
+
+    public Schemas.GetChatGroupInviteResponse getGroupInvite(String id, String token, GetGroupInviteOptions options) {
+        
+        GetGroupInviteOptions opts = options != null ? options : new GetGroupInviteOptions();
+        
+        String path = "/2/chat/conversations/{id}/invites/{token}";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+        
+        path = path.replace("{token}", XClient.encodePathSegment(token));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "chat_group_invite.fields", opts.getChatGroupInviteFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetChatGroupInviteResponse.class);
         
     }
 
@@ -1762,9 +1761,9 @@ public final class ChatClient {
 
     
 
-    public Schemas.EnableChatGroupInviteResponse enableGroupInvite(String id, Schemas.EnableChatGroupInviteRequest body) {
+    public Schemas.ChatMediaUploadFinalizeResponse mediaUploadFinalize(String id, Schemas.ChatMediaUploadFinalizeRequest body) {
         
-        String path = "/2/chat/conversations/{id}/invite";
+        String path = "/2/chat/media/upload/{id}/finalize";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -1791,7 +1790,333 @@ public final class ChatClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.EnableChatGroupInviteResponse.class);
+                Schemas.ChatMediaUploadFinalizeResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.DeleteChatConversationResponse deleteConversation(String id, Schemas.DeleteChatConversationRequest body) {
+        
+        String path = "/2/chat/conversations/{id}/delete";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.DeleteChatConversationResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.AddUserPublicKeyResponse addUserPublicKey(String id, Schemas.AddUserPublicKeyRequest body) {
+        
+        String path = "/2/users/{id}/public_keys";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.AddUserPublicKeyResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.UnmuteChatConversationResponse unmuteConversation(String id, Schemas.UnmuteChatConversationRequest body) {
+        
+        String path = "/2/chat/conversations/{id}/unmute";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.UnmuteChatConversationResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.UpdateChatConversationScreenCaptureResponse updateConversationScreenCapture(String id, Schemas.UpdateChatConversationScreenCaptureRequest body) {
+        
+        String path = "/2/chat/conversations/{id}/screen_capture";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "PUT",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.UpdateChatConversationScreenCaptureResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.ApproveChatGroupAdminRequestResponse approveGroupAdminRequest(String id, String userId, Schemas.ApproveChatGroupAdminRequestRequest body) {
+        
+        String path = "/2/chat/conversations/{id}/admin_requests/{user_id}/approve";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+        
+        path = path.replace("{user_id}", XClient.encodePathSegment(userId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.ApproveChatGroupAdminRequestResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.AddChatGroupAdminsResponse addGroupAdmins(String id, Schemas.AddChatGroupAdminsRequest body) {
+        
+        String path = "/2/chat/conversations/{id}/admins";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.AddChatGroupAdminsResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.DeleteChatMessagesResponse deleteMessages(String id, Schemas.DeleteChatMessagesRequest body) {
+        
+        String path = "/2/chat/conversations/{id}/messages/delete";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.DeleteChatMessagesResponse.class);
         
     }
 
@@ -1969,62 +2294,16 @@ public final class ChatClient {
 
 
     
-
-    public Schemas.RemoveChatGroupAdminsResponse removeGroupAdmins(String id, Schemas.RemoveChatGroupAdminsRequest body) {
-        
-        String path = "/2/chat/conversations/{id}/admins/remove";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.RemoveChatGroupAdminsResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetChatConversationPinnedMessagesResponse getConversationPinnedMessages(String id) {
-        return getConversationPinnedMessages(id, new GetConversationPinnedMessagesOptions());
+    public Schemas.GetChatMessageRequestResponse getMessageRequest(String id) {
+        return getMessageRequest(id, new GetMessageRequestOptions());
     }
     
 
-    public Schemas.GetChatConversationPinnedMessagesResponse getConversationPinnedMessages(String id, GetConversationPinnedMessagesOptions options) {
+    public Schemas.GetChatMessageRequestResponse getMessageRequest(String id, GetMessageRequestOptions options) {
         
-        GetConversationPinnedMessagesOptions opts = options != null ? options : new GetConversationPinnedMessagesOptions();
+        GetMessageRequestOptions opts = options != null ? options : new GetMessageRequestOptions();
         
-        String path = "/2/chat/conversations/{id}/pinned_messages";
+        String path = "/2/chat/message_requests/{id}";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -2035,13 +2314,7 @@ public final class ChatClient {
         
         
         
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "chat_pinned_message.fields", opts.getChatPinnedMessageFields());
+        XClient.addQueryParam(queryParams, "chat_message_request_detail.fields", opts.getChatMessageRequestDetailFields());
         
         
         
@@ -2063,77 +2336,7 @@ public final class ChatClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetChatConversationPinnedMessagesResponse.class);
-        
-    }
-
-    
-    
-    
-    
-    
-
-    public Paginator<Schemas.GetChatConversationPinnedMessagesResponse> getConversationPinnedMessagesPages(String id) {
-        return getConversationPinnedMessagesPages(id, new GetConversationPinnedMessagesOptions());
-    }
-
-    public Paginator<Schemas.GetChatConversationPinnedMessagesResponse> getConversationPinnedMessagesPages(String id, GetConversationPinnedMessagesOptions options) {
-        GetConversationPinnedMessagesOptions baseOpts = options != null ? options.copy() : new GetConversationPinnedMessagesOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    GetConversationPinnedMessagesOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return getConversationPinnedMessages(id, pageOpts);
-                },
-                initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.ApproveChatGroupAdminRequestResponse approveGroupAdminRequest(String id, String userId, Schemas.ApproveChatGroupAdminRequestRequest body) {
-        
-        String path = "/2/chat/conversations/{id}/admin_requests/{user_id}/approve";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-        
-        path = path.replace("{user_id}", XClient.encodePathSegment(userId));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.ApproveChatGroupAdminRequestResponse.class);
+                Schemas.GetChatMessageRequestResponse.class);
         
     }
 
@@ -2150,55 +2353,9 @@ public final class ChatClient {
 
     
 
-    public Schemas.UpdateChatConversationScreenCaptureResponse updateConversationScreenCapture(String id, Schemas.UpdateChatConversationScreenCaptureRequest body) {
+    public Schemas.EnableChatGroupInviteResponse enableGroupInvite(String id, Schemas.EnableChatGroupInviteRequest body) {
         
-        String path = "/2/chat/conversations/{id}/screen_capture";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "PUT",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.UpdateChatConversationScreenCaptureResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.ChatMediaUploadAppendResponse mediaUploadAppend(String id, Schemas.ChatMediaUploadAppendRequest body) {
-        
-        String path = "/2/chat/media/upload/{id}/append";
+        String path = "/2/chat/conversations/{id}/invite";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -2225,115 +2382,7 @@ public final class ChatClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.ChatMediaUploadAppendResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.MarkChatConversationUnreadResponse markConversationUnread(String id) {
-        
-        String path = "/2/chat/conversations/{id}/unread";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.MarkChatConversationUnreadResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetChatGroupInviteResponse getGroupInvite(String id, String token) {
-        return getGroupInvite(id, token, new GetGroupInviteOptions());
-    }
-    
-
-    public Schemas.GetChatGroupInviteResponse getGroupInvite(String id, String token, GetGroupInviteOptions options) {
-        
-        GetGroupInviteOptions opts = options != null ? options : new GetGroupInviteOptions();
-        
-        String path = "/2/chat/conversations/{id}/invites/{token}";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-        
-        path = path.replace("{token}", XClient.encodePathSegment(token));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "chat_group_invite.fields", opts.getChatGroupInviteFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetChatGroupInviteResponse.class);
+                Schemas.EnableChatGroupInviteResponse.class);
         
     }
 
@@ -2391,88 +2440,42 @@ public final class ChatClient {
 
 
     
-    public Schemas.GetChatMessageRequestsResponse getMessageRequests() {
-        return getMessageRequests(new GetMessageRequestsOptions());
-    }
-    
 
-    public Schemas.GetChatMessageRequestsResponse getMessageRequests(GetMessageRequestsOptions options) {
+    public Schemas.UpdateChatConversationMessageTtlResponse updateConversationMessageTtl(String id, Schemas.UpdateChatConversationMessageTtlRequest body) {
         
-        GetMessageRequestsOptions opts = options != null ? options : new GetMessageRequestsOptions();
+        String path = "/2/chat/conversations/{id}/message_ttl";
         
-        String path = "/2/chat/message_requests";
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
         
-        
-        
-        XClient.addQueryParam(queryParams, "inbox_type", opts.getInboxType());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "chat_message_request.fields", opts.getChatMessageRequestFields());
-        
-        
-        
 
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
         
 
         List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
 
-        Object requestBody = null;
+        Object requestBody = body;
         String contentType = "application/json";
 
         
         return client.sendJson(
-                "GET",
+                "PUT",
                 path,
                 queryParams,
                 extraHeaders,
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.GetChatMessageRequestsResponse.class);
+                Schemas.UpdateChatConversationMessageTtlResponse.class);
         
     }
 
     
     
-    
-    
-    
-
-    public Paginator<Schemas.GetChatMessageRequestsResponse> getMessageRequestsPages() {
-        return getMessageRequestsPages(new GetMessageRequestsOptions());
-    }
-
-    public Paginator<Schemas.GetChatMessageRequestsResponse> getMessageRequestsPages(GetMessageRequestsOptions options) {
-        GetMessageRequestsOptions baseOpts = options != null ? options.copy() : new GetMessageRequestsOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    GetMessageRequestsOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return getMessageRequests(pageOpts);
-                },
-                initialToken);
-    }
-    
 
 
 
@@ -2484,9 +2487,9 @@ public final class ChatClient {
 
     
 
-    public Schemas.DisableChatGroupInviteResponse disableGroupInvite(String id, Schemas.DisableChatGroupInviteRequest body) {
+    public Schemas.UnarchiveChatConversationResponse unarchiveConversation(String id, Schemas.UnarchiveChatConversationRequest body) {
         
-        String path = "/2/chat/conversations/{id}/invite/disable";
+        String path = "/2/chat/conversations/{id}/unarchive";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -2513,187 +2516,7 @@ public final class ChatClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.DisableChatGroupInviteResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.ChatMediaUploadInitializeResponse mediaUploadInitialize(Schemas.ChatMediaUploadInitializeRequest body) {
-        
-        String path = "/2/chat/media/upload/initialize";
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.ChatMediaUploadInitializeResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.RejectChatGroupJoinRequestsResponse rejectGroupJoinRequests(String id, Schemas.RejectChatGroupJoinRequestsRequest body) {
-        
-        String path = "/2/chat/conversations/{id}/join_requests/reject";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.RejectChatGroupJoinRequestsResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.AddConversationKeysResponse addConversationKeys(String id, Schemas.AddConversationKeysRequest body) {
-        
-        String path = "/2/chat/conversations/{id}/keys";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.AddConversationKeysResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.DeleteChatConversationMessageTtlResponse deleteConversationMessageTtl(String id, Schemas.DeleteChatConversationMessageTtlRequest body) {
-        
-        String path = "/2/chat/conversations/{id}/message_ttl/remove";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.DeleteChatConversationMessageTtlResponse.class);
+                Schemas.UnarchiveChatConversationResponse.class);
         
     }
 
@@ -2806,9 +2629,9 @@ public final class ChatClient {
 
     
 
-    public Schemas.MuteChatConversationResponse muteConversation(String id, Schemas.MuteChatConversationRequest body) {
+    public Schemas.RemoveChatGroupMembersResponse removeGroupMembers(String id, Schemas.RemoveChatGroupMembersRequest body) {
         
-        String path = "/2/chat/conversations/{id}/mute";
+        String path = "/2/chat/conversations/{id}/members/remove";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -2835,159 +2658,11 @@ public final class ChatClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.MuteChatConversationResponse.class);
+                Schemas.RemoveChatGroupMembersResponse.class);
         
     }
 
     
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetChatMessageRequestResponse getMessageRequest(String id) {
-        return getMessageRequest(id, new GetMessageRequestOptions());
-    }
-    
-
-    public Schemas.GetChatMessageRequestResponse getMessageRequest(String id, GetMessageRequestOptions options) {
-        
-        GetMessageRequestOptions opts = options != null ? options : new GetMessageRequestOptions();
-        
-        String path = "/2/chat/message_requests/{id}";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "chat_message_request_detail.fields", opts.getChatMessageRequestDetailFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetChatMessageRequestResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-    public Schemas.GetChatConversationEventsResponse getConversationEvents(String id) {
-        return getConversationEvents(id, new GetConversationEventsOptions());
-    }
-    
-
-    public Schemas.GetChatConversationEventsResponse getConversationEvents(String id, GetConversationEventsOptions options) {
-        
-        GetConversationEventsOptions opts = options != null ? options : new GetConversationEventsOptions();
-        
-        String path = "/2/chat/conversations/{id}/events";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-        
-        
-        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
-        
-        
-        
-        
-        
-        XClient.addQueryParam(queryParams, "chat_message_event.fields", opts.getChatMessageEventFields());
-        
-        
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "GET",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.GetChatConversationEventsResponse.class);
-        
-    }
-
-    
-    
-    
-    
-    
-
-    public Paginator<Schemas.GetChatConversationEventsResponse> getConversationEventsPages(String id) {
-        return getConversationEventsPages(id, new GetConversationEventsOptions());
-    }
-
-    public Paginator<Schemas.GetChatConversationEventsResponse> getConversationEventsPages(String id, GetConversationEventsOptions options) {
-        GetConversationEventsOptions baseOpts = options != null ? options.copy() : new GetConversationEventsOptions();
-        String initialToken = baseOpts.getPaginationToken();
-        return new Paginator<>(
-                token -> {
-                    GetConversationEventsOptions pageOpts = baseOpts.copy();
-                    pageOpts.paginationToken(token);
-                    return getConversationEvents(id, pageOpts);
-                },
-                initialToken);
-    }
     
 
 
@@ -3145,6 +2820,52 @@ public final class ChatClient {
 
 
     
+
+    public Schemas.MarkChatConversationReadResponse markConversationRead(String id, Schemas.MarkChatConversationReadRequest body) {
+        
+        String path = "/2/chat/conversations/{id}/read";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.MarkChatConversationReadResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
     public Schemas.GetChatGroupAdminRequestsResponse getGroupAdminRequests(String id) {
         return getGroupAdminRequests(id, new GetGroupAdminRequestsOptions());
     }
@@ -3288,9 +3009,9 @@ public final class ChatClient {
 
     
 
-    public Schemas.UnarchiveChatConversationResponse unarchiveConversation(String id, Schemas.UnarchiveChatConversationRequest body) {
+    public Schemas.AddConversationKeysResponse addConversationKeys(String id, Schemas.AddConversationKeysRequest body) {
         
-        String path = "/2/chat/conversations/{id}/unarchive";
+        String path = "/2/chat/conversations/{id}/keys";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -3317,7 +3038,7 @@ public final class ChatClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.UnarchiveChatConversationResponse.class);
+                Schemas.AddConversationKeysResponse.class);
         
     }
 
@@ -3334,9 +3055,9 @@ public final class ChatClient {
 
     
 
-    public Schemas.AddChatGroupAdminsResponse addGroupAdmins(String id, Schemas.AddChatGroupAdminsRequest body) {
+    public Schemas.SendChatMessageResponse sendMessage(String id, Schemas.SendChatMessageRequest body) {
         
-        String path = "/2/chat/conversations/{id}/admins";
+        String path = "/2/chat/conversations/{id}/messages";
         
         
         path = path.replace("{id}", XClient.encodePathSegment(id));
@@ -3363,7 +3084,474 @@ public final class ChatClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.AddChatGroupAdminsResponse.class);
+                Schemas.SendChatMessageResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.RejectChatGroupJoinRequestsResponse rejectGroupJoinRequests(String id, Schemas.RejectChatGroupJoinRequestsRequest body) {
+        
+        String path = "/2/chat/conversations/{id}/join_requests/reject";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.RejectChatGroupJoinRequestsResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+    public Schemas.GetChatMessageRequestsResponse getMessageRequests() {
+        return getMessageRequests(new GetMessageRequestsOptions());
+    }
+    
+
+    public Schemas.GetChatMessageRequestsResponse getMessageRequests(GetMessageRequestsOptions options) {
+        
+        GetMessageRequestsOptions opts = options != null ? options : new GetMessageRequestsOptions();
+        
+        String path = "/2/chat/message_requests";
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+        
+        
+        XClient.addQueryParam(queryParams, "inbox_type", opts.getInboxType());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "max_results", opts.getMaxResults());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "pagination_token", opts.getPaginationToken());
+        
+        
+        
+        
+        
+        XClient.addQueryParam(queryParams, "chat_message_request.fields", opts.getChatMessageRequestFields());
+        
+        
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>(opts.getHeaders());
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.GetChatMessageRequestsResponse.class);
+        
+    }
+
+    
+    
+    
+    
+    
+
+    public Paginator<Schemas.GetChatMessageRequestsResponse> getMessageRequestsPages() {
+        return getMessageRequestsPages(new GetMessageRequestsOptions());
+    }
+
+    public Paginator<Schemas.GetChatMessageRequestsResponse> getMessageRequestsPages(GetMessageRequestsOptions options) {
+        GetMessageRequestsOptions baseOpts = options != null ? options.copy() : new GetMessageRequestsOptions();
+        String initialToken = baseOpts.getPaginationToken();
+        return new Paginator<>(
+                token -> {
+                    GetMessageRequestsOptions pageOpts = baseOpts.copy();
+                    pageOpts.paginationToken(token);
+                    return getMessageRequests(pageOpts);
+                },
+                initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.AddChatGroupMembersResponse addGroupMembers(String id, Schemas.AddChatGroupMembersRequest body) {
+        
+        String path = "/2/chat/conversations/{id}/members";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.AddChatGroupMembersResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.MarkChatConversationUnreadResponse markConversationUnread(String id) {
+        
+        String path = "/2/chat/conversations/{id}/unread";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.MarkChatConversationUnreadResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.UpdateChatGroupAdminSettingsResponse updateGroupAdminSettings(String id, Schemas.UpdateChatGroupAdminSettingsRequest body) {
+        
+        String path = "/2/chat/conversations/{id}/admin_settings";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "PUT",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.UpdateChatGroupAdminSettingsResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.ChatMediaUploadAppendResponse mediaUploadAppend(String id, Schemas.ChatMediaUploadAppendRequest body) {
+        
+        String path = "/2/chat/media/upload/{id}/append";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.ChatMediaUploadAppendResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.RejectChatGroupAdminRequestResponse rejectGroupAdminRequest(String id, String userId, Schemas.RejectChatGroupAdminRequestRequest body) {
+        
+        String path = "/2/chat/conversations/{id}/admin_requests/{user_id}/reject";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+        
+        path = path.replace("{user_id}", XClient.encodePathSegment(userId));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.RejectChatGroupAdminRequestResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.CreateChatGroupJoinRequestResponse createGroupJoinRequest(String id, Schemas.CreateChatGroupJoinRequestRequest body) {
+        
+        String path = "/2/chat/conversations/{id}/join_requests";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.CreateChatGroupJoinRequestResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public byte[] mediaDownload(String id, String mediaHashKey) {
+        
+        String path = "/2/chat/media/{id}/{media_hash_key}";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+        
+        path = path.replace("{media_hash_key}", XClient.encodePathSegment(mediaHashKey));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = null;
+        String contentType = "application/json";
+
+        
+        return client.sendBytes(
+                "GET",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes);
         
     }
 
@@ -3472,13 +3660,9 @@ public final class ChatClient {
 
     
 
-    public Schemas.UnmuteChatConversationResponse unmuteConversation(String id, Schemas.UnmuteChatConversationRequest body) {
+    public Schemas.ChatMediaUploadInitializeResponse mediaUploadInitialize(Schemas.ChatMediaUploadInitializeRequest body) {
         
-        String path = "/2/chat/conversations/{id}/unmute";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
+        String path = "/2/chat/media/upload/initialize";
         
 
         Map<String, String> queryParams = new LinkedHashMap<>();
@@ -3501,237 +3685,7 @@ public final class ChatClient {
                 requestBody,
                 contentType,
                 securitySchemes,
-                Schemas.UnmuteChatConversationResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.AddUserPublicKeyResponse addUserPublicKey(String id, Schemas.AddUserPublicKeyRequest body) {
-        
-        String path = "/2/users/{id}/public_keys";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.AddUserPublicKeyResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.AddChatGroupMembersResponse addGroupMembers(String id, Schemas.AddChatGroupMembersRequest body) {
-        
-        String path = "/2/chat/conversations/{id}/members";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.AddChatGroupMembersResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.AcceptChatMessageRequestResponse acceptMessageRequest(String id) {
-        
-        String path = "/2/chat/message_requests/{id}/accept";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = null;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.AcceptChatMessageRequestResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.ChatMediaUploadFinalizeResponse mediaUploadFinalize(String id, Schemas.ChatMediaUploadFinalizeRequest body) {
-        
-        String path = "/2/chat/media/upload/{id}/finalize";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.ChatMediaUploadFinalizeResponse.class);
-        
-    }
-
-    
-    
-
-
-
-
-
-
-
-
-
-    
-
-    public Schemas.MarkChatConversationReadResponse markConversationRead(String id, Schemas.MarkChatConversationReadRequest body) {
-        
-        String path = "/2/chat/conversations/{id}/read";
-        
-        
-        path = path.replace("{id}", XClient.encodePathSegment(id));
-        
-        
-
-        Map<String, String> queryParams = new LinkedHashMap<>();
-        
-
-        Map<String, String> extraHeaders = new LinkedHashMap<>();
-        
-
-        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
-
-        Object requestBody = body;
-        String contentType = "application/json";
-
-        
-        return client.sendJson(
-                "POST",
-                path,
-                queryParams,
-                extraHeaders,
-                requestBody,
-                contentType,
-                securitySchemes,
-                Schemas.MarkChatConversationReadResponse.class);
+                Schemas.ChatMediaUploadInitializeResponse.class);
         
     }
 
@@ -3774,6 +3728,52 @@ public final class ChatClient {
                 contentType,
                 securitySchemes,
                 Schemas.CreateChatConversationResponse.class);
+        
+    }
+
+    
+    
+
+
+
+
+
+
+
+
+
+    
+
+    public Schemas.DisableChatGroupInviteResponse disableGroupInvite(String id, Schemas.DisableChatGroupInviteRequest body) {
+        
+        String path = "/2/chat/conversations/{id}/invite/disable";
+        
+        
+        path = path.replace("{id}", XClient.encodePathSegment(id));
+        
+        
+
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        
+
+        Map<String, String> extraHeaders = new LinkedHashMap<>();
+        
+
+        List<String> securitySchemes = Arrays.asList("OAuth2UserToken", "UserToken");
+
+        Object requestBody = body;
+        String contentType = "application/json";
+
+        
+        return client.sendJson(
+                "POST",
+                path,
+                queryParams,
+                extraHeaders,
+                requestBody,
+                contentType,
+                securitySchemes,
+                Schemas.DisableChatGroupInviteResponse.class);
         
     }
 

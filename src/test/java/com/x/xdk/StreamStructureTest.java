@@ -29,8 +29,38 @@ public class StreamStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
+                declared.contains("activity"),
+                "Expected method activity on StreamClient");
+        
+        
+        assertTrue(
+                declared.contains("postsSample10"),
+                "Expected method postsSample10 on StreamClient");
+        
+        
+        assertTrue(
                 declared.contains("postsFirehoseKo"),
                 "Expected method postsFirehoseKo on StreamClient");
+        
+        
+        assertTrue(
+                declared.contains("postsSample"),
+                "Expected method postsSample on StreamClient");
+        
+        
+        assertTrue(
+                declared.contains("posts"),
+                "Expected method posts on StreamClient");
+        
+        
+        assertTrue(
+                declared.contains("postsFirehose"),
+                "Expected method postsFirehose on StreamClient");
+        
+        
+        assertTrue(
+                declared.contains("getRuleCounts"),
+                "Expected method getRuleCounts on StreamClient");
         
         
         assertTrue(
@@ -39,13 +69,43 @@ public class StreamStructureTest {
         
         
         assertTrue(
+                declared.contains("postsCompliance"),
+                "Expected method postsCompliance on StreamClient");
+        
+        
+        assertTrue(
+                declared.contains("usersCompliance"),
+                "Expected method usersCompliance on StreamClient");
+        
+        
+        assertTrue(
+                declared.contains("postsFirehosePt"),
+                "Expected method postsFirehosePt on StreamClient");
+        
+        
+        assertTrue(
+                declared.contains("likesSample10"),
+                "Expected method likesSample10 on StreamClient");
+        
+        
+        assertTrue(
+                declared.contains("likesFirehose"),
+                "Expected method likesFirehose on StreamClient");
+        
+        
+        assertTrue(
+                declared.contains("postsFirehoseJa"),
+                "Expected method postsFirehoseJa on StreamClient");
+        
+        
+        assertTrue(
                 declared.contains("labelsCompliance"),
                 "Expected method labelsCompliance on StreamClient");
         
         
         assertTrue(
-                declared.contains("posts"),
-                "Expected method posts on StreamClient");
+                declared.contains("postsFirehoseEn"),
+                "Expected method postsFirehoseEn on StreamClient");
         
         
         assertTrue(
@@ -60,66 +120,6 @@ public class StreamStructureTest {
         assertTrue(
                 declared.contains("updateRules"),
                 "Expected method updateRules on StreamClient");
-        
-        
-        assertTrue(
-                declared.contains("usersCompliance"),
-                "Expected method usersCompliance on StreamClient");
-        
-        
-        assertTrue(
-                declared.contains("postsSample"),
-                "Expected method postsSample on StreamClient");
-        
-        
-        assertTrue(
-                declared.contains("postsFirehoseEn"),
-                "Expected method postsFirehoseEn on StreamClient");
-        
-        
-        assertTrue(
-                declared.contains("activity"),
-                "Expected method activity on StreamClient");
-        
-        
-        assertTrue(
-                declared.contains("getRuleCounts"),
-                "Expected method getRuleCounts on StreamClient");
-        
-        
-        assertTrue(
-                declared.contains("postsSample10"),
-                "Expected method postsSample10 on StreamClient");
-        
-        
-        assertTrue(
-                declared.contains("likesSample10"),
-                "Expected method likesSample10 on StreamClient");
-        
-        
-        assertTrue(
-                declared.contains("likesFirehose"),
-                "Expected method likesFirehose on StreamClient");
-        
-        
-        assertTrue(
-                declared.contains("postsFirehose"),
-                "Expected method postsFirehose on StreamClient");
-        
-        
-        assertTrue(
-                declared.contains("postsFirehosePt"),
-                "Expected method postsFirehosePt on StreamClient");
-        
-        
-        assertTrue(
-                declared.contains("postsCompliance"),
-                "Expected method postsCompliance on StreamClient");
-        
-        
-        assertTrue(
-                declared.contains("postsFirehoseJa"),
-                "Expected method postsFirehoseJa on StreamClient");
         
         
     }

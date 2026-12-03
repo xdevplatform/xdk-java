@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 public class ListsPaginationTest {
     
     @Test
-    void paginate_getFollowers() {
+    void paginate_getPosts() {
         List<HttpTransport.TransportRequest> requests = new ArrayList<>();
         String itemJson = "{\"id\": \"1\", \"name\": \"Item 1\"}";
         String page1 =
@@ -71,7 +71,7 @@ public class ListsPaginationTest {
 
         Paginator<?> paginator =
                 client.lists()
-                        .getFollowersPages("test_id");
+                        .getPostsPages("test_id");
         int pageCount = 0;
         for (Object page : paginator) {
             assertNotNull(page);
@@ -157,7 +157,7 @@ public class ListsPaginationTest {
     }
     
     @Test
-    void paginate_getPosts() {
+    void paginate_getFollowers() {
         List<HttpTransport.TransportRequest> requests = new ArrayList<>();
         String itemJson = "{\"id\": \"1\", \"name\": \"Item 1\"}";
         String page1 =
@@ -209,7 +209,7 @@ public class ListsPaginationTest {
 
         Paginator<?> paginator =
                 client.lists()
-                        .getPostsPages("test_id");
+                        .getFollowersPages("test_id");
         int pageCount = 0;
         for (Object page : paginator) {
             assertNotNull(page);

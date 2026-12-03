@@ -29,13 +29,13 @@ public class TrendsStructureTest {
                         .collect(Collectors.toSet());
         
         assertTrue(
-                declared.contains("getPersonalized"),
-                "Expected method getPersonalized on TrendsClient");
+                declared.contains("getByWoeid"),
+                "Expected method getByWoeid on TrendsClient");
         
         
         assertTrue(
-                declared.contains("getByWoeid"),
-                "Expected method getByWoeid on TrendsClient");
+                declared.contains("getPersonalized"),
+                "Expected method getPersonalized on TrendsClient");
         
         
         assertTrue(
